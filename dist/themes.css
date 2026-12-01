@@ -13,4 +13,6 @@
 [data-theme=day] .compass path:first-child{fill:#294551}
 @media(max-width:550px){header small{display:none}header{gap:7px}#theme{font-size:12px}.modes button{padding:3px 7px}}
 
-:root{--slow:#dc9bdd}:root[data-theme=day]{--slow:#87348a}#additions{font-size:13px;border:1px solid currentColor;border-radius:5px;padding:3px 6px}#additions[aria-pressed=true]{color:var(--rail-edge);background:var(--station);border-color:var(--station)}
+:root{--slow:#dc9bdd}:root[data-theme=day]{--slow:#87348a}
+.opening-year{margin-top:10px;font-size:14px}.opening-year select{font:inherit;color:inherit;border:1px solid var(--border-map);background:var(--badge);padding:4px 7px;border-radius:5px}
+@media(max-width:720px){.opening-year{margin-top:6px}.opening-year select{padding:2px 5px}}

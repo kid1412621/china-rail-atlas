@@ -3,6 +3,7 @@ const network=window.NETWORK;
 const official=window.OFFICIAL;
 const cities={...official.coords,...window.RAIL.cities,...network.extraCities};
 const routes=[...window.RAIL.routes,...network.extraRoutes,...official.routes];
+const openingYear=r=>official.openingYears[r.name]??null;
 const key=r=>r.speed && r.speed<200 ? -1 : (r.speed||0);
 const stopList=r=>r.stops||official.evidence[r.name]?.stops||r.cities;
 const passenger=window.PASSENGERS;
@@ -27,7 +28,7 @@ const shapes=new Map(routes.map(route=>{
  }
  return [route,{points,d:dPath(points),measured,extent:points,anchors:anchors?.map(project)||points,gis:observed.some(Boolean)}];
 }));
-$('coverage').textContent='线路核对日期 '+official.asOf+'。收录 '+routes.length+' 条线路或区段，其中本次增补 '+official.routes.length+' 条。客运车次快照日期 '+passenger.asOf+'，共 '+trains.length.toLocaleString('zh-CN')+' 项记录。';
+$('coverage').textContent='线路核对日期 '+official.asOf+'。收录 '+routes.length+' 条线路或区段。客运车次快照日期 '+passenger.asOf+'，共 '+trains.length.toLocaleString('zh-CN')+' 项记录。';
 $('gitsrc').href=git; $('scheduleSrc').href=passenger.source; $('stationSrc').href=passenger.stationSource;
 const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
 const theme=$('theme');
@@ -51,7 +52,15 @@ node('path',{d:LAND,fill:'var(--land)',stroke:'var(--border-map)','stroke-width'
 node('path',{d:PROV,fill:'none',stroke:'var(--border-map)','stroke-width':0.6,opacity:.9},group('land'));
 for(let x=-300;x<1400;x+=75)node('path',{d:'M'+x+' -500v1800',stroke:'#c7dfea',opacity:.05},group('grid'));
 for(let y=-450;y<1200;y+=90)node('path',{d:'M-400 '+y+'h2000',stroke:'#c7dfea',opacity:.05},group('grid'));
-let additionsOnly=false;
+const yearSelect=$('openingYear');
+const years=[...new Set(routes.map(openingYear).filter(Boolean))].sort((a,b)=>b-a);
+for(const year of years)yearSelect.add(new Option(year+' 年',year));
+if(routes.some(r=>!openingYear(r)))yearSelect.add(new Option('年份待核实','unknown'));
+function matchesOpeningYear(route){
+ const selected=yearSelect.value;
+ const year=openingYear(route);
+ return !selected || (selected==='unknown'?year===null:year===Number(selected));
+}
 let chosen=null,visible=[],box,home,mode='routes',selectedTrain=null,limit=50;
 let tripPoints=[],tripNames=[],tripGeometry=[],request=0,tripStatus='';
 const tokens=t=>normalize(t.number).split('/');
@@ -71,8 +80,7 @@ function sync(){
  $('speedPanel').hidden=trainView;
  visible=routes.filter(r=>(trainView||enabled.has(key(r)))&&(trainView
    ? (!selectedTrain || (tripPoints.length<2 && !tripGeometry.length && (selectedTrain.routeNames||[]).includes(r.name)))
-   : ((!additionsOnly||official.paths[r.name])&&(!term||[r.name,...r.cities,...stopList(r),...(r.aliases||[])].some(n=>normalize(n).includes(term))))));
- $('additions').setAttribute('aria-pressed',String(additionsOnly));
+   : (matchesOpeningYear(r)&&(!term||[r.name,...r.cities,...stopList(r),...(r.aliases||[])].some(n=>normalize(n).includes(term))))));
  if(!visible.includes(chosen))chosen=null;
  $('routeMode').setAttribute('aria-pressed',!trainView);$('trainMode').setAttribute('aria-pressed',trainView);
  $('filters').innerHTML=speeds.map(s=>'<button class="filter '+(enabled.has(s)?'on':'')+'" style="--c:'+colors[s]+'" data-speed="'+s+'" aria-pressed="'+enabled.has(s)+'"><span class="check">'+(enabled.has(s)?'✓':'')+'</span><span class="rail"></span><b>'+(s===-1?'低于 200':s||'待核实')+'</b><small>'+(s?'km/h':'')+'</small><span class="n">'+routes.filter(r=>key(r)===s).length+' 条</span></button>').join('');
@@ -83,7 +91,7 @@ function sync(){
   $('list').innerHTML=ranked.slice(0,limit).map(t=>'<button class="row" data-train="'+trains.indexOf(t)+'" style="--c:var(--service)" aria-pressed="'+(t===selectedTrain)+'"><i></i><span><strong>'+esc(t.number)+'</strong><small>'+esc(trainHint(t))+'</small></span></button>').join('')+(ranked.length>limit?'<button class="more" id="more">显示更多车次</button>':'')||'<p class="empty">当前快照未收录这个客运车次。</p>';
  }else{
   $('count').textContent=visible.length+' / '+routes.length+' 条';
-  $('list').innerHTML=visible.map(r=>'<button class="row" aria-pressed="'+(r===chosen)+'" data-route="'+routes.indexOf(r)+'" style="--c:'+colors[key(r)]+'"><i></i><span><strong>'+esc(r.name)+'</strong><small>'+esc(stopList(r)[0]+' — '+stopList(r).at(-1))+'</small></span><em>'+(r.speed||'待核实')+'</em></button>').join('')||'<p class="empty">没有匹配线路，可调整时速或搜索条件。</p>';
+  $('list').innerHTML=visible.map(r=>'<button class="row" aria-pressed="'+(r===chosen)+'" data-route="'+routes.indexOf(r)+'" style="--c:'+colors[key(r)]+'"><i></i><span><strong>'+esc(r.name)+'</strong><small>'+esc(stopList(r)[0]+' — '+stopList(r).at(-1))+'</small></span><em>'+(r.speed||'待核实')+'</em></button>').join('')||'<p class="empty">没有匹配线路，可调整时速、年份或搜索条件。</p>';
  }
  const d=$('detail');d.hidden=!selectedTrain&&!chosen;
  if(selectedTrain){
@@ -98,15 +106,16 @@ function sync(){
   d.style.setProperty('--c',colors[key(r)]);
   d.innerHTML='<button id="close" aria-label="关闭详情">×</button><strong>'+esc(r.name)+'</strong> <small>'+(r.speed?r.speed+' km/h':'运营时速待核实')+'</small><p>'+stops.map(esc).join(' · ')+'</p>'+
    (r.stops&&r.cities.length<stops.length?'<p class="metadata">已定位 '+r.cities.length+' / '+stops.length+' 个站点</p>':'')+
+   (openingYear(r)?'<p class="metadata">开通年份 '+openingYear(r)+' 年'+(e?.openingNote?' · '+esc(e.openingNote):'')+'</p>':'')+
    (r.design?'<p class="metadata">设计时速 '+esc(r.design)+' km/h</p>':'')+
    (ts.length?'<p>已关联客运车次</p>'+ts.slice(0,8).map(t=>'<button class="trainchip" data-train="'+trains.indexOf(t)+'">'+esc(t.number)+'</button>').join(''):'')+
-   '<p class="metadata">'+[r.agency&&link(r.source,'通车资料 · '+r.agency),e&&link(e.url,'线路资料 · '+e.agency),r.supporting&&link(r.supporting.url,r.supporting.agency),!r.agency&&r.source!==e?.url&&link(r.source,'线路与时速资料'),official.paths[r.name]?(shapes.get(r).gis?link(passenger.gtfs,'时刻表轨迹与站间示意线'):'按已定位站点连续连线 · 示意'):(shapes.get(r).gis?link(git,'GIS 轨迹与缺口补线'):'连续示意线')].filter(Boolean).join(' · ')+'</p>';
+   '<p class="metadata">'+[r.agency&&link(r.source,'通车资料 · '+r.agency),e?.url&&link(e.url,'线路资料 · '+e.agency),r.supporting&&link(r.supporting.url,r.supporting.agency),!r.agency&&r.source!==e?.url&&link(r.source,'线路与时速资料'),r.geometrySource?link(r.geometrySource,'OpenStreetMap 轨迹与站间补线'):official.paths[r.name]?(shapes.get(r).gis?link(passenger.gtfs,'时刻表轨迹与站间示意线'):'按已定位站点连续连线 · 示意'):(shapes.get(r).gis?link(git,'GIS 轨迹与缺口补线'):'连续示意线')].filter(Boolean).join(' · ')+'</p>';
  }
  if(!d.hidden)$('close').onclick=()=>{clearPick();sync()};
  draw();
 }
 function changeFilter(e){const b=e.target.closest('[data-speed]');if(!b)return;const s=Number(b.dataset.speed);enabled.has(s)?enabled.delete(s):enabled.add(s);sync();$('filters').querySelector('[data-speed="'+s+'"]').focus({preventScroll:true})}
-$('additions').onclick=()=>{additionsOnly=!additionsOnly;clearPick();sync()};
+yearSelect.onchange=()=>{clearPick();sync()};
 $('filters').onclick=changeFilter;$('all').onclick=()=>{speeds.forEach(s=>enabled.add(s));sync()};
 function trainHint(t){return t.origin&&t.destination?t.origin+' — '+t.destination:(t.description||(t.routeNames||[]).join(' · '))}
 function clearPick(){selectedTrain=null;chosen=null;tripNames=[];tripPoints=[];tripGeometry=[];request++}

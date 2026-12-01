@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 global.window = {};
 for (const name of ['data', 'network', 'passengers']) require('../dist/' + name + '.js');
 const { RAIL, NETWORK, PASSENGERS } = window;
-const { asOf, additions, evidence } = require('../sources/official.json');
+const { asOf, additions, evidence, openingYears } = require('../sources/official.json');
 const stationCoords = PASSENGERS.stations;
 const cityCoords = {...RAIL.cities, ...NETWORK.extraCities};
 const existing = new Set([...RAIL.routes, ...NETWORK.extraRoutes].map(route => route.name));
@@ -57,13 +57,13 @@ async function findAlignment(names, start, end, a, b) {
 
 async function build(){
   for (const row of additions) {
-    const {name,stops,url,agency,speed,design,supporting} = row;
+    const {name,stops,url,agency,speed,design,supporting,coordinates,osmPath} = row;
     assert(!existing.has(name), name);
     existing.add(name);
     const anchors = [];
     const cities = [];
     for (const stop of stops) {
-      const point = stationCoords[stop] || cityCoords[stop];
+      const point = coordinates?.[stop] || stationCoords[stop] || cityCoords[stop];
       if (!point) continue;
       // Keep exact railway station locations separate from the original city anchors.
       cities.push(stop);
@@ -81,15 +81,15 @@ async function build(){
       measured.push(exact);
     }
     for (let i=1;i<anchors.length;i++) {
-      const clip = await findAlignment(stops,cities[i-1],cities[i],anchors[i-1],anchors[i]);
+      const clip = osmPath || await findAlignment(stops,cities[i-1],cities[i],anchors[i-1],anchors[i]);
       if (clip) clip.forEach((point,j)=>append(point,j>0));
       append(anchors[i],false);
     }
     assert(points.length>1,name);
     paths[name] = [points,measured,anchors];
-    routes.push({name,stops,cities,source:url,agency,speed,design,supporting});
+    routes.push({name,stops,cities,source:url,agency,speed,design,supporting,geometrySource:osmPath ? NETWORK.meta.geometrySource : undefined});
   }
-  fs.writeFileSync(path.join(__dirname,'../dist/official.js'),'window.OFFICIAL='+JSON.stringify({asOf,routes,coords,paths,evidence})+';\n');
+  fs.writeFileSync(path.join(__dirname,'../dist/official.js'),'window.OFFICIAL='+JSON.stringify({asOf,routes,coords,paths,evidence,openingYears})+';\n');
   console.log(JSON.stringify({routes:routes.length,withAlignment:routes.filter(route=>paths[route.name][1].some(Boolean)).length,evidence:Object.keys(evidence).length}));
 }
 build().catch(error=>{console.error(error);process.exitCode=1});
