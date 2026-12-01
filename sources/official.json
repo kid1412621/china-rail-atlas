@@ -1,0 +1,922 @@
+{
+  "asOf": "2026-12-01",
+  "additions": [
+    {
+      "name": "金建高铁（兰溪东至建德段）",
+      "stops": [
+        "兰溪东",
+        "大洋",
+        "建德"
+      ],
+      "url": "https://www.hzzx.gov.cn/cshz/content/2026-02/14/content_9178756.htm",
+      "agency": "杭州市政协",
+      "speed": null
+    },
+    {
+      "name": "金温铁路",
+      "stops": [
+        "金华南",
+        "武义北",
+        "永康南",
+        "缙云西",
+        "丽水",
+        "青田",
+        "温州南"
+      ],
+      "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3658/site/attach/0/da1e7f826177478fa15a6ee80352d5c0.pdf#page=20",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "昌福铁路",
+      "stops": [
+        "南昌西",
+        "抚州",
+        "南城",
+        "南丰",
+        "建宁县北",
+        "泰宁",
+        "将乐",
+        "三明北",
+        "尤溪",
+        "永泰",
+        "福州"
+      ],
+      "url": "https://fgw.fj.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtlfzgk/202401/t20240118_6382963.htm",
+      "agency": "福建省发展改革委",
+      "speed": null
+    },
+    {
+      "name": "永莆铁路",
+      "stops": [
+        "永泰",
+        "莆田"
+      ],
+      "url": "https://fgw.fj.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtlfzgk/202401/t20240118_6382963.htm",
+      "agency": "福建省发展改革委",
+      "speed": null
+    },
+    {
+      "name": "南龙铁路",
+      "stops": [
+        "延平",
+        "延平西",
+        "三明北",
+        "三明",
+        "永安南",
+        "双洋",
+        "漳平西",
+        "雁石南",
+        "龙岩"
+      ],
+      "url": "https://fgw.fujian.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtljscg/201812/t20181229_4728818.htm",
+      "agency": "福建省发展改革委",
+      "speed": null
+    },
+    {
+      "name": "赣瑞龙铁路",
+      "stops": [
+        "于都",
+        "会昌北",
+        "瑞金",
+        "长汀南",
+        "冠豸山南",
+        "古田会址",
+        "龙岩"
+      ],
+      "url": "https://www.ganzhou.gov.cn/gzszf/c100022/202512/7133bbb0e18f415980e29798dcf63abd.shtml",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "沪苏通铁路（一期客运段）",
+      "stops": [
+        "南通西",
+        "张家港",
+        "常熟",
+        "太仓",
+        "太仓南",
+        "安亭西"
+      ],
+      "url": "https://app.www.gov.cn/govdata/gov/202010/29/464251/article.html",
+      "agency": "中国政府网",
+      "speed": null
+    },
+    {
+      "name": "淮萧客车联络线",
+      "stops": [
+        "淮北北",
+        "萧县北"
+      ],
+      "url": "https://hbxfw.gov.cn/qd/newsMsg/99901",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "龙龙高铁（龙岩至武平段）",
+      "stops": [
+        "龙岩",
+        "古田会址",
+        "上杭",
+        "武平"
+      ],
+      "url": "https://fgw.fujian.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtlfzgk/202401/t20240118_6382963.htm",
+      "agency": "福建省发展改革委",
+      "speed": null
+    },
+    {
+      "name": "金台铁路（客运段）",
+      "stops": [
+        "永康南",
+        "壶镇",
+        "磐安南",
+        "仙居南",
+        "临海南",
+        "台州西"
+      ],
+      "url": "https://wap.sasac.gov.cn/n2588025/n2588124/c19372646/content.html",
+      "agency": "国务院国资委",
+      "speed": null,
+      "design": 160
+    },
+    {
+      "name": "宁启铁路（南京至南通段）",
+      "stops": [
+        "南京",
+        "扬州",
+        "江都",
+        "泰州",
+        "姜堰",
+        "海安",
+        "如皋",
+        "南通"
+      ],
+      "url": "https://jtyst.jiangsu.gov.cn/art/2016/5/20/art_41987_2081507.html",
+      "agency": "江苏省交通运输厅",
+      "speed": null
+    },
+    {
+      "name": "杭台高铁（温岭至玉环段）",
+      "stops": [
+        "温岭",
+        "温岭西",
+        "玉环"
+      ],
+      "url": "https://www.hzzx.gov.cn/cshz/content/2026-08/20/content_9285095.htm",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "西十高铁",
+      "stops": [
+        "西安东",
+        "蓝田",
+        "商洛西",
+        "山阳",
+        "漫川关",
+        "郧西",
+        "十堰东"
+      ],
+      "url": "https://www.nra.gov.cn/xwzx/tpsp/tpxx/202607/t20260701_351530.shtml",
+      "agency": "国家铁路局",
+      "speed": 350,
+      "design": 350,
+      "supporting": {
+        "url": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202606/t20260629_2814614.shtml",
+        "agency": "运营时速 · 武汉市交通运输局"
+      }
+    },
+    {
+      "name": "宜兴高铁",
+      "stops": [
+        "宜昌北",
+        "兴山"
+      ],
+      "url": "https://www.hubei.gov.cn/zwgk/hbyw/hbywqb/202609/t20260928_6023731.shtml",
+      "agency": "湖北省人民政府",
+      "speed": null,
+      "design": 350
+    },
+    {
+      "name": "汉十高铁（襄阳东至十堰东）",
+      "stops": [
+        "襄阳东",
+        "谷城北",
+        "丹江口",
+        "武当山西",
+        "十堰东"
+      ],
+      "url": "https://wap.sasac.gov.cn/n2588025/n2588149/c12924973/content.html",
+      "agency": "国务院国资委",
+      "speed": null,
+      "design": 350
+    },
+    {
+      "name": "黄黄高铁",
+      "stops": [
+        "黄冈东",
+        "浠水南",
+        "蕲春南",
+        "武穴北",
+        "黄梅东"
+      ],
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202204/t20220422_1959686.shtml",
+      "agency": "武汉市人民政府",
+      "speed": null,
+      "design": 350
+    },
+    {
+      "name": "长株潭城际铁路（麓谷至株洲南）",
+      "stops": [
+        "麓谷",
+        "尖山",
+        "谷山",
+        "八方山",
+        "观沙岭",
+        "开福寺",
+        "长沙",
+        "树木岭",
+        "香樟路",
+        "湘府路",
+        "洞井",
+        "先锋",
+        "芙蓉南",
+        "暮云",
+        "田心东",
+        "大丰",
+        "株洲",
+        "株洲南"
+      ],
+      "url": "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202306/t20230620_29379786.html",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "长株潭城际铁路湘潭支线",
+      "stops": [
+        "暮云",
+        "昭山",
+        "荷塘",
+        "板塘",
+        "湘潭"
+      ],
+      "url": "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202306/t20230620_29379786.html",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "珠机城际铁路",
+      "stops": [
+        "珠海",
+        "湾仔北",
+        "湾仔",
+        "十字门",
+        "横琴北",
+        "横琴",
+        "珠海长隆",
+        "井湾",
+        "三灶东",
+        "珠海机场"
+      ],
+      "url": "https://jtj.gz.gov.cn/gkmlpt/content/9/9492/post_9492842.html",
+      "agency": "广州市交通运输局",
+      "speed": null
+    },
+    {
+      "name": "梅龙高铁",
+      "stops": [
+        "梅州西",
+        "兴宁南",
+        "五华",
+        "龙川西"
+      ],
+      "url": "https://www.sz.gov.cn/cn/xxgk/bmtx/content/post_11560765.html",
+      "agency": "深圳市人民政府",
+      "speed": 350
+    },
+    {
+      "name": "郑机城际铁路",
+      "stops": [
+        "郑州东",
+        "南曹",
+        "孟庄",
+        "新郑机场",
+        "郑州航空港"
+      ],
+      "url": "https://www.zzhkgq.gov.cn/2026/04-24/3641988.html",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "钦北铁路",
+      "stops": [
+        "钦州东",
+        "合浦",
+        "北海"
+      ],
+      "url": "https://www.nra.gov.cn/ztzl/hy/gsgt/zgtl/gtxx/201602/t20160216_146055.shtml",
+      "agency": "国家铁路局",
+      "speed": null
+    },
+    {
+      "name": "衡柳铁路",
+      "stops": [
+        "衡阳东",
+        "祁东",
+        "祁阳",
+        "永州",
+        "东安东",
+        "全州南",
+        "兴安北",
+        "桂林北",
+        "桂林",
+        "永福南",
+        "鹿寨北",
+        "柳州"
+      ],
+      "url": "https://www.hengyang.gov.cn/xxgk/dtxx/hydt/20200928/i2155561.html",
+      "agency": "政务公开",
+      "speed": null,
+      "design": 200
+    },
+    {
+      "name": "穗深城际铁路（新塘南至深圳机场）",
+      "stops": [
+        "新塘南",
+        "中堂",
+        "望牛墩",
+        "东莞西",
+        "洪梅",
+        "东莞港",
+        "厚街",
+        "虎门北",
+        "虎门东",
+        "长安西",
+        "长安",
+        "沙井西",
+        "福海西",
+        "深圳机场北",
+        "深圳机场"
+      ],
+      "url": "https://wap.sasac.gov.cn/n2588025/n2588124/c13158013/content.html",
+      "agency": "国务院国资委",
+      "speed": null
+    },
+    {
+      "name": "穗深城际铁路（竹料至新塘南）",
+      "stops": [
+        "竹料",
+        "钟落潭东",
+        "九佛",
+        "佛塱",
+        "新龙",
+        "镇龙",
+        "永宁北",
+        "永宁南",
+        "新塘南"
+      ],
+      "url": "https://www.hp.gov.cn/gzhpzsc/gkmlpt/content/10/10961/post_10961131.html",
+      "agency": "广州市黄埔区人民政府",
+      "speed": null
+    },
+    {
+      "name": "怀衡铁路",
+      "stops": [
+        "怀化南",
+        "安江东",
+        "洞口",
+        "隆回",
+        "邵阳",
+        "邵东",
+        "杨桥",
+        "西渡",
+        "衡阳东"
+      ],
+      "url": "https://zrzyt.hunan.gov.cn/zrzyt/ztzl/jytabl/jydfnr/202405/t20240530_33316021.html",
+      "agency": "湖南省自然资源厅",
+      "speed": null
+    },
+    {
+      "name": "武冈城际铁路（葛店南至黄冈东）",
+      "stops": [
+        "葛店南",
+        "华容东",
+        "黄冈西",
+        "黄冈",
+        "黄冈东"
+      ],
+      "url": "https://fgw.ezhou.gov.cn/lzhxxgk_4613/xxgkml/qtzdgknr/hygq1/202408/t20240820_643881.html",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "广珠城际铁路江门支线",
+      "stops": [
+        "小榄",
+        "古镇",
+        "江门东",
+        "新会"
+      ],
+      "url": "https://www.jiangmen.gov.cn/attachment/0/114/114650/1605606.pdf#page=1",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "广州东环城际铁路（番禺至白云机场北）",
+      "stops": [
+        "番禺",
+        "大石东",
+        "广州大学城",
+        "琶洲",
+        "科韵路",
+        "岑村",
+        "龙洞",
+        "大源",
+        "帽峰山",
+        "竹料",
+        "白云机场东",
+        "白云机场南",
+        "白云机场北"
+      ],
+      "url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10462629.html",
+      "agency": "广州市交通运输局",
+      "speed": null,
+      "supporting": {
+        "url": "https://www3.xinhuanet.com/20250929/491e339214604191b0da44f5f9edc1e0/c.html",
+        "agency": "新华社开通报道"
+      }
+    },
+    {
+      "name": "琶莲城际铁路",
+      "stops": [
+        "琶洲",
+        "深井",
+        "化龙南",
+        "广州莲花山"
+      ],
+      "url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10462629.html",
+      "agency": "广州市交通运输局",
+      "speed": null,
+      "supporting": {
+        "url": "https://www3.xinhuanet.com/20250929/491e339214604191b0da44f5f9edc1e0/c.html",
+        "agency": "新华社开通报道"
+      }
+    },
+    {
+      "name": "渝厦高铁（重庆东至黔江段）",
+      "stops": [
+        "重庆东",
+        "巴南",
+        "南川北",
+        "水江西",
+        "武隆南",
+        "彭水西",
+        "黔江"
+      ],
+      "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202506/t20250627_349122.shtml",
+      "agency": "国家铁路局",
+      "speed": 350,
+      "design": 350
+    },
+    {
+      "name": "铜玉铁路（铜仁至朱砂古镇客运段）",
+      "stops": [
+        "铜仁",
+        "朱砂古镇"
+      ],
+      "url": "https://www.yp.gov.cn/contents/2021/04/26/yp-108652.html",
+      "agency": "政务公开",
+      "speed": null,
+      "design": 200
+    },
+    {
+      "name": "贵开城际铁路",
+      "stops": [
+        "贵阳北",
+        "洛湾三江",
+        "百宜",
+        "南江",
+        "开阳"
+      ],
+      "url": "https://www.kaiyang.gov.cn/zwgk/zfxxgk/fdzdgk/ghjh/zxgh/202112/t20211206_71925813.html",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "昆楚大铁路",
+      "stops": [
+        "昆明",
+        "禄丰南",
+        "广通北",
+        "楚雄",
+        "南华",
+        "云南驿",
+        "祥云",
+        "大理"
+      ],
+      "url": "https://www.ynjc.gov.cn/jcqzfxxgk/zxgkxx4356/20180709/926505.html",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "成灌铁路（犀浦至青城山段）",
+      "stops": [
+        "犀浦",
+        "郫县",
+        "郫县西",
+        "安德",
+        "都江堰",
+        "青城山"
+      ],
+      "url": "https://www.spp.gov.cn/spp/tljc/201005/t20100520_49471.shtml",
+      "agency": "最高人民检察院",
+      "speed": null
+    },
+    {
+      "name": "拉林铁路",
+      "stops": [
+        "拉萨",
+        "贡嘎",
+        "扎囊",
+        "山南",
+        "桑日",
+        "加查",
+        "朗县",
+        "米林",
+        "林芝"
+      ],
+      "url": "https://motuo.gov.cn/mtx/xwzx/202106/a320365e780047a6a07eba587fb4215a.shtml",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "青藏铁路（西宁至格尔木动车段）",
+      "stops": [
+        "西宁",
+        "湟源",
+        "海晏",
+        "乌兰",
+        "德令哈",
+        "格尔木"
+      ],
+      "url": "https://www.geermu.gov.cn/details?id=bb5cf28b8bad2868018bc62dfc48020d",
+      "agency": "格尔木市人民政府",
+      "speed": 160,
+      "supporting": {
+        "url": "https://www.geermu.gov.cn/details?id=bb5cf28b7ac73f90017b1441049a02ba",
+        "agency": "时速依据 · 格尔木市人民政府"
+      }
+    },
+    {
+      "name": "贵阳市域环城快铁",
+      "stops": [
+        "贵阳北",
+        "贵阳",
+        "龙洞堡",
+        "双龙南",
+        "孟关",
+        "花溪南",
+        "花溪大学城",
+        "党武",
+        "天河潭",
+        "湖潮东",
+        "芦官",
+        "贵安",
+        "花溪西",
+        "金华镇",
+        "金阳南",
+        "金阳",
+        "白云西",
+        "贵阳北"
+      ],
+      "url": "https://www.mot.gov.cn/xinwen/tupianxinwen/202512/t20251226_4191060.html",
+      "agency": "交通运输部",
+      "speed": null
+    },
+    {
+      "name": "兰州至中川城际铁路（含机场环线客运段）",
+      "stops": [
+        "兰州西",
+        "西固",
+        "兰州新区",
+        "中川机场东"
+      ],
+      "url": "https://www.lzxq.gov.cn/system/2026/03/23/031341573.shtml",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "渝利铁路（重庆北至利川客运段）",
+      "stops": [
+        "重庆北",
+        "长寿北",
+        "涪陵北",
+        "丰都",
+        "石柱县",
+        "黄水",
+        "利川"
+      ],
+      "url": "https://jingji.cntv.cn/2013/12/24/ARTI1387888321479990.shtml",
+      "agency": "央视网",
+      "speed": null
+    },
+    {
+      "name": "大临铁路",
+      "stops": [
+        "大理",
+        "巍山",
+        "小湾东",
+        "云县",
+        "临沧"
+      ],
+      "url": "https://www.zgnj.gov.cn/njxrmzf/c105792/pc/content/1984520299100606464/content_1984520299100606464.html",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "大瑞铁路（大理至保山段）",
+      "stops": [
+        "大理",
+        "漾濞",
+        "永平县",
+        "保山"
+      ],
+      "url": "https://baoshan.gov.cn/info/1032/10416954.htm",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "丽香铁路",
+      "stops": [
+        "丽江",
+        "小中甸",
+        "香格里拉"
+      ],
+      "url": "https://wap.sasac.gov.cn/n2588025/n2588124/c29442228/content.html",
+      "agency": "国务院国资委",
+      "speed": null
+    },
+    {
+      "name": "新成昆铁路",
+      "stops": [
+        "成都南",
+        "眉山",
+        "峨眉",
+        "峨边南",
+        "甘洛南",
+        "越西",
+        "冕宁",
+        "西昌西",
+        "德昌西",
+        "米易东",
+        "攀枝花南",
+        "永仁",
+        "元谋西",
+        "广通北",
+        "禄丰南",
+        "昆明"
+      ],
+      "url": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/202302/t20230228_1350104_ext.html",
+      "agency": "国家发展改革委",
+      "speed": null
+    },
+    {
+      "name": "天蒲铁路（新津南至朝阳湖客运段）",
+      "stops": [
+        "新津南",
+        "寿安",
+        "蒲江",
+        "朝阳湖"
+      ],
+      "url": "https://source.nra.gov.cn/xwzx/xwxx/yjxw/index.shtml",
+      "agency": "国家铁路局",
+      "speed": null
+    },
+    {
+      "name": "京滨城际（宝坻至北辰段）",
+      "stops": [
+        "宝坻",
+        "宝坻南",
+        "北辰"
+      ],
+      "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202212/t20221230_2887363.html",
+      "agency": "北京市人民政府",
+      "speed": null,
+      "design": 250
+    },
+    {
+      "name": "怀兴城际（廊坊北至大兴机场段）",
+      "stops": [
+        "廊坊北",
+        "廊坊西",
+        "礼贤",
+        "大兴机场"
+      ],
+      "url": "https://whly.hebei.gov.cn/c/2025-12-29/583768.html",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "崇礼铁路（下花园北至太子城段）",
+      "stops": [
+        "下花园北",
+        "太子城"
+      ],
+      "url": "https://www.xiongan.gov.cn/2022-01/07/c_1211520368.htm",
+      "agency": "雄安新区政务网",
+      "speed": null
+    },
+    {
+      "name": "太锡铁路（太子城至崇礼段）",
+      "stops": [
+        "太子城",
+        "崇礼"
+      ],
+      "url": "https://www.xiongan.gov.cn/2022-01/07/c_1211520368.htm",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "津保铁路（天津西至徐水段）",
+      "stops": [
+        "天津西",
+        "胜芳",
+        "霸州西",
+        "白沟",
+        "白洋淀",
+        "徐水"
+      ],
+      "url": "https://www.cneb.gov.cn/2015/12/18/ARTI1450398039232341.shtml",
+      "agency": "政务公开",
+      "speed": null
+    },
+    {
+      "name": "哈伊高铁",
+      "stops": [
+        "哈尔滨",
+        "哈尔滨北",
+        "呼兰北",
+        "兴隆镇西",
+        "绥化南",
+        "庆安南",
+        "铁力",
+        "日月峡",
+        "伊春西"
+      ],
+      "url": "https://jt.hlj.gov.cn/jt/c105090/202609/c00_31979977.shtml",
+      "agency": "黑龙江省交通运输厅",
+      "speed": null,
+      "design": 250
+    },
+    {
+      "name": "牡绥铁路",
+      "stops": [
+        "牡丹江",
+        "穆棱",
+        "绥阳",
+        "绥芬河"
+      ],
+      "url": "https://www.hlj.gov.cn/hlj/c107856/202506/c00_31847105.shtml",
+      "agency": "黑龙江省人民政府",
+      "speed": null
+    },
+    {
+      "name": "长白铁路",
+      "stops": [
+        "长春",
+        "农安",
+        "松原",
+        "大安",
+        "安广",
+        "白城"
+      ],
+      "url": "https://www.jl.gov.cn/szfzt/gzlfz/gzdt/202412/t20241206_3328563.html",
+      "agency": "吉林省人民政府",
+      "speed": null
+    },
+    {
+      "name": "佳鹤铁路",
+      "stops": [
+        "佳木斯",
+        "鹤立",
+        "新华",
+        "鹤岗"
+      ],
+      "url": "https://www.hlj.gov.cn/hlj/c107858/202212/c00_31507839.shtml",
+      "agency": "黑龙江省人民政府",
+      "speed": null
+    },
+    {
+      "name": "合新高铁（合肥至泗县段）",
+      "stops": [
+        "合肥西",
+        "定远东",
+        "明光西",
+        "五河",
+        "泗县东"
+      ],
+      "url": "https://www.nra.gov.cn/xwzx/tpsp/tpxx/202512/t20251230_350326.shtml",
+      "agency": "国家铁路局",
+      "speed": null,
+      "design": 350
+    },
+    {
+      "name": "浦梅铁路（建宁至冠豸山段）",
+      "stops": [
+        "建宁县北",
+        "宁化",
+        "清流",
+        "冠豸山",
+        "冠豸山南"
+      ],
+      "url": "https://fgw.fujian.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtlfzgk/202401/t20240118_6382963.htm",
+      "agency": "福建省发展改革委",
+      "speed": null
+    },
+    {
+      "name": "兴泉铁路（客运段）",
+      "stops": [
+        "兴国",
+        "宁都",
+        "石城东",
+        "宁化",
+        "清流",
+        "明溪",
+        "三元西",
+        "永安南",
+        "大田北",
+        "德化",
+        "永春",
+        "安溪东",
+        "南安北",
+        "泉州"
+      ],
+      "url": "https://fgw.fujian.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtljscg/202212/t20221229_6084969.htm",
+      "agency": "福建省发展改革委",
+      "speed": null
+    }
+  ],
+  "evidence": {
+    "巢马高铁": {
+      "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202611/t20261127_352428.shtml",
+      "agency": "国家铁路局"
+    },
+    "淮蚌高铁": {
+      "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202611/t20261127_352428.shtml",
+      "agency": "国家铁路局"
+    },
+    "淮阜高铁": {
+      "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202611/t20261127_352428.shtml",
+      "agency": "国家铁路局"
+    },
+    "台湾高铁": {
+      "url": "https://www.rb.gov.tw/zh-TW/main/main_28/20250505_152320/20251104_134001/20250505_180533/",
+      "agency": "交通部铁道局",
+      "stops": [
+        "南港",
+        "台北",
+        "板桥",
+        "桃园",
+        "新竹",
+        "苗栗",
+        "台中",
+        "彰化",
+        "云林",
+        "嘉义",
+        "台南",
+        "左营"
+      ]
+    },
+    "广深港高铁·福田至香港西九龙": {
+      "url": "https://www.hyd.gov.hk/sc/our_projects/railway_projects/xrl/index.html",
+      "agency": "香港特别行政区政府路政署"
+    },
+    "广肇城际": {
+      "url": "https://www.dg.gov.cn/jjdz/dzyw/content/post_4208080.html",
+      "agency": "东莞市人民政府"
+    },
+    "广惠城际": {
+      "url": "https://www.dg.gov.cn/jjdz/dzyw/content/post_4208080.html",
+      "agency": "东莞市人民政府"
+    },
+    "广清城际": {
+      "url": "https://gzw.gz.gov.cn/qy/qydt/content/post_10911971.html",
+      "agency": "广州市国资委"
+    },
+    "京唐城际": {
+      "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202212/t20221230_2887363.html",
+      "agency": "北京市人民政府"
+    },
+    "杭衢高铁·建德至衢州": {
+      "url": "https://www.nra.gov.cn/xwzx/tpsp/tpxx/202512/t20251226_350315.shtml",
+      "agency": "国家铁路局",
+      "stops": [
+        "建德",
+        "建德南",
+        "龙游北",
+        "衢州西",
+        "江山"
+      ]
+    }
+  }
+}

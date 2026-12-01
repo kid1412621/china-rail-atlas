@@ -12,3 +12,5 @@
 [data-theme=day] .on .check{color:white}[data-theme=day] .row[aria-pressed=true],[data-theme=day] .modes button[aria-pressed=true]{background:#d8e6df}
 [data-theme=day] .compass path:first-child{fill:#294551}
 @media(max-width:550px){header small{display:none}header{gap:7px}#theme{font-size:12px}.modes button{padding:3px 7px}}
+
+:root{--slow:#dc9bdd}:root[data-theme=day]{--slow:#87348a}#additions{font-size:13px;border:1px solid currentColor;border-radius:5px;padding:3px 6px}#additions[aria-pressed=true]{color:var(--rail-edge);background:var(--station);border-color:var(--station)}
