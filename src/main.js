@@ -2,7 +2,11 @@ import { setupTheme } from "./ui/theme.js";
 import { renderList, renderDetail } from "./ui/sidebar.js";
 import "./styles/layout.css";
 import "./styles/themes.css";
-import { passenger } from "./data/passengers.js";
+import { passenger, parseTrains } from "./data/passengers.js";
+import boundariesUrl from "./data/boundaries.json?url&no-inline";
+import connectedUrl from "./data/connected.json?url&no-inline";
+import stationsUrl from "./data/stations.json?url&no-inline";
+import timetableUrl from "./data/timetable.json?url&no-inline";
 import {
   official,
   routes,
@@ -10,11 +14,11 @@ import {
   key,
   stopList,
   normalize,
-  trains,
+  trainCount,
   git,
   speeds,
   coord,
-  shapes,
+  createShapes,
 } from "./data/atlas.js";
 import { hasNumber } from "./data/train-search.js";
 import { project } from "./map/geometry.js";
@@ -32,11 +36,12 @@ $("coverage").textContent =
   " 条线路或区段。客运车次快照日期 " +
   passenger.asOf +
   "，共 " +
-  trains.length.toLocaleString("zh-CN") +
+  trainCount.toLocaleString("zh-CN") +
   " 项记录。";
 $("gitsrc").href = git;
 $("scheduleSrc").href = passenger.source;
 $("stationSrc").href = passenger.stationSource;
+$("connectedDownload").href = connectedUrl;
 setupTheme($("theme"));
 const yearSelect = $("openingYear");
 const years = [...new Set(routes.map(openingYear).filter(Boolean))].sort(
@@ -63,6 +68,48 @@ let tripPoints = [],
   tripGeometry = [],
   request = 0,
   tripStatus = "";
+let shapes, viewport;
+let trains, stations, passengerLoad;
+
+async function fetchJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Unable to load " + url);
+  return response.json();
+}
+
+function loadPassengers() {
+  passengerLoad ??= Promise.all([
+    fetchJson(timetableUrl),
+    fetchJson(stationsUrl),
+  ])
+    .then(([rows, locations]) => {
+      trains = parseTrains(rows);
+      stations = locations;
+    })
+    .catch(() => {})
+    .finally(() => {
+      passengerLoad = null;
+    });
+  return passengerLoad;
+}
+
+async function showTrainResults(index) {
+  const generation = request;
+  if (!trains) {
+    const loading = loadPassengers();
+    sync();
+    await loading;
+    if (generation !== request || mode !== "trains") return;
+  }
+  const term = normalize($("search").value);
+  const found =
+    index === undefined
+      ? term && trains?.find((t) => hasNumber(t, term))
+      : trains?.[index];
+  if (found) pickTrain(found);
+  else sync();
+}
+
 function sync() {
   const term = normalize($("search").value);
   const trainView = mode === "trains";
@@ -90,11 +137,14 @@ function sync() {
     selectedTrain,
     enabled,
     limit,
+    trains,
+    loadingTrains: Boolean(passengerLoad),
   });
   renderDetail({
     chosen,
     selectedTrain,
     tripStatus,
+    shapes,
     onClose: () => {
       clearPick();
       sync();
@@ -134,7 +184,8 @@ function setMode(m) {
   mode = m;
   limit = 50;
   $("search").value = "";
-  sync();
+  if (m === "trains") showTrainResults();
+  else sync();
 }
 $("routeMode").onclick = () => setMode("routes");
 $("trainMode").onclick = () => setMode("trains");
@@ -145,29 +196,24 @@ $("search").oninput = () => {
   if (/^[A-Z0-9]/.test(q)) mode = "trains";
   else if (q && routes.some((r) => normalize(r.name).includes(q)))
     mode = "routes";
-  sync();
-  if (mode === "trains" && q) {
-    const found = trains.find((t) => hasNumber(t, q));
-    if (found) pickTrain(found);
-  }
+  if (mode === "trains") showTrainResults();
+  else sync();
 };
 function drawTrain(t) {
   tripPoints = [];
   tripNames = [];
   for (const n of t.stops || []) {
-    const ll = passenger.stations[n];
+    const ll = stations[n];
     if (!ll) continue;
     tripNames.push(n);
     tripPoints.push(project(ll));
   }
   const count = t.stops?.length || 0;
   if (tripPoints.length < 2 && !(t.routeNames || []).length) {
-    const endpoints = [t.origin, t.destination].filter(
-      (n) => passenger.stations[n],
-    );
+    const endpoints = [t.origin, t.destination].filter((n) => stations[n]);
     if (endpoints.length === 2) {
       tripNames = endpoints;
-      tripPoints = endpoints.map((n) => project(passenger.stations[n]));
+      tripPoints = endpoints.map((n) => project(stations[n]));
     }
   }
   if (tripGeometry.length > 1) {
@@ -228,6 +274,10 @@ async function pickTrain(t) {
   }
 }
 function listClick(e) {
+  if (e.target.closest("#retryTrains")) {
+    showTrainResults();
+    return;
+  }
   if (e.target.closest("#more")) {
     limit += 50;
     sync();
@@ -235,9 +285,11 @@ function listClick(e) {
   }
   const train = e.target.closest("[data-train]");
   if (train) {
-    const t = trains[Number(train.dataset.train)];
-    $("search").value = t.number;
-    pickTrain(t);
+    const index = Number(train.dataset.train);
+    clearPick();
+    mode = "trains";
+    $("search").value = train.dataset.number ?? trains[index].number;
+    showTrainResults(index);
     return;
   }
   const b = e.target.closest("[data-route]");
@@ -266,25 +318,57 @@ $("badges").onclick = (e) => {
   viewport.redraw();
 };
 
-const render = createMapRenderer(svg);
 const points = [...new Set(routes.flatMap((route) => route.cities))].map(
   (city) => coord[city],
 );
-const viewport = createViewport(
-  svg,
-  points,
-  (box) =>
-    render(box, {
-      visible,
-      chosen,
-      selectedTrain,
-      tripPoints,
-      tripNames,
-      tripGeometry,
-      showBadges: $("badges").getAttribute("aria-pressed") === "true",
-    }),
-  (index) => pick(routes[index], false),
-);
+const mapControls = [
+  "all",
+  "openingYear",
+  "routeMode",
+  "trainMode",
+  "search",
+  "badges",
+  "plus",
+  "minus",
+  "reset",
+].map($);
+
+async function startMap() {
+  for (const control of mapControls) control.disabled = true;
+  $("list").innerHTML = '<p class="empty" role="status">正在读取线路地图…</p>';
+  let data;
+  try {
+    data = await Promise.all([
+      fetchJson(connectedUrl),
+      fetchJson(boundariesUrl),
+    ]);
+  } catch {
+    $("list").innerHTML =
+      '<p class="empty">线路地图暂时无法读取。 <button id="retryMap">重试</button></p>';
+    $("retryMap").onclick = startMap;
+    return;
+  }
+  const [connected, boundaries] = data;
+  shapes = createShapes(connected);
+  const render = createMapRenderer(svg, boundaries, shapes);
+  viewport = createViewport(
+    svg,
+    points,
+    (box) =>
+      render(box, {
+        visible,
+        chosen,
+        selectedTrain,
+        tripPoints,
+        tripNames,
+        tripGeometry,
+        showBadges: $("badges").getAttribute("aria-pressed") === "true",
+      }),
+    (index) => pick(routes[index], false),
+  );
+  for (const control of mapControls) control.disabled = false;
+  sync();
+}
 
 $("openAbout").onclick = () => $("about").showModal();
 $("closeAbout").onclick = () => $("about").close();
@@ -299,4 +383,4 @@ $("reset").onclick = () => {
   }
   sync();
 };
-sync();
+startMap();

@@ -1,5 +1,3 @@
-import rows from "./timetable.json" with { type: "json" };
-import stations from "./stations.json" with { type: "json" };
 // Public passenger timetable snapshot and WGS84 passenger map reference points.
 
 const version = "2026.11.27";
@@ -12,27 +10,28 @@ const endpoint = (n) =>
 
 const gtfs =
   "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841";
-const trains = rows.map(
-  ([
-    number,
-    origin,
-    destination,
-    stops,
-    routeNames,
-    reference,
-    description,
-    shapeId,
-  ]) => ({
-    number,
-    origin,
-    destination,
-    stops,
-    routeNames,
-    shapeId,
-    source: reference === 0 ? gtfs : reference || endpoint(number),
-    description: description || "RailLog 客运时刻表快照",
-  }),
-);
+export const parseTrains = (rows) =>
+  rows.map(
+    ([
+      number,
+      origin,
+      destination,
+      stops,
+      routeNames,
+      reference,
+      description,
+      shapeId,
+    ]) => ({
+      number,
+      origin,
+      destination,
+      stops,
+      routeNames,
+      shapeId,
+      source: reference === 0 ? gtfs : reference || endpoint(number),
+      description: description || "RailLog 客运时刻表快照",
+    }),
+  );
 const pending = new Map();
 async function retrieve(train) {
   const control = new AbortController();
@@ -135,8 +134,6 @@ export const passenger = {
     "wensimehrp (Jeremy Gao), China Railway Timetable GTFS; RailGo-Parser; © OpenStreetMap contributors. Schedules filtered by date, track geometry simplified.",
   asOf: version,
   source,
-  stations,
-  trains,
   fetchStops,
   stationSource:
     "https://github.com/linroger/china-hsr-simulation/blob/755d233b797d08090617bfae38a0ee8f0940c211/public/station-data.json",

@@ -5,12 +5,10 @@ import {
   colors,
   key,
   stopList,
-  shapes,
   services,
   git,
   openingYear,
   normalize,
-  trains,
 } from "../data/atlas.js";
 import { passenger } from "../data/passengers.js";
 import { tokens, hasNumber } from "../data/train-search.js";
@@ -44,6 +42,8 @@ export function renderList({
   selectedTrain,
   enabled,
   limit,
+  trains,
+  loadingTrains,
 }) {
   $("routeMode").setAttribute("aria-pressed", !trainView);
   $("trainMode").setAttribute("aria-pressed", trainView);
@@ -70,6 +70,13 @@ export function renderList({
     )
     .join("");
   if (trainView) {
+    if (!trains) {
+      $("count").textContent = "";
+      $("list").innerHTML = loadingTrains
+        ? '<p class="empty" role="status">正在读取客运时刻表…</p>'
+        : '<p class="empty">客运时刻表暂时无法读取。 <button id="retryTrains">重试</button></p>';
+      return;
+    }
     const results = term
       ? trains.filter(
           (t) =>
@@ -130,7 +137,13 @@ export function renderList({
       '<p class="empty">没有匹配线路，可调整时速、年份或搜索条件。</p>';
   }
 }
-export function renderDetail({ chosen, selectedTrain, tripStatus, onClose }) {
+export function renderDetail({
+  chosen,
+  selectedTrain,
+  tripStatus,
+  shapes,
+  onClose,
+}) {
   const d = $("detail");
   d.hidden = !selectedTrain && !chosen;
   if (selectedTrain) {
@@ -188,11 +201,12 @@ export function renderDetail({ chosen, selectedTrain, tripStatus, onClose }) {
       (ts.length
         ? "<p>已关联客运车次</p>" +
           ts
-            .slice(0, 8)
             .map(
               (t) =>
                 '<button class="trainchip" data-train="' +
-                trains.indexOf(t) +
+                t.index +
+                '" data-number="' +
+                esc(t.number) +
                 '">' +
                 esc(t.number) +
                 "</button>",

@@ -2,7 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
-const { passenger: PASSENGERS } = require("../src/data/passengers.js");
+const { passenger, parseTrains } = require("../src/data/passengers.js");
 const RAIL = require("../src/data/rail.json");
 const NETWORK = require("../src/data/network.json");
 const {
@@ -11,7 +11,7 @@ const {
   evidence,
   openingYears,
 } = require("../sources/official.json");
-const stationCoords = PASSENGERS.stations;
+const stationCoords = require("../src/data/stations.json");
 const cityCoords = { ...RAIL.cities, ...NETWORK.extraCities };
 const existing = new Set(
   [...RAIL.routes, ...NETWORK.extraRoutes].map((route) => route.name),
@@ -21,7 +21,7 @@ const paths = {};
 const routes = [];
 const pairs = new Map();
 
-for (const train of PASSENGERS.trains) {
+for (const train of parseTrains(require("../src/data/timetable.json"))) {
   if (!train.shapeId) continue;
   for (let i = 1; i < (train.stops?.length || 0); i++) {
     const pair = [train.stops[i - 1], train.stops[i]].sort().join("|");
@@ -59,7 +59,7 @@ async function findAlignment(names, start, end, a, b) {
       )
     )
       continue;
-    const shape = await PASSENGERS.fetchShape(train, loadShapeChunk);
+    const shape = await passenger.fetchShape(train, loadShapeChunk);
     if (!shape?.length) continue;
     function nearest(point) {
       return shape.reduce(

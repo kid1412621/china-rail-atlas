@@ -1,12 +1,11 @@
-import boundaries from "../data/boundaries.json";
-import { routes, services, colors, key, coord, shapes } from "../data/atlas.js";
+import { routes, services, colors, key, coord } from "../data/atlas.js";
 import { dPath } from "./geometry.js";
 
 const major =
   "北京 上海 广州 深圳 武汉 郑州 长沙 成都 重庆 西安 兰州 乌鲁木齐 哈尔滨 沈阳 长春 杭州 南京 昆明 贵阳 南宁 合肥 福州 厦门 南昌 济南 天津 西宁 银川 太原 呼和浩特 海口".split(
     " ",
   );
-export function createMapRenderer(svg) {
+export function createMapRenderer(svg, boundaries, shapes) {
   const $ = (id) => document.getElementById(id);
   const groups = ["land", "grid", "lines", "nodes", "labels"];
   function node(tag, attributes, root = svg) {
