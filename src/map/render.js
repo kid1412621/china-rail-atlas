@@ -1,0 +1,302 @@
+import boundaries from "../data/boundaries.json";
+import { routes, services, colors, key, coord, shapes } from "../data/atlas.js";
+import { dPath } from "./geometry.js";
+
+const major =
+  "北京 上海 广州 深圳 武汉 郑州 长沙 成都 重庆 西安 兰州 乌鲁木齐 哈尔滨 沈阳 长春 杭州 南京 昆明 贵阳 南宁 合肥 福州 厦门 南昌 济南 天津 西宁 银川 太原 呼和浩特 海口".split(
+    " ",
+  );
+export function createMapRenderer(svg) {
+  const $ = (id) => document.getElementById(id);
+  const groups = ["land", "grid", "lines", "nodes", "labels"];
+  function node(tag, attributes, root = svg) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attributes)) el.setAttribute(k, v);
+    root.append(el);
+    return el;
+  }
+  for (const id of groups) node("g", { id: "g-" + id });
+  const group = (id) => $("g-" + id);
+  node(
+    "path",
+    {
+      d: boundaries.land,
+      fill: "var(--land)",
+      stroke: "var(--border-map)",
+      "stroke-width": 0.65,
+    },
+    group("land"),
+  );
+  node(
+    "path",
+    {
+      d: boundaries.provinces,
+      fill: "none",
+      stroke: "var(--border-map)",
+      "stroke-width": 0.6,
+      opacity: 0.9,
+    },
+    group("land"),
+  );
+  for (let x = -300; x < 1400; x += 75)
+    node(
+      "path",
+      { d: "M" + x + " -500v1800", stroke: "#c7dfea", opacity: 0.05 },
+      group("grid"),
+    );
+  for (let y = -450; y < 1200; y += 90)
+    node(
+      "path",
+      { d: "M-400 " + y + "h2000", stroke: "#c7dfea", opacity: 0.05 },
+      group("grid"),
+    );
+
+  return function render(
+    box,
+    {
+      visible,
+      chosen,
+      selectedTrain,
+      tripPoints,
+      tripGeometry,
+      tripNames,
+      showBadges,
+    },
+  ) {
+    if (!box) return;
+    svg.setAttribute("viewBox", [box.x, box.y, box.w, box.h].join(" "));
+    for (const id of ["lines", "nodes", "labels"]) group(id).replaceChildren();
+    const k = box.w / (svg.clientWidth || 1),
+      ordered = visible
+        .filter((r) => r !== chosen)
+        .concat(chosen ? [chosen] : []),
+      names = new Map();
+    for (const r of ordered) {
+      const active = !chosen || r === chosen,
+        c = colors[key(r)];
+      const style = {
+        d: shapes.get(r).d,
+        fill: "none",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+      };
+      const shape = shapes.get(r);
+      if (active)
+        node(
+          "path",
+          { ...style, stroke: "var(--rail-edge)", "stroke-width": 5 * k },
+          group("lines"),
+        );
+      node(
+        "path",
+        {
+          ...style,
+          stroke: c,
+          "stroke-width": (r === chosen ? 3.8 : 2.6) * k,
+          opacity: active ? (shape.gis ? 0.62 : 0.85) : 0.22,
+        },
+        group("lines"),
+      );
+      if (shape.measured)
+        node(
+          "path",
+          {
+            ...style,
+            d: shape.measured,
+            stroke: c,
+            "stroke-width": (r === chosen ? 3.8 : 2.6) * k,
+            opacity: active ? 1 : 0.22,
+          },
+          group("lines"),
+        );
+      const hit = node(
+        "path",
+        {
+          ...style,
+          stroke: "transparent",
+          "stroke-width": 11 * k,
+          "pointer-events": "stroke",
+          cursor: "pointer",
+        },
+        group("lines"),
+      );
+      hit.dataset.route = routes.indexOf(r);
+      for (const [i, n] of r.cities.entries()) {
+        const prior = names.get(n);
+        names.set(n, {
+          count: (prior?.count || 0) + 1,
+          point: shape.anchors[i] || coord[n],
+        });
+      }
+    }
+    const weights = (n) =>
+      (chosen?.cities.includes(n) ? 200 : 0) +
+      (major.includes(n) ? 100 : 0) +
+      names.get(n).count;
+    const occupied = [];
+    for (const n of [...names.keys()].sort((a, b) => weights(b) - weights(a))) {
+      const [x, y] = chosen?.cities.includes(n)
+        ? shapes.get(chosen).anchors[chosen.cities.indexOf(n)]
+        : names.get(n).point;
+      if (x < box.x || y < box.y || x > box.x + box.w || y > box.y + box.h)
+        continue;
+      const important = major.includes(n) || names.get(n).count > 1,
+        active = !chosen || chosen.cities.includes(n);
+      node(
+        "circle",
+        {
+          cx: x,
+          cy: y,
+          r: k * (important ? 3.4 : 1.9),
+          fill: active ? "var(--station)" : "#85919b",
+          stroke: "var(--station-edge)",
+          "stroke-width": 1.2 * k,
+          "pointer-events": "none",
+        },
+        group("nodes"),
+      );
+      if (!active || (!important && !chosen && k > 0.65)) continue;
+      const fs = important ? 13 : 11,
+        w = (n.length * fs + 4) * k,
+        h = (fs + 4) * k;
+      for (const [dx, dy] of [
+        [5, -5],
+        [5, 14],
+        [-w / k - 5, -5],
+        [-w / k - 5, 14],
+      ]) {
+        const l = x + dx * k,
+          b = y + dy * k,
+          t = b - h,
+          rt = l + w;
+        if (occupied.some((a) => a[0] < rt && a[2] > l && a[1] < b && a[3] > t))
+          continue;
+        occupied.push([l, t, rt, b]);
+        const label = node(
+          "text",
+          {
+            x: l,
+            y: b,
+            class: "lab",
+            "font-size": fs * k,
+            style: "stroke-width:" + 2.6 * k,
+          },
+          group("labels"),
+        );
+        label.textContent = n;
+        break;
+      }
+    }
+    if (showBadges) {
+      for (const r of chosen ? [chosen] : visible) {
+        const number =
+          selectedTrain?.number || services.get(r.name)?.[0]?.number;
+        if (!number) continue;
+        const pts = shapes.get(r).points,
+          w = (number.length * 6.5 + 8) * k,
+          h = 15 * k;
+        for (const fraction of [0.5, 0.3, 0.7, 0.15, 0.85]) {
+          const [x, y] = pts[Math.floor((pts.length - 1) * fraction)],
+            l = x - w / 2,
+            t = y + 5 * k;
+          if (
+            l < box.x ||
+            l + w > box.x + box.w ||
+            t < box.y ||
+            t + h > box.y + box.h ||
+            occupied.some(
+              (a) => a[0] < l + w && a[2] > l && a[1] < t + h && a[3] > t,
+            )
+          )
+            continue;
+          const g = node("g", { "pointer-events": "none" }, group("labels"));
+          node(
+            "rect",
+            {
+              x: l,
+              y: t,
+              width: w,
+              height: h,
+              rx: 3 * k,
+              fill: "var(--badge)",
+              stroke: colors[key(r)],
+              "stroke-width": 0.8 * k,
+            },
+            g,
+          );
+          node(
+            "text",
+            {
+              x,
+              y: t + 11 * k,
+              "text-anchor": "middle",
+              fill: "var(--badge-text)",
+              "font-family": "monospace",
+              "font-size": 10 * k,
+            },
+            g,
+          ).textContent = number;
+          occupied.push([l, t, l + w, t + h]);
+          break;
+        }
+      }
+    }
+    if (selectedTrain && (tripPoints.length || tripGeometry.length)) {
+      const g = group("labels");
+      const servicePath = tripGeometry.length ? tripGeometry : tripPoints;
+      node(
+        "path",
+        {
+          d: dPath(servicePath),
+          fill: "none",
+          stroke: "var(--service)",
+          "stroke-width": 3 * k,
+          "stroke-linejoin": "round",
+          "pointer-events": "none",
+        },
+        g,
+      );
+      for (let i = 0; i < tripPoints.length; i++) {
+        const [x, y] = tripPoints[i];
+        node(
+          "circle",
+          {
+            cx: x,
+            cy: y,
+            r: 3 * k,
+            fill: "var(--station)",
+            stroke: "var(--service)",
+            "stroke-width": 1.2 * k,
+          },
+          g,
+        );
+        if (i === 0 || i === tripPoints.length - 1 || k < 0.22)
+          node(
+            "text",
+            {
+              x: x + 5 * k,
+              y: y - 5 * k,
+              class: "lab",
+              "font-size": 12 * k,
+              style: "stroke-width:" + 2 * k,
+            },
+            g,
+          ).textContent = tripNames[i];
+      }
+      if (showBadges) {
+        const [x, y] = servicePath[Math.floor(servicePath.length / 2)];
+        node(
+          "text",
+          {
+            x: x + 6 * k,
+            y: y + 15 * k,
+            class: "lab",
+            "font-size": 13 * k,
+            style: "stroke-width:" + 3 * k,
+          },
+          g,
+        ).textContent = selectedTrain.number;
+      }
+    }
+  };
+}

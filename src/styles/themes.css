@@ -1,0 +1,171 @@
+:root {
+  color-scheme: dark;
+  --land: #213442;
+  --border-map: #425766;
+  --rail-edge: #11212b;
+  --station: #e5e9dc;
+  --station-edge: #19303c;
+  --badge: #172731;
+  --badge-text: #f4f5eb;
+  --service: #64cde2;
+  --s350: #ffc05e;
+  --s300: #ff827d;
+  --s250: #5cd9c0;
+  --s200: #9ba7ff;
+  --s0: #aab7c2;
+}
+#theme {
+  margin-left: auto;
+  border: 1px solid #4b5a66;
+  border-radius: 6px;
+  padding: 6px;
+  color: inherit;
+  background: #192733;
+  font: inherit;
+  font-size: 13px;
+}
+header button {
+  margin-left: 0;
+}
+.modes {
+  display: flex;
+  gap: 4px;
+}
+.modes button,
+.more {
+  font-size: 14px;
+  border-radius: 5px;
+  padding: 5px 8px;
+  color: inherit;
+}
+.modes button[aria-pressed="true"] {
+  background: #33495a;
+  font-weight: 650;
+}
+.more {
+  width: 100%;
+  margin: 6px auto;
+}
+#detail .trainchip {
+  float: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--service);
+  padding: 3px 6px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  margin: 2px 2px 2px 0;
+}
+:root[data-theme="day"] {
+  color-scheme: light;
+  --land: #e2e9e2;
+  --border-map: #b2bfb9;
+  --rail-edge: #f8faf5;
+  --station: #fff;
+  --station-edge: #425b63;
+  --badge: #fff;
+  --badge-text: #263d45;
+  --service: #096f80;
+  --s350: #ab5300;
+  --s300: #bd3f4b;
+  --s250: #007b67;
+  --s200: #5e55ae;
+  --s0: #5c6c74;
+}
+[data-theme="day"] body,
+[data-theme="day"] header,
+[data-theme="day"] aside,
+[data-theme="day"] dialog,
+[data-theme="day"] #detail,
+[data-theme="day"] .zoom,
+[data-theme="day"] .maphead,
+[data-theme="day"] #theme {
+  background: #f7faf7;
+  color: #243c45;
+  border-color: #afbdba;
+}
+[data-theme="day"] .map {
+  background: #c2dee8;
+}
+[data-theme="day"] .lab {
+  fill: #25404a;
+  stroke: #f5faf5;
+}
+[data-theme="day"] section + section,
+[data-theme="day"] .row,
+[data-theme="day"] .zoom button + button {
+  border-color: #ccd6d0;
+}
+[data-theme="day"] .minor,
+[data-theme="day"] .mono,
+[data-theme="day"] header small,
+[data-theme="day"] p,
+[data-theme="day"] .row small,
+[data-theme="day"] .filter small,
+[data-theme="day"] .filter .n,
+[data-theme="day"] .note,
+[data-theme="day"] .compass {
+  color: #486068;
+}
+[data-theme="day"] input {
+  background: white;
+  border-color: #a4b4b3;
+  color: #20383e;
+}
+[data-theme="day"] #badges,
+[data-theme="day"] dialog a,
+[data-theme="day"] #detail a,
+[data-theme="day"] dialog h3 {
+  color: #824900;
+}
+[data-theme="day"] .on .check {
+  color: white;
+}
+[data-theme="day"] .row[aria-pressed="true"],
+[data-theme="day"] .modes button[aria-pressed="true"] {
+  background: #d8e6df;
+}
+[data-theme="day"] .compass path:first-child {
+  fill: #294551;
+}
+@media (max-width: 550px) {
+  header small {
+    display: none;
+  }
+  header {
+    gap: 7px;
+  }
+  #theme {
+    font-size: 12px;
+  }
+  .modes button {
+    padding: 3px 7px;
+  }
+}
+
+:root {
+  --slow: #dc9bdd;
+}
+:root[data-theme="day"] {
+  --slow: #87348a;
+}
+.opening-year {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.opening-year select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--border-map);
+  background: var(--badge);
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+@media (max-width: 720px) {
+  .opening-year {
+    margin-top: 6px;
+  }
+  .opening-year select {
+    padding: 2px 5px;
+  }
+}

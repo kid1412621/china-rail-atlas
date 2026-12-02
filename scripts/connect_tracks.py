@@ -1,5 +1,5 @@
 """Build continuous display paths from already clipped, ODbL-licensed track segments.
-Usage: python connect_tracks.py INPUT.json OUTPUT.js (input: cities, routes, geometry).
+Usage: python connect_tracks.py INPUT.json OUTPUT.json (input: cities, routes, geometry).
 """
 import json
 import math
@@ -71,4 +71,4 @@ for r in data['routes']:
     line=connect(stops,data['geometry'].get(r['name'],[]))
     assert len(line[0])>=2 and (not line[1] or len(line[1])==len(line[0])-1)
     result[r['name']]=line
-Path(sys.argv[2]).write_text('// Derived from OpenStreetMap, ODbL 1.0. False edges are schematic.\nwindow.CONNECTED='+json.dumps(result,ensure_ascii=False,separators=(',',':'))+';\n')
+Path(sys.argv[2]).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
