@@ -1385,6 +1385,97 @@
       "url": "https://www.shanghai.gov.cn/nw9822/20200906/0001-9822_661930.html",
       "agency": "上海市人民政府",
       "speed": null
+    },
+    {
+      "name": "巴南高铁",
+      "stops": [
+        "南充北",
+        "蓬安西",
+        "仪陇",
+        "马鞍",
+        "巴中西",
+        "巴中东"
+      ],
+      "url": "https://www.cq.gov.cn/ywdt/bmts/202406/t20240627_13328782.html",
+      "agency": "重庆市人民政府",
+      "speed": 250,
+      "design": 250,
+      "supporting": {
+        "url": "https://cq.gov.cn/ywdt/bmts/202405/t20240523_13231399.html",
+        "agency": "全线站点资料"
+      },
+      "alignmentTrain": "D5124"
+    },
+    {
+      "name": "达成铁路（遂宁至达州动车区段）",
+      "stops": [
+        "遂宁",
+        "蓬溪",
+        "南充",
+        "蓬安",
+        "营山",
+        "土溪",
+        "达州"
+      ],
+      "url": "https://www.chinanews.com/gn/news/2009/07-07/1763332.shtml",
+      "agency": "中国新闻网",
+      "speed": 160,
+      "design": 160,
+      "supporting": {
+        "url": "https://journey.china-emu.cn/RailRoads/Line/?LineName=%E8%BE%BE%E6%88%90%E9%93%81%E8%B7%AF%EF%BC%88%E5%8F%8A%E8%81%94%E7%BB%9C%E7%BA%BF%EF%BC%89",
+        "agency": "动车组列车网运营资料"
+      },
+      "alignmentTrain": "C721"
+    },
+    {
+      "name": "达成铁路及南充西联络线（蓬溪至南充北）",
+      "stops": [
+        "蓬溪",
+        "南充北"
+      ],
+      "url": "https://www.crecg.com/web/xwzx61/zfgsdt39/2025021110093134967/index.html",
+      "agency": "中国中铁",
+      "speed": null,
+      "supporting": {
+        "url": "https://jprailfan.com/tools/stat/index.php?linename=%E5%8D%97%E5%85%85%E8%A5%BF%E8%81%94%E7%BB%9C%E7%BA%BF",
+        "agency": "南充西联络线接轨资料"
+      },
+      "alignmentTrain": "C913"
+    },
+    {
+      "name": "兰渝铁路（广元至重庆北动车区段）",
+      "stops": [
+        "广元",
+        "苍溪",
+        "阆中",
+        "南部",
+        "南充北",
+        "武胜",
+        "合川",
+        "重庆北"
+      ],
+      "url": "https://www.xinhuanet.com/politics/2016-05/15/c_128983503.htm",
+      "agency": "新华网",
+      "speed": 200,
+      "design": 160,
+      "alignmentTrain": "D1712/D1713"
+    },
+    {
+      "name": "兰渝铁路（兰州至广元动车区段）",
+      "stops": [
+        "兰州",
+        "渭源",
+        "漳县",
+        "岷县",
+        "哈达铺",
+        "陇南",
+        "广元"
+      ],
+      "url": "https://sc.cnr.cn/sc/2014cd/20170922/t20170922_523960401.shtml",
+      "agency": "央广网",
+      "speed": null,
+      "design": 160,
+      "alignmentTrain": "D188"
     }
   ],
   "evidence": {
@@ -1468,6 +1559,21 @@
     },
     "青藏铁路（西宁至格尔木动车段）": {
       "openingNote": "此处年份指该段动车组客运开通。"
+    },
+    "达成铁路（遂宁至达州动车区段）": {
+      "url": "https://www.chinanews.com/gn/news/2009/07-07/1763332.shtml",
+      "agency": "中国新闻网",
+      "openingNote": "所示路段按达成铁路扩能改造投运年份记录。"
+    },
+    "兰渝铁路（广元至重庆北动车区段）": {
+      "url": "https://www.xinhuanet.com/politics/2016-05/15/c_128983503.htm",
+      "agency": "新华网",
+      "openingNote": "2015 年开通客运，2016 年开行动车组。"
+    },
+    "兰渝铁路（兰州至广元动车区段）": {
+      "url": "https://sc.cnr.cn/sc/2014cd/20170922/t20170922_523960401.shtml",
+      "agency": "央广网",
+      "openingNote": "按兰州至广元区段贯通办理客运的年份记录。"
     }
   },
   "openingYears": {
@@ -1695,6 +1801,9 @@
     "日喀则铁路": 2014,
     "大丽铁路（动车客运区段）": 2018,
     "宁启铁路（南通至启东段）": 2019,
-    "上海金山铁路": 2012
+    "上海金山铁路": 2012,
+    "达成铁路（遂宁至达州动车区段）": 2009,
+    "兰渝铁路（广元至重庆北动车区段）": 2015,
+    "兰渝铁路（兰州至广元动车区段）": 2017
   }
 }

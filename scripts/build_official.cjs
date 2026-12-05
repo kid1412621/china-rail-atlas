@@ -21,7 +21,8 @@ const paths = {};
 const routes = [];
 const pairs = new Map();
 
-for (const train of parseTrains(require("../src/data/timetable.json"))) {
+const trains = parseTrains(require("../src/data/timetable.json"));
+for (const train of trains) {
   if (!train.shapeId) continue;
   for (let i = 1; i < (train.stops?.length || 0); i++) {
     const pair = [train.stops[i - 1], train.stops[i]].sort().join("|");
@@ -44,6 +45,45 @@ const distance = (a, b) =>
     a[1] - b[1],
   );
 
+function nearest(shape, point) {
+  return shape.reduce(
+    (best, p, i) => {
+      const km = distance(p, point);
+      return km < best.km ? { i, km } : best;
+    },
+    { i: 0, km: Infinity },
+  );
+}
+
+// The explicitly sourced timetable shapes are simplified. Check every station
+// in sequence, and leave links from the shape to the station marked schematic.
+async function clipReferenceTrain(number, stops, anchors) {
+  const train = trains.find((candidate) => candidate.number === number);
+  assert(
+    train &&
+      [stops[0], stops.at(-1)].every((stop) => train.stops.includes(stop)),
+    number,
+  );
+  const shape = await passenger.fetchShape(train, loadShapeChunk);
+  const matches = anchors.map((point) => nearest(shape, point));
+  const direction = Math.sign(matches.at(-1).i - matches[0].i);
+  assert(
+    direction &&
+      matches.every(
+        ({ i, km }, k) =>
+          km <= 4 && (!k || (i - matches[k - 1].i) * direction > 0),
+      ),
+    "Reference alignment does not match station sequence: " + number,
+  );
+
+  return matches.slice(1).map(({ i }, k) => {
+    const start = matches[k].i;
+    return direction > 0
+      ? shape.slice(start, i + 1)
+      : shape.slice(i, start + 1).reverse();
+  });
+}
+
 // Use the timetable alignment only when an independent third station agrees
 // with the station sequence and the alignment passes both station locations.
 async function findAlignment(names, start, end, a, b) {
@@ -61,17 +101,8 @@ async function findAlignment(names, start, end, a, b) {
       continue;
     const shape = await passenger.fetchShape(train, loadShapeChunk);
     if (!shape?.length) continue;
-    function nearest(point) {
-      return shape.reduce(
-        (best, p, i) => {
-          const km = distance(p, point);
-          return km < best.km ? { i, km } : best;
-        },
-        { i: 0, km: Infinity },
-      );
-    }
-    const u = nearest(a),
-      v = nearest(b);
+    const u = nearest(shape, a),
+      v = nearest(shape, b);
     if (Math.max(u.km, v.km) > 1.25 || Math.abs(u.i - v.i) < 2) continue;
     const clip = shape.slice(Math.min(u.i, v.i), Math.max(u.i, v.i) + 1);
     const length = clip.reduce(
@@ -95,6 +126,7 @@ async function build() {
       supporting,
       coordinates,
       osmPath,
+      alignmentTrain,
     } = row;
     assert(!existing.has(name), name);
     existing.add(name);
@@ -117,6 +149,9 @@ async function build() {
       console.log("Missing end station:", name);
       continue;
     }
+    const reference =
+      alignmentTrain &&
+      (await clipReferenceTrain(alignmentTrain, cities, anchors));
     const points = [anchors[0]],
       measured = [];
     function append(point, exact) {
@@ -127,6 +162,7 @@ async function build() {
     for (let i = 1; i < anchors.length; i++) {
       const clip =
         osmPath ||
+        reference?.[i - 1] ||
         (await findAlignment(
           stops,
           cities[i - 1],
