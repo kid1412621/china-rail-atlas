@@ -129,7 +129,15 @@ export function createViewport(svg, points, render, onPick) {
       box = { ...home };
     },
     focus(points, padding) {
-      box = fit(bounds(points, padding));
+      const target = fit(bounds(points, padding));
+      const w = Math.max(target.w, home.w / 64);
+      const h = (w * target.h) / target.w;
+      box = {
+        x: target.x + (target.w - w) / 2,
+        y: target.y + (target.h - h) / 2,
+        w,
+        h,
+      };
     },
     redraw: draw,
   };

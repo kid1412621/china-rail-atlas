@@ -1,6 +1,7 @@
 import {
   routes,
   mapRoutes,
+  projects,
   routeColor,
   official,
   speeds,
@@ -116,20 +117,27 @@ export function renderList({
           ? '<button class="more" id="more">显示更多车次</button>'
           : "") || '<p class="empty">当前快照未收录这个客运车次。</p>';
   } else {
-    const building = visible.filter((route) => route.underConstruction).length;
+    const building = visible.filter(
+      (route) => route.project === "construction",
+    ).length;
+    const planned = visible.filter(
+      (route) => route.project === "planning",
+    ).length;
     $("count").textContent =
       visible.length -
-      building +
+      building -
+      planned +
       " / " +
       routes.length +
       " 条" +
-      (building ? " · 在建 " + building : "");
+      (building ? " · 在建 " + building : "") +
+      (planned ? " · 规划 " + planned : "");
     $("list").innerHTML =
       visible
         .map(
           (r) =>
             '<button class="row' +
-            (r.underConstruction ? " construction-row" : "") +
+            (r.project ? " " + r.project + "-row" : "") +
             '" aria-pressed="' +
             (r === chosen) +
             '" data-route="' +
@@ -141,7 +149,7 @@ export function renderList({
             "</strong><small>" +
             esc(stopList(r)[0] + " — " + stopList(r).at(-1)) +
             "</small></span><em>" +
-            (r.underConstruction ? "在建" : r.speed || "待核实") +
+            (r.project ? projects[r.project].label : r.speed || "待核实") +
             "</em></button>",
         )
         .join("") ||
@@ -178,19 +186,23 @@ export function renderDetail({
       esc(tripStatus) +
       "</p>" +
       link(t.source || passenger.source, "车次资料");
-  } else if (chosen?.underConstruction) {
+  } else if (chosen?.project) {
     d.style.setProperty("--c", routeColor(chosen));
     d.innerHTML =
       '<button id="close" aria-label="关闭详情">×</button><strong>' +
       esc(chosen.name) +
-      "</strong> <small>在建 · 设计时速 " +
-      esc(chosen.design) +
-      " km/h</small><p>" +
+      "</strong> <small>" +
+      projects[chosen.project].label +
+      (chosen.design ? " · 设计时速 " + esc(chosen.design) + " km/h" : "") +
+      "</small><p>" +
       esc(chosen.progress) +
       '</p><p class="metadata">资料日期 ' +
       esc(chosen.statusDate) +
       " · 沿线地点连线示意</p>" +
-      link(chosen.source, "建设进度资料");
+      link(
+        chosen.source,
+        chosen.project === "planning" ? "官方规划资料" : "项目建设资料",
+      );
   } else if (chosen) {
     const r = chosen,
       e = official.evidence[r.name],

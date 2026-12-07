@@ -84,6 +84,11 @@
             <span aria-hidden="true" class="construction-swatch"></span>
             显示在建线路
           </label>
+          <label class="construction-toggle">
+            <input type="checkbox" id="planningToggle" />
+            <span aria-hidden="true" class="planning-swatch"></span>
+            显示规划线路
+          </label>
         </section>
         <section class="routes">
           <div class="line">
@@ -99,6 +104,17 @@
             placeholder="搜索客运车次、线路或城市"
             aria-label="搜索客运车次、线路或城市"
           />
+          <label class="line opening-year" for="hub">
+            <span>铁路枢纽</span>
+            <select id="hub">
+              <option value="">全国</option>
+              <option>昆明</option>
+              <option>武汉</option>
+              <option>上海</option>
+              <option>北京</option>
+              <option>成都</option>
+            </select>
+          </label>
           <div id="list"></div>
         </section>
       </aside>
@@ -136,9 +152,12 @@
         <button id="closeAbout" aria-label="关闭">✕</button>
       </div>
       <p id="coverage"></p>
+      <p>
+        铁路枢纽视图分别标出同城车站。不同站之间仅绘制有铁路径路资料的连接；同城换乘请核对车票上的车站名称。
+      </p>
       <h3>线路与时速</h3>
       <p>
-        在建线路用虚线表示，按沿线地点绘制走向示意。点击线路可查看建设进度、资料日期和设计时速。
+        在建线路用紫色虚线表示，规划线路用蓝色点划线表示。两类线路均为走向示意，详情附资料日期和出处。
       </p>
       <p>
         开通年份按地图中所列线路或区段办理客运的年份填写，分期通车但尚未拆分显示的线路取图示区段贯通的年份。年份、时速与搜索可同时筛选。颜色表示有资料支持的最高运营时速。仅有设计时速的线路归入“待核实”。运营线路中，实线表示已匹配的轨迹，点线表示缺少轨迹的站间示意。车次视图优先显示时刻表配套轨迹；缺少轨迹时按经停顺序连线，仅有起讫位置时单独注明。

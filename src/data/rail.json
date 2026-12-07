@@ -451,61 +451,6 @@
   },
   "routes": [
     {
-      "name": "京沪高铁",
-      "speed": 350,
-      "cities": [
-        "北京",
-        "天津",
-        "济南",
-        "徐州",
-        "蚌埠",
-        "南京",
-        "苏州",
-        "上海"
-      ],
-      "source": "https://cjrb.cjn.cn/html/2024-06/16/content_151732_928020.htm",
-      "year": 2024
-    },
-    {
-      "name": "京广高铁",
-      "speed": 350,
-      "cities": [
-        "北京",
-        "石家庄",
-        "郑州",
-        "武汉",
-        "长沙",
-        "衡阳",
-        "韶关",
-        "广州"
-      ],
-      "source": "https://cjrb.cjn.cn/html/2024-06/16/content_151732_928020.htm",
-      "year": 2024
-    },
-    {
-      "name": "京哈高铁·京沈段",
-      "speed": 350,
-      "cities": [
-        "北京",
-        "承德",
-        "朝阳",
-        "阜新",
-        "沈阳"
-      ],
-      "source": "https://paper.people.com.cn/rmrb/pc/content/202601/23/content_30135177.html",
-      "year": 2026
-    },
-    {
-      "name": "京津城际",
-      "speed": 350,
-      "cities": [
-        "北京",
-        "天津"
-      ],
-      "source": "https://cjrb.cjn.cn/html/2024-06/16/content_151732_928020.htm",
-      "year": 2024
-    },
-    {
       "name": "成渝高铁",
       "speed": 350,
       "cities": [
@@ -524,19 +469,6 @@
         "莆田",
         "泉州",
         "厦门"
-      ],
-      "source": "https://cjrb.cjn.cn/html/2024-06/16/content_151732_928020.htm",
-      "year": 2024
-    },
-    {
-      "name": "沪宁沿江高铁",
-      "speed": 350,
-      "cities": [
-        "南京",
-        "常州",
-        "江阴",
-        "张家港",
-        "太仓"
       ],
       "source": "https://cjrb.cjn.cn/html/2024-06/16/content_151732_928020.htm",
       "year": 2024
@@ -585,22 +517,6 @@
       ],
       "source": "https://gx.people.com.cn/n2/2023/1008/c179464-40595686.html",
       "year": 2023
-    },
-    {
-      "name": "沪昆高铁·长昆段",
-      "speed": 300,
-      "cities": [
-        "长沙",
-        "怀化",
-        "凯里",
-        "贵阳",
-        "安顺",
-        "盘州",
-        "曲靖",
-        "昆明"
-      ],
-      "source": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E6%B2%AA%E6%98%86%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF",
-      "year": 2026
     },
     {
       "name": "徐兰高铁·郑徐段",

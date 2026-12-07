@@ -1,8 +1,14 @@
-import { mapRoutes, services, routeColor, coord } from "../data/atlas.js";
+import {
+  mapRoutes,
+  services,
+  routeColor,
+  coord,
+  projects,
+} from "../data/atlas.js";
 import { dPath, classifiedPaths } from "./geometry.js";
 
 const major = new Set(
-  "北京 上海 广州 深圳 武汉 郑州 长沙 成都 重庆 西安 兰州 乌鲁木齐 哈尔滨 沈阳 长春 杭州 南京 昆明 贵阳 南宁 合肥 福州 厦门 南昌 济南 天津 西宁 银川 太原 呼和浩特 海口".split(
+  "北京南 上海 广州 深圳 武汉 郑州 长沙 成都 重庆 西安 兰州 乌鲁木齐 哈尔滨 沈阳 长春 杭州 南京 昆明 贵阳 南宁 合肥 福州 厦门 南昌 济南 天津 西宁 银川 太原 呼和浩特 海口".split(
     " ",
   ),
 );
@@ -95,17 +101,17 @@ export function createMapRenderer(svg, boundaries, shapes) {
           group("lines"),
         );
       const width = (r === chosen ? 3.8 : 2.6) * k;
-      if (r.underConstruction || shape.schematic)
+      if (r.project || shape.schematic)
         node(
           "path",
           {
             ...style,
-            d: r.underConstruction ? shape.d : shape.schematic,
+            d: r.project ? shape.d : shape.schematic,
             stroke: c,
-            "stroke-dasharray": r.underConstruction
-              ? `${6 * k} ${5 * k}`
+            "stroke-dasharray": r.project
+              ? projects[r.project].dash.map((unit) => unit * k).join(" ")
               : `${0.6 * k} ${4.5 * k}`,
-            class: r.underConstruction ? "construction-path" : "schematic-path",
+            class: r.project ? r.project + "-path" : "schematic-path",
             "stroke-width": width,
             opacity: active ? 0.75 : 0.18,
           },
@@ -142,9 +148,7 @@ export function createMapRenderer(svg, boundaries, shapes) {
           count: (prior?.count || 0) + 1,
           endpoint: prior?.endpoint || i === 0 || i === r.cities.length - 1,
           point:
-            r.underConstruction && prior
-              ? prior.point
-              : shape.anchors[i] || coord[n],
+            r.project && prior ? prior.point : shape.anchors[i] || coord[n],
         });
       }
     }

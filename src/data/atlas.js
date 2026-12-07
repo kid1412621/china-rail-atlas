@@ -1,4 +1,5 @@
 import construction from "./construction.json";
+import planning from "./planning.json";
 import rail from "./rail.json";
 import { extraCities, extraRoutes, meta } from "./network.json";
 import official from "./official.json";
@@ -6,14 +7,23 @@ import { project, dPath, classifiedPaths } from "../map/geometry.js";
 
 const cities = { ...official.coords, ...rail.cities, ...extraCities };
 const routes = [...rail.routes, ...extraRoutes, ...official.routes];
-const constructionRoutes = construction.map((route) => ({
-  ...route,
-  cities: route.waypoints.map(([name]) => name),
-  underConstruction: true,
-}));
-const mapRoutes = [...routes, ...constructionRoutes];
+const projectRoutes = (data, project) =>
+  data.map((route) => ({
+    ...route,
+    cities: route.waypoints.map(([name]) => name),
+    project,
+  }));
+const mapRoutes = [
+  ...routes,
+  ...projectRoutes(construction, "construction"),
+  ...projectRoutes(planning, "planning"),
+];
+const projects = {
+  construction: { label: "在建", dash: [6, 5] },
+  planning: { label: "规划", dash: [8, 3, 1, 3] },
+};
 const routeColor = (route) =>
-  route.underConstruction ? "var(--construction)" : colors[key(route)];
+  route.project ? `var(--${route.project})` : colors[key(route)];
 const openingYear = (r) => official.openingYears[r.name] ?? null;
 const key = (r) => (r.speed && r.speed < 200 ? -1 : r.speed || 0);
 const stopList = (r) => r.stops || official.evidence[r.name]?.stops || r.cities;
@@ -43,7 +53,7 @@ const coord = Object.fromEntries(
 function createShapes(connected) {
   return new Map(
     mapRoutes.map((route) => {
-      const [ll, observed, anchors] = route.underConstruction
+      const [ll, observed, anchors] = route.project
           ? [route.waypoints.map(([, lon, lat]) => [lon, lat]), []]
           : connected[route.name] || official.paths[route.name],
         points = ll.map(project);
@@ -67,6 +77,7 @@ export {
   official,
   routes,
   mapRoutes,
+  projects,
   routeColor,
   openingYear,
   key,

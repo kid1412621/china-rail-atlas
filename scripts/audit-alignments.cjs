@@ -5,9 +5,10 @@ const network = require("../src/data/network.json");
 const official = require("../src/data/official.json");
 const connected = require("../src/data/connected.json");
 const construction = require("../src/data/construction.json");
+const planning = require("../src/data/planning.json");
 
 const routes = [...rail.routes, ...network.extraRoutes, ...official.routes];
-const names = [...routes, ...construction].map(({ name }) => name);
+const names = [...routes, ...construction, ...planning].map(({ name }) => name);
 assert.equal(new Set(names).size, names.length, "Duplicate route names");
 
 const validPoint = (point) =>
@@ -54,7 +55,7 @@ const results = routes.map(({ name, cities }) => {
   return { name, measuredKm, schematicKm, longestGapKm };
 });
 
-for (const { name, waypoints } of construction) {
+for (const { name, waypoints } of [...construction, ...planning]) {
   assert(
     waypoints.length >= 2 &&
       waypoints.every(([, ...point]) => validPoint(point)),
@@ -72,6 +73,7 @@ console.log(
       ).length,
       fullyMatched: results.filter(({ schematicKm }) => !schematicKm).length,
       constructionSchematic: construction.length,
+      planningSchematic: planning.length,
     },
     null,
     2,

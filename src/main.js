@@ -1,3 +1,4 @@
+import { hubs } from "./data/hubs.js";
 import { setupTheme } from "./ui/theme.js";
 import { renderList, renderDetail } from "./ui/sidebar.js";
 import "./styles/layout.css";
@@ -113,25 +114,28 @@ async function showTrainResults(index) {
 }
 
 function sync() {
-  const term = normalize($("search").value);
   const trainView = mode === "trains";
+  const query = normalize($("search").value);
+  const term = trainView ? query : query.replace(/站$/, "") || query;
+  const hubStations = hubs[term];
   $("speedPanel").hidden = trainView;
   visible = mapRoutes.filter((route) => {
     if (trainView) {
       return (
-        !route.underConstruction &&
+        !route.project &&
         (!selectedTrain ||
           (tripPoints.length < 2 &&
             !tripGeometry.length &&
             (selectedTrain.routeNames || []).includes(route.name)))
       );
     }
-    const included = route.underConstruction
-      ? $("constructionToggle").checked
+    const included = route.project
+      ? $(route.project + "Toggle").checked
       : enabled.has(key(route)) && matchesOpeningYear(route);
     return (
       included &&
       (!term ||
+        hubStations?.some((station) => route.cities.includes(station)) ||
         [
           route.name,
           ...route.cities,
@@ -197,12 +201,14 @@ function setMode(m) {
   mode = m;
   limit = 50;
   $("search").value = "";
+  $("hub").value = "";
   if (m === "trains") showTrainResults();
   else sync();
 }
 $("routeMode").onclick = () => setMode("routes");
 $("trainMode").onclick = () => setMode("trains");
 $("search").oninput = () => {
+  $("hub").value = "";
   clearPick();
   limit = 50;
   const q = normalize($("search").value);
@@ -377,6 +383,8 @@ const mapControls = [
   "all",
   "openingYear",
   "constructionToggle",
+  "planningToggle",
+  "hub",
   "routeMode",
   "trainMode",
   "search",
@@ -425,6 +433,27 @@ async function startMap() {
   sync();
 }
 
+$("hub").onchange = () => {
+  const city = $("hub").value;
+  const stations = hubs[city];
+  clearPick();
+  mode = "routes";
+  $("search").value = city;
+  if (stations) {
+    const anchors = mapRoutes
+      .flatMap((route) =>
+        route.cities.flatMap((station, i) =>
+          stations.includes(station) ? [shapes.get(route).anchors[i]] : [],
+        ),
+      )
+      .filter(Boolean);
+    if (anchors.length) viewport.focus(anchors, 4);
+  } else {
+    viewport.reset();
+  }
+  sync();
+};
+$("planningToggle").onchange = sync;
 $("constructionToggle").onchange = sync;
 $("openAbout").onclick = () => $("about").showModal();
 $("closeAbout").onclick = () => $("about").close();
@@ -432,6 +461,8 @@ $("plus").onclick = () => viewport.zoom(0.72);
 $("minus").onclick = () => viewport.zoom(1 / 0.72);
 $("reset").onclick = () => {
   viewport.reset();
+  if ($("hub").value) $("search").value = "";
+  $("hub").value = "";
   clearPick();
   if (mode === "trains") {
     mode = "routes";
