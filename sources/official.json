@@ -110,7 +110,8 @@
       ],
       "url": "https://hbxfw.gov.cn/qd/newsMsg/99901",
       "agency": "政务公开",
-      "speed": null
+      "speed": null,
+      "alignmentTrain": "G7294"
     },
     {
       "name": "龙龙高铁（龙岩至武平段）",
@@ -195,7 +196,8 @@
       "url": "https://www.hubei.gov.cn/zwgk/hbyw/hbywqb/202609/t20260928_6023731.shtml",
       "agency": "湖北省人民政府",
       "speed": null,
-      "design": 350
+      "design": 350,
+      "alignmentTrain": "G3479/G3482"
     },
     {
       "name": "汉十高铁（襄阳东至十堰东）",
@@ -407,7 +409,8 @@
       ],
       "url": "https://fgw.ezhou.gov.cn/lzhxxgk_4613/xxgkml/qtzdgknr/hygq1/202408/t20240820_643881.html",
       "agency": "政务公开",
-      "speed": null
+      "speed": null,
+      "alignmentTrain": "D5858"
     },
     {
       "name": "广珠城际铁路江门支线",
@@ -487,7 +490,8 @@
       "url": "https://www.yp.gov.cn/contents/2021/04/26/yp-108652.html",
       "agency": "政务公开",
       "speed": null,
-      "design": 200
+      "design": 200,
+      "alignmentTrain": "G2971/G2974"
     },
     {
       "name": "贵开城际铁路",
@@ -2336,7 +2340,8 @@
       ],
       "url": "https://motuo.gov.cn/mtx/xwzx/202106/a320365e780047a6a07eba587fb4215a.shtml",
       "agency": "政务公开",
-      "speed": null
+      "speed": null,
+      "alignmentTrain": "C881"
     },
     {
       "name": "青藏铁路（西宁至格尔木动车段）",
@@ -3175,7 +3180,8 @@
       ],
       "url": "https://www.xiongan.gov.cn/2022-01/07/c_1211520368.htm",
       "agency": "雄安新区政务网",
-      "speed": null
+      "speed": null,
+      "alignmentTrain": "G7835"
     },
     {
       "name": "太锡铁路（太子城至崇礼段）",
@@ -3185,7 +3191,8 @@
       ],
       "url": "https://www.xiongan.gov.cn/2022-01/07/c_1211520368.htm",
       "agency": "政务公开",
-      "speed": null
+      "speed": null,
+      "alignmentTrain": "G7835"
     },
     {
       "name": "津保铁路（天津西至徐水段）",
@@ -3217,7 +3224,8 @@
       "url": "https://jt.hlj.gov.cn/jt/c105090/202609/c00_31979977.shtml",
       "agency": "黑龙江省交通运输厅",
       "speed": null,
-      "design": 250
+      "design": 250,
+      "alignmentTrain": "D7274"
     },
     {
       "name": "牡绥铁路",
@@ -4078,6 +4086,7 @@
       "name": "成灌铁路离堆支线",
       "stops": [
         "安德",
+        "迎宾路",
         "离堆公园"
       ],
       "url": "https://www.china-emu.cn/UrbanRails/Line/510171/",
@@ -4086,7 +4095,8 @@
       "supporting": {
         "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
         "agency": "运营速度资料"
-      }
+      },
+      "alignmentTrain": "S5102"
     },
     {
       "name": "广州东环城际铁路（花都至白云机场北）",
@@ -4198,7 +4208,8 @@
       ],
       "url": "https://www.xizang.gov.cn/xwzx_406/bmkx/201812/t20181216_20122.html",
       "agency": "西藏自治区人民政府",
-      "speed": null
+      "speed": null,
+      "alignmentTrain": "C883"
     },
     {
       "name": "大丽铁路（动车客运区段）",
@@ -5606,6 +5617,1247 @@
       "url": "https://xinwen.bjd.com.cn/content/s69a39055e4b0687a2891e4ce.html",
       "agency": "北京日报",
       "speed": null
+    },
+    {
+      "name": "合宁铁路",
+      "stops": [
+        "合肥南",
+        "肥东",
+        "全椒",
+        "南京南"
+      ],
+      "url": "https://ah.people.com.cn/n2/2021/0811/c401574-34861596.html",
+      "speed": 250,
+      "alignmentTrain": "G1743/G1746"
+    },
+    {
+      "name": "柳南城际",
+      "stops": [
+        "柳州",
+        "来宾北",
+        "黎塘西",
+        "南宁东"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "柳南城际铁路"
+      ],
+      "alignmentTrain": "G1505"
+    },
+    {
+      "name": "南钦铁路",
+      "stops": [
+        "南宁东",
+        "钦州东"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "南钦铁路"
+      ],
+      "alignmentTrain": "G3587"
+    },
+    {
+      "name": "防东铁路",
+      "stops": [
+        "防城港北",
+        "东兴市"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 200,
+      "aliases": [
+        "防东铁路"
+      ],
+      "alignmentTrain": "D8343"
+    },
+    {
+      "name": "郑焦城际",
+      "stops": [
+        "郑州",
+        "南阳寨",
+        "黄河景区",
+        "武陟",
+        "修武西",
+        "焦作"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 200,
+      "aliases": [
+        "郑焦城际铁路"
+      ],
+      "alignmentTrain": "D7865"
+    },
+    {
+      "name": "梅汕高铁",
+      "stops": [
+        "梅州西",
+        "畲江北",
+        "建桥",
+        "丰顺东",
+        "揭阳",
+        "揭阳机场",
+        "潮汕"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "梅汕客运专线"
+      ],
+      "alignmentTrain": "G6339"
+    },
+    {
+      "name": "龙厦铁路",
+      "stops": [
+        "龙岩",
+        "南靖",
+        "漳州",
+        "厦门北"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 200,
+      "aliases": [
+        "龙厦铁路"
+      ],
+      "alignmentTrain": "G1661/G1664"
+    },
+    {
+      "name": "川青铁路·青白江至黄胜关",
+      "stops": [
+        "青白江东",
+        "三星堆",
+        "什邡西",
+        "绵竹南",
+        "安州",
+        "高川",
+        "茂县",
+        "镇江关",
+        "松潘",
+        "黄龙九寨",
+        "黄胜关"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 200,
+      "aliases": [
+        "川青铁路"
+      ],
+      "alignmentTrain": "C5761/C5764",
+      "alignmentWitness": "成都东"
+    },
+    {
+      "name": "新通高铁",
+      "stops": [
+        "新民北",
+        "彰武",
+        "甘旗卡",
+        "通辽"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "新通客运专线"
+      ],
+      "alignmentTrain": "C1101/C1104"
+    },
+    {
+      "name": "喀赤高铁",
+      "stops": [
+        "喀左",
+        "建平",
+        "宁城",
+        "平庄",
+        "赤峰"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "喀赤高速铁路"
+      ],
+      "alignmentTrain": "C1151/C1154"
+    },
+    {
+      "name": "敦白高铁",
+      "stops": [
+        "敦化",
+        "敦化南",
+        "永庆",
+        "长白山"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "敦白客运专线"
+      ],
+      "alignmentTrain": "C1301/C1304"
+    },
+    {
+      "name": "襄荆高铁",
+      "stops": [
+        "襄阳东",
+        "宜城",
+        "荆门西"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "襄荆高速铁路"
+      ],
+      "alignmentTrain": "G3818/G3819"
+    },
+    {
+      "name": "宁安客专",
+      "stops": [
+        "南京南",
+        "江宁西",
+        "马鞍山东",
+        "当涂东",
+        "芜湖",
+        "芜湖南",
+        "繁昌西",
+        "铜陵",
+        "池州",
+        "安庆"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "宁安客运专线"
+      ],
+      "alignmentTrain": "G7071"
+    },
+    {
+      "name": "潍烟高铁",
+      "stops": [
+        "潍坊北",
+        "昌邑",
+        "莱州",
+        "招远",
+        "龙口市",
+        "蓬莱",
+        "烟台西",
+        "福山",
+        "烟台"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "潍烟高速铁路"
+      ],
+      "alignmentTrain": "G5476"
+    },
+    {
+      "name": "合蚌高铁",
+      "stops": [
+        "合肥",
+        "水家湖",
+        "淮南东",
+        "蚌埠南"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "合蚌客运专线"
+      ],
+      "alignmentTrain": "G7410"
+    },
+    {
+      "name": "包银高铁·包惠段",
+      "stops": [
+        "包头",
+        "白彦花西",
+        "乌拉特前旗",
+        "五原",
+        "巴彦淖尔",
+        "磴口",
+        "乌海",
+        "惠农南"
+      ],
+      "url": "https://www.baotou.gov.cn/ywdt/ywdt_zwyw/202512/t20251224_720182.html",
+      "speed": 250,
+      "alignmentTrain": "D1081"
+    },
+    {
+      "name": "福厦高铁",
+      "stops": [
+        "福州南",
+        "福清西",
+        "莆田",
+        "泉港",
+        "泉州东",
+        "泉州南",
+        "厦门北",
+        "漳州"
+      ],
+      "url": "https://cjrb.cjn.cn/html/2024-06/16/content_151732_928020.htm",
+      "speed": 350,
+      "alignmentTrain": "G1624/G1625"
+    },
+    {
+      "name": "沪昆高铁·杭长段",
+      "stops": [
+        "杭州东",
+        "杭州南",
+        "诸暨",
+        "义乌",
+        "金华",
+        "龙游",
+        "衢州",
+        "江山",
+        "玉山南",
+        "上饶",
+        "弋阳",
+        "鹰潭北",
+        "进贤南",
+        "南昌西",
+        "高安",
+        "新余北",
+        "宜春",
+        "萍乡北",
+        "醴陵东",
+        "长沙南"
+      ],
+      "url": "https://news.bjd.com.cn/2025/06/29/11216043.shtml",
+      "speed": 350,
+      "alignmentTrain": "G1392"
+    },
+    {
+      "name": "宁杭高铁",
+      "stops": [
+        "南京南",
+        "江宁",
+        "句容西",
+        "溧水",
+        "瓦屋山",
+        "溧阳",
+        "宜兴",
+        "长兴",
+        "湖州",
+        "德清",
+        "杭州东"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "宁杭客运专线"
+      ],
+      "alignmentTrain": "G1605"
+    },
+    {
+      "name": "杭昌高铁·杭黄段",
+      "stops": [
+        "杭州东",
+        "杭州南",
+        "富阳",
+        "桐庐",
+        "建德",
+        "千岛湖",
+        "三阳",
+        "绩溪北",
+        "歙县北",
+        "黄山北"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "杭昌高速铁路"
+      ],
+      "alignmentTrain": "G7192"
+    },
+    {
+      "name": "杭昌高铁·昌景黄段",
+      "stops": [
+        "黄山北",
+        "黟县东",
+        "祁门南",
+        "浮梁东",
+        "景德镇北",
+        "乐平北",
+        "鄱阳",
+        "余干",
+        "进贤北",
+        "南昌东"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 350,
+      "aliases": [
+        "杭昌高速铁路"
+      ],
+      "alignmentTrain": "G3054/G3055"
+    },
+    {
+      "name": "合杭高铁",
+      "stops": [
+        "合肥南",
+        "巢湖东",
+        "含山南",
+        "芜湖",
+        "湾沚南",
+        "宣城",
+        "郎溪南",
+        "广德南",
+        "安吉",
+        "湖州",
+        "德清",
+        "杭州西"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "商杭客运专线（合杭段）"
+      ],
+      "alignmentTrain": "G1182"
+    },
+    {
+      "name": "贵南高铁",
+      "stops": [
+        "贵阳北",
+        "贵阳东",
+        "龙里北",
+        "贵定县",
+        "都匀东",
+        "独山东",
+        "荔波",
+        "环江",
+        "河池西",
+        "都安",
+        "南宁北",
+        "南宁东"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "贵南客运专线"
+      ],
+      "alignmentTrain": "G3576"
+    },
+    {
+      "name": "贵广高铁",
+      "stops": [
+        "贵阳北",
+        "贵阳东",
+        "龙里北",
+        "贵定县",
+        "都匀东",
+        "三都县",
+        "榕江",
+        "从江",
+        "三江南",
+        "桂林西",
+        "阳朔",
+        "恭城",
+        "钟山西",
+        "贺州",
+        "怀集",
+        "广宁",
+        "肇庆东",
+        "三水南",
+        "佛山西",
+        "广州南"
+      ],
+      "url": "https://gx.people.com.cn/n2/2023/1008/c179464-40595686.html",
+      "speed": 300,
+      "alignmentTrain": "D1857"
+    },
+    {
+      "name": "广汕高铁",
+      "stops": [
+        "广州新塘",
+        "增城",
+        "罗浮山",
+        "博罗",
+        "惠州南",
+        "惠东",
+        "汕尾"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 350,
+      "aliases": [
+        "广汕铁路"
+      ],
+      "alignmentTrain": "G2935/G2938"
+    },
+    {
+      "name": "广深港高铁·广深段",
+      "stops": [
+        "广州南",
+        "庆盛",
+        "虎门",
+        "光明城",
+        "深圳北",
+        "福田"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "广深港高速铁路"
+      ],
+      "alignmentTrain": "G6501"
+    },
+    {
+      "name": "京港高铁·赣深段",
+      "stops": [
+        "赣州西",
+        "信丰西",
+        "龙南东",
+        "定南南",
+        "和平北",
+        "龙川西",
+        "河源北",
+        "河源东",
+        "博罗北",
+        "惠州北",
+        "仲恺",
+        "东莞南",
+        "光明城",
+        "深圳北"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "赣深客运专线"
+      ],
+      "alignmentTrain": "G2268/G2269"
+    },
+    {
+      "name": "徐兰高铁·郑徐段",
+      "stops": [
+        "郑州东",
+        "开封北",
+        "兰考南",
+        "民权北",
+        "商丘",
+        "砀山南",
+        "永城北",
+        "萧县北",
+        "徐州东"
+      ],
+      "url": "https://www.chinanews.com/cj/2026/11-27/10739019.shtml",
+      "speed": 300,
+      "alignmentTrain": "G2207"
+    },
+    {
+      "name": "徐兰高铁·郑西段",
+      "stops": [
+        "郑州东",
+        "郑州西",
+        "巩义南",
+        "洛阳龙门",
+        "渑池南",
+        "三门峡南",
+        "灵宝西",
+        "华山北",
+        "渭南北",
+        "西安北"
+      ],
+      "url": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF%E7%BD%91/905484",
+      "speed": 300,
+      "alignmentTrain": "G1907"
+    },
+    {
+      "name": "连徐高铁",
+      "stops": [
+        "连云港",
+        "东海县",
+        "新沂南",
+        "邳州东",
+        "大许南",
+        "徐州东"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "连徐客运专线"
+      ],
+      "alignmentTrain": "G1847/G1850"
+    },
+    {
+      "name": "徐盐高铁",
+      "stops": [
+        "徐州东",
+        "观音机场",
+        "睢宁",
+        "宿迁",
+        "泗阳",
+        "淮安东",
+        "阜宁南",
+        "建湖",
+        "盐城"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "徐盐客运专线"
+      ],
+      "alignmentTrain": "G2582"
+    },
+    {
+      "name": "京港高铁·商合段",
+      "stops": [
+        "商丘",
+        "商丘东",
+        "芦庙",
+        "亳州南",
+        "古城东",
+        "太和东",
+        "阜阳西",
+        "颍上北",
+        "凤台南",
+        "寿县",
+        "淮南南",
+        "水家湖",
+        "合肥北城",
+        "合肥"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "商杭客运专线（商合段）"
+      ],
+      "alignmentTrain": "G3938"
+    },
+    {
+      "name": "郑阜高铁",
+      "stops": [
+        "郑州东",
+        "郑州航空港",
+        "鄢陵",
+        "扶沟南",
+        "西华",
+        "周口东",
+        "淮阳南",
+        "沈丘北",
+        "界首南",
+        "临泉",
+        "阜阳西"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "郑阜高速铁路"
+      ],
+      "alignmentTrain": "G1963"
+    },
+    {
+      "name": "郑渝高铁·郑襄段",
+      "stops": [
+        "郑州东",
+        "郑州航空港",
+        "长葛北",
+        "禹州",
+        "郏县",
+        "平顶山西",
+        "方城",
+        "南阳东",
+        "邓州东",
+        "襄阳东"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "郑渝高速铁路（郑州至襄阳段）"
+      ],
+      "alignmentTrain": "G3202/G3203"
+    },
+    {
+      "name": "郑渝高铁·襄万段",
+      "stops": [
+        "襄阳东",
+        "南漳",
+        "保康县",
+        "神农架",
+        "兴山",
+        "巴东",
+        "巫山",
+        "奉节",
+        "云阳",
+        "万州北"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "郑渝高速铁路（襄阳至万州段）"
+      ],
+      "alignmentTrain": "G3404"
+    },
+    {
+      "name": "济郑高铁",
+      "stops": [
+        "济南西",
+        "长清",
+        "茌平南",
+        "聊城西",
+        "莘县",
+        "南乐",
+        "濮阳东",
+        "内黄",
+        "滑浚",
+        "卫辉南",
+        "新乡东",
+        "新乡南",
+        "郑州东"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "济郑高速铁路"
+      ],
+      "alignmentTrain": "G2146/G2147"
+    },
+    {
+      "name": "济青高铁·济南东至胶州北",
+      "stops": [
+        "济南东",
+        "章丘北",
+        "邹平",
+        "淄博北",
+        "临淄北",
+        "青州市北",
+        "潍坊北",
+        "高密北",
+        "胶州北"
+      ],
+      "url": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201901/t20190130_1148067.html",
+      "speed": 300,
+      "alignmentTrain": "G2094/G2095"
+    },
+    {
+      "name": "济莱高铁",
+      "stops": [
+        "济南东",
+        "历城",
+        "章丘南",
+        "雪野",
+        "莱芜北",
+        "钢城"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "济莱高速铁路"
+      ],
+      "alignmentTrain": "D6041"
+    },
+    {
+      "name": "潍莱高铁",
+      "stops": [
+        "潍坊北",
+        "昌邑",
+        "平度",
+        "莱西"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "潍莱高速铁路"
+      ],
+      "alignmentTrain": "G6981/G6984"
+    },
+    {
+      "name": "莱荣高铁",
+      "stops": [
+        "莱西",
+        "莱阳南",
+        "海阳",
+        "乳山南",
+        "威海南",
+        "文登南",
+        "荣成"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "莱荣高速铁路"
+      ],
+      "alignmentTrain": "G1844/G1845"
+    },
+    {
+      "name": "宣绩高铁",
+      "stops": [
+        "宣城",
+        "宁国南",
+        "绩溪北"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "宣绩高速铁路"
+      ],
+      "alignmentTrain": "G3329/G3332"
+    },
+    {
+      "name": "池黄高铁",
+      "stops": [
+        "池州",
+        "九华山",
+        "黄山西",
+        "黟县东",
+        "黄山北"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 350,
+      "aliases": [
+        "池黄高速铁路"
+      ],
+      "alignmentTrain": "G7305"
+    },
+    {
+      "name": "合福高铁",
+      "stops": [
+        "合肥南",
+        "巢湖东",
+        "无为",
+        "铜陵北",
+        "南陵",
+        "泾县",
+        "旌德",
+        "绩溪北",
+        "歙县北",
+        "黄山北",
+        "婺源",
+        "德兴",
+        "上饶",
+        "五府山",
+        "武夷山北",
+        "南平市",
+        "建瓯西",
+        "延平",
+        "古田北",
+        "闽清北",
+        "福州"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "合福客运专线"
+      ],
+      "alignmentTrain": "G1601"
+    },
+    {
+      "name": "昌九城际",
+      "stops": [
+        "南昌",
+        "永修",
+        "共青城",
+        "德安",
+        "庐山",
+        "九江"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 200,
+      "aliases": [
+        "昌九城际铁路"
+      ],
+      "alignmentTrain": "D6260"
+    },
+    {
+      "name": "西成高铁",
+      "stops": [
+        "西安北",
+        "西安西",
+        "鄠邑",
+        "佛坪",
+        "洋县西",
+        "城固北",
+        "汉中",
+        "新集",
+        "宁强南",
+        "朝天",
+        "广元",
+        "剑门关",
+        "青川",
+        "江油北",
+        "江油",
+        "绵阳",
+        "罗江东",
+        "德阳",
+        "广汉北",
+        "青白江东",
+        "新都东",
+        "成都东"
+      ],
+      "url": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E8%A5%BF%E6%88%90%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF",
+      "speed": 250,
+      "alignmentTrain": "D1920"
+    },
+    {
+      "name": "成渝高铁",
+      "stops": [
+        "成都东",
+        "简阳南",
+        "资阳北",
+        "资中北",
+        "内江北",
+        "隆昌北",
+        "荣昌北",
+        "大足南",
+        "永川东",
+        "璧山",
+        "沙坪坝"
+      ],
+      "url": "https://cjrb.cjn.cn/html/2024-06/16/content_151732_928020.htm",
+      "speed": 350,
+      "alignmentTrain": "G8574",
+      "aliases": [
+        "成渝客运专线"
+      ]
+    },
+    {
+      "name": "广珠城际",
+      "stops": [
+        "广州南",
+        "碧江",
+        "北滘",
+        "顺德",
+        "顺德学院",
+        "容桂",
+        "南头",
+        "小榄",
+        "东升",
+        "中山北",
+        "中山",
+        "南朗",
+        "翠亨",
+        "珠海北",
+        "唐家湾",
+        "明珠",
+        "前山",
+        "珠海"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 200,
+      "aliases": [
+        "广珠城际铁路"
+      ],
+      "alignmentTrain": "C7629"
+    },
+    {
+      "name": "郑开城际",
+      "stops": [
+        "郑州东",
+        "贾鲁河",
+        "绿博园",
+        "运粮河",
+        "宋城路",
+        "开封"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 200,
+      "aliases": [
+        "郑开城际铁路"
+      ],
+      "alignmentTrain": "C2756"
+    },
+    {
+      "name": "京港高铁·昌赣段",
+      "stops": [
+        "南昌西",
+        "丰城东",
+        "樟树东",
+        "新干东",
+        "峡江",
+        "吉水西",
+        "吉安西",
+        "泰和",
+        "万安县",
+        "兴国西",
+        "赣县北",
+        "赣州西"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "昌赣客运专线"
+      ],
+      "alignmentTrain": "G2286"
+    },
+    {
+      "name": "重庆枢纽（重庆北至江北机场动车径路）",
+      "stops": [
+        "重庆北",
+        "江北机场"
+      ],
+      "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+      "speed": null,
+      "alignmentTrain": "G8651"
+    },
+    {
+      "name": "重庆枢纽（重庆北至重庆西动车径路）",
+      "stops": [
+        "重庆北",
+        "重庆西"
+      ],
+      "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+      "speed": null,
+      "alignmentTrain": "G2679/G2682"
+    },
+    {
+      "name": "广州枢纽（广州至广州新塘动车径路）",
+      "stops": [
+        "广州",
+        "广州东",
+        "广州新塘"
+      ],
+      "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+      "speed": null,
+      "alignmentTrain": "G2936/G2937"
+    },
+    {
+      "name": "福州枢纽（福州至福州南动车径路）",
+      "stops": [
+        "福州",
+        "福州南"
+      ],
+      "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+      "speed": null,
+      "alignmentTrain": "G1644/G1645"
+    },
+    {
+      "name": "合肥枢纽（合肥北城至合肥南动车径路）",
+      "stops": [
+        "合肥北城",
+        "合肥南"
+      ],
+      "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+      "speed": null,
+      "alignmentTrain": "G963"
+    },
+    {
+      "name": "成都枢纽（成都东至成都南动车径路）",
+      "stops": [
+        "成都东",
+        "成都南"
+      ],
+      "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+      "speed": null,
+      "alignmentTrain": "D1726"
+    },
+    {
+      "name": "济南枢纽（济南东至济南西动车径路）",
+      "stops": [
+        "济南东",
+        "济南西"
+      ],
+      "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+      "speed": null,
+      "alignmentTrain": "G644/G645"
+    },
+    {
+      "name": "南宁枢纽（南宁至南宁东动车径路）",
+      "stops": [
+        "南宁",
+        "南宁东"
+      ],
+      "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+      "speed": null,
+      "alignmentTrain": "D8202"
+    },
+    {
+      "name": "青岛枢纽（青岛至青岛北动车径路）",
+      "stops": [
+        "青岛",
+        "青岛北"
+      ],
+      "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+      "speed": null,
+      "alignmentTrain": "G1835/G1838"
+    },
+    {
+      "name": "成渝高铁（璧山至重庆西动车径路）",
+      "stops": [
+        "璧山",
+        "重庆西"
+      ],
+      "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+      "speed": null,
+      "alignmentTrain": "G1518"
+    },
+    {
+      "name": "成渝高铁（璧山至重庆北动车径路）",
+      "stops": [
+        "璧山",
+        "重庆北"
+      ],
+      "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+      "speed": null,
+      "alignmentTrain": "G8684"
+    },
+    {
+      "name": "哈大高铁",
+      "stops": [
+        "哈尔滨西",
+        "双城北",
+        "扶余北",
+        "德惠西",
+        "长春西",
+        "公主岭南",
+        "四平东",
+        "昌图西",
+        "开原西",
+        "铁岭西",
+        "沈阳北",
+        "沈阳",
+        "沈阳南",
+        "辽阳",
+        "鞍山西",
+        "海城西",
+        "营口东",
+        "盖州西",
+        "鲅鱼圈",
+        "瓦房店西",
+        "普湾",
+        "大连北"
+      ],
+      "url": "https://finance.people.com.cn/n1/2025/0619/c1004-40503748.html",
+      "speed": 300,
+      "alignmentTrain": "G704"
+    },
+    {
+      "name": "沈丹客专",
+      "stops": [
+        "沈阳",
+        "沈阳南",
+        "本溪新城",
+        "本溪",
+        "南芬北",
+        "通远堡西",
+        "凤城东",
+        "五龙背东",
+        "丹东"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "沈丹客运专线"
+      ],
+      "alignmentTrain": "D7604"
+    },
+    {
+      "name": "济青高铁·胶州北至红岛",
+      "stops": [
+        "胶州北",
+        "青岛机场",
+        "红岛"
+      ],
+      "url": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201901/t20190130_1148067.html",
+      "speed": 250,
+      "alignmentTrain": "G2094/G2095"
+    },
+    {
+      "name": "徐兰高铁·宝兰段",
+      "stops": [
+        "宝鸡南",
+        "东岔",
+        "天水南",
+        "秦安",
+        "通渭",
+        "定西北",
+        "榆中",
+        "兰州西"
+      ],
+      "url": "https://news.china.com.cn/txt/2017-07/09/content_41181764.htm",
+      "speed": 250,
+      "alignmentTrain": "D2649"
+    },
+    {
+      "name": "包银高铁·惠银段",
+      "stops": [
+        "惠农南",
+        "石嘴山",
+        "沙湖",
+        "银川"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "包银高速铁路"
+      ],
+      "alignmentTrain": "D1081"
+    },
+    {
+      "name": "盐通高铁",
+      "stops": [
+        "盐城",
+        "盐城大丰",
+        "东台",
+        "海安",
+        "如皋南",
+        "南通西"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 300,
+      "aliases": [
+        "盐通高速铁路"
+      ],
+      "alignmentTrain": "C3884"
+    },
+    {
+      "name": "郑太高铁·太焦段",
+      "stops": [
+        "太原南",
+        "晋中",
+        "太谷东",
+        "榆社西",
+        "武乡",
+        "襄垣东",
+        "长治东",
+        "长治南",
+        "高平东",
+        "晋城东",
+        "焦作西",
+        "焦作"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "太焦高速铁路"
+      ],
+      "alignmentTrain": "D3388"
+    },
+    {
+      "name": "广深港高铁·福田至香港西九龙",
+      "stops": [
+        "福田",
+        "香港西九龙"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 200,
+      "aliases": [
+        "广深港高速铁路"
+      ],
+      "alignmentTrain": "G924"
+    },
+    {
+      "name": "广清城际",
+      "stops": [
+        "花都",
+        "乐同",
+        "狮岭",
+        "银盏",
+        "龙塘镇",
+        "清城"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 200,
+      "aliases": [
+        "广清城际铁路"
+      ],
+      "alignmentTrain": "C4813"
+    },
+    {
+      "name": "南凭高铁",
+      "stops": [
+        "南宁",
+        "崇左南",
+        "宁明东",
+        "龙州",
+        "凭祥东"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "speed": 250,
+      "aliases": [
+        "南凭高速铁路"
+      ],
+      "alignmentTrain": "D8365/D8368"
     }
   ],
   "evidence": {

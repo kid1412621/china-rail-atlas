@@ -451,99 +451,6 @@
   },
   "routes": [
     {
-      "name": "成渝高铁",
-      "speed": 350,
-      "cities": [
-        "成都",
-        "内江",
-        "重庆"
-      ],
-      "source": "https://cjrb.cjn.cn/html/2024-06/16/content_151732_928020.htm",
-      "year": 2024
-    },
-    {
-      "name": "福厦高铁",
-      "speed": 350,
-      "cities": [
-        "福州",
-        "莆田",
-        "泉州",
-        "厦门"
-      ],
-      "source": "https://cjrb.cjn.cn/html/2024-06/16/content_151732_928020.htm",
-      "year": 2024
-    },
-    {
-      "name": "沪昆高铁·杭长段",
-      "speed": 350,
-      "cities": [
-        "杭州",
-        "金华",
-        "上饶",
-        "南昌",
-        "宜春",
-        "萍乡",
-        "长沙"
-      ],
-      "source": "https://news.bjd.com.cn/2025/06/29/11216043.shtml",
-      "year": 2025
-    },
-    {
-      "name": "哈大高铁",
-      "speed": 300,
-      "cities": [
-        "哈尔滨",
-        "长春",
-        "四平",
-        "沈阳",
-        "鞍山",
-        "营口",
-        "大连"
-      ],
-      "source": "https://finance.people.com.cn/n1/2025/0619/c1004-40503748.html",
-      "year": 2025
-    },
-    {
-      "name": "贵广高铁",
-      "speed": 300,
-      "cities": [
-        "贵阳",
-        "榕江",
-        "桂林",
-        "贺州",
-        "肇庆",
-        "佛山",
-        "广州"
-      ],
-      "source": "https://gx.people.com.cn/n2/2023/1008/c179464-40595686.html",
-      "year": 2023
-    },
-    {
-      "name": "徐兰高铁·郑徐段",
-      "speed": 300,
-      "cities": [
-        "徐州",
-        "商丘",
-        "开封",
-        "郑州"
-      ],
-      "source": "https://www.chinanews.com/cj/2026/11-27/10739019.shtml",
-      "year": 2026
-    },
-    {
-      "name": "徐兰高铁·郑西段",
-      "speed": 300,
-      "cities": [
-        "郑州",
-        "洛阳",
-        "三门峡",
-        "渭南",
-        "西安"
-      ],
-      "source": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF%E7%BD%91/905484",
-      "year": 2026
-    },
-    {
       "name": "徐兰高铁·西宝段",
       "speed": 250,
       "cities": [
@@ -552,42 +459,6 @@
       ],
       "source": "https://www.sina.cn/news/detail/3659347336755084.html",
       "year": 2013
-    },
-    {
-      "name": "徐兰高铁·宝兰段",
-      "speed": 250,
-      "cities": [
-        "宝鸡",
-        "天水",
-        "定西",
-        "兰州"
-      ],
-      "source": "https://news.china.com.cn/txt/2017-07/09/content_41181764.htm",
-      "year": 2017
-    },
-    {
-      "name": "西成高铁",
-      "speed": 250,
-      "cities": [
-        "西安",
-        "汉中",
-        "广元",
-        "绵阳",
-        "成都"
-      ],
-      "source": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E8%A5%BF%E6%88%90%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF",
-      "year": 2026
-    },
-    {
-      "name": "合宁铁路",
-      "speed": 250,
-      "cities": [
-        "合肥",
-        "全椒",
-        "南京"
-      ],
-      "source": "https://ah.people.com.cn/n2/2021/0811/c401574-34861596.html",
-      "year": 2021
     },
     {
       "name": "海南环岛高铁·东段",
@@ -626,40 +497,6 @@
         "高雄"
       ],
       "source": "https://www.rb.gov.tw/zh-TW/main/main_28/20250505_152320/20251104_134001/20250505_180533/",
-      "year": 2025
-    },
-    {
-      "name": "济青高铁·济南东至胶州北",
-      "speed": 300,
-      "cities": [
-        "济南",
-        "淄博",
-        "潍坊",
-        "胶州"
-      ],
-      "source": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201901/t20190130_1148067.html",
-      "year": 2019
-    },
-    {
-      "name": "济青高铁·胶州北至红岛",
-      "speed": 250,
-      "cities": [
-        "胶州",
-        "青岛"
-      ],
-      "source": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201901/t20190130_1148067.html",
-      "year": 2019
-    },
-    {
-      "name": "包银高铁·包惠段",
-      "speed": 250,
-      "cities": [
-        "包头",
-        "巴彦淖尔",
-        "乌海",
-        "惠农"
-      ],
-      "source": "https://www.baotou.gov.cn/ywdt/ywdt_zwyw/202512/t20251224_720182.html",
       "year": 2025
     }
   ]

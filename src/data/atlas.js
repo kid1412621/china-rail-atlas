@@ -1,11 +1,10 @@
 import construction from "./construction.json";
 import planning from "./planning.json";
 import rail from "./rail.json";
-import { extraCities, extraRoutes, meta } from "./network.json";
+import { extraRoutes, meta } from "./network.json";
 import official from "./official.json";
 import { project, dPath, classifiedPaths } from "../map/geometry.js";
 
-const cities = { ...official.coords, ...rail.cities, ...extraCities };
 const routes = [...rail.routes, ...extraRoutes, ...official.routes];
 const projectRoutes = (data, project) =>
   data.map((route) => ({
@@ -46,9 +45,6 @@ const colors = {
 };
 const speeds = [...new Set(routes.map(key))].sort(
   (a, b) => (b === -1 ? 160 : b) - (a === -1 ? 160 : a),
-);
-const coord = Object.fromEntries(
-  Object.entries(cities).map(([n, ll]) => [n, project(ll)]),
 );
 function projectRoutePath(route) {
   const anchors = route.waypoints.map(([, lon, lat]) => [lon, lat]);
@@ -97,6 +93,5 @@ export {
   git,
   colors,
   speeds,
-  coord,
   createShapes,
 };

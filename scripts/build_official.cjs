@@ -72,11 +72,20 @@ function nearestOnShape(shape, point) {
 
 // Verify the station order before clipping. Short links from the sampled
 // centerline to exact station anchors remain marked schematic.
-async function clipReferenceTrain(number, stops, anchors) {
+async function clipReferenceTrain(number, stops, anchors, witness) {
   const train = trains.find((candidate) => candidate.number === number);
+  const terminals = [stops[0], stops.at(-1)];
+  if (witness) {
+    assert(!stops.includes(witness) && stationCoords[witness], number);
+    assert(
+      terminals.some((stop) => train?.stops.includes(stop)),
+      number,
+    );
+  }
   assert(
     train &&
-      [stops[0], stops.at(-1)].every((stop) => train.stops.includes(stop)),
+      terminals.every((stop) => train.stops.includes(stop) || witness) &&
+      (!witness || train.stops.includes(witness)),
     number,
   );
   const shape = await passenger.fetchShape(train, loadShapeChunk);
@@ -92,6 +101,17 @@ async function clipReferenceTrain(number, stops, anchors) {
     "Reference alignment does not match station sequence: " + number,
   );
 
+  if (witness) {
+    const outside = nearestOnShape(shape, stationCoords[witness]);
+    assert(
+      outside.km <= 0.5 &&
+        (outside.position - matches[0].position) *
+          (outside.position - matches.at(-1).position) >
+          0 &&
+        matches.every(({ km }) => km <= 0.5),
+      "Reference witness must be on the train's approach: " + number,
+    );
+  }
   return matches.slice(1).map((end, i) => clipShape(shape, matches[i], end));
 }
 
@@ -171,6 +191,7 @@ async function build() {
       osmSegments,
       geometrySource,
       alignmentTrain,
+      alignmentWitness,
       aliases,
     } = row;
     assert(!existing.has(name), name);
@@ -197,7 +218,12 @@ async function build() {
     assert(!osmSegments || osmSegments.length === anchors.length - 1, name);
     const reference =
       alignmentTrain &&
-      (await clipReferenceTrain(alignmentTrain, cities, anchors));
+      (await clipReferenceTrain(
+        alignmentTrain,
+        cities,
+        anchors,
+        alignmentWitness,
+      ));
     const points = [anchors[0]],
       measured = [];
     function append(point, exact) {

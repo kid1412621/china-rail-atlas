@@ -1,11 +1,6 @@
-import {
-  mapRoutes,
-  services,
-  routeColor,
-  coord,
-  projects,
-} from "../data/atlas.js";
-import { dPath, classifiedPaths } from "./geometry.js";
+import { mapRoutes, services, routeColor, projects } from "../data/atlas.js";
+import { dPath, classifiedPaths, sameStationLocation } from "./geometry.js";
+import { hubStations } from "../data/hubs.js";
 
 const major = new Set(
   "北京南 上海 广州 深圳 武汉 郑州 长沙 成都 重庆 西安 兰州 乌鲁木齐 哈尔滨 沈阳 长春 杭州 南京 昆明 贵阳 南宁 合肥 福州 厦门 南昌 济南 天津 西宁 银川 太原 呼和浩特 海口".split(
@@ -142,36 +137,58 @@ export function createMapRenderer(svg, boundaries, shapes) {
         group("lines"),
       );
       hit.dataset.route = mapRoutes.indexOf(r);
-      for (const [i, n] of r.cities.entries()) {
-        const prior = names.get(n);
-        names.set(n, {
-          count: (prior?.count || 0) + 1,
-          endpoint: prior?.endpoint || i === 0 || i === r.cities.length - 1,
-          point:
-            r.project && prior ? prior.point : shape.anchors[i] || coord[n],
-        });
+      for (const [i, name] of r.cities.entries()) {
+        const point = shape.anchors[i];
+        const endpoint = i === 0 || i === r.cities.length - 1;
+        if (!names.has(name)) names.set(name, []);
+        const locations = names.get(name);
+        const prior = locations.find((station) =>
+          sameStationLocation(station.point, point),
+        );
+        if (prior) {
+          prior.count++;
+          prior.endpoint ||= endpoint;
+          prior.onChosen ||= r === chosen;
+          prior.chosenEndpoint ||= r === chosen && endpoint;
+          if (r === chosen || (prior.project && !r.project)) {
+            prior.point = point;
+            prior.project = r.project;
+          }
+        } else {
+          locations.push({
+            name,
+            point,
+            endpoint,
+            count: 1,
+            project: r.project,
+            onChosen: r === chosen,
+            chosenEndpoint: r === chosen && endpoint,
+          });
+        }
       }
     }
-    const priority = (name) => {
-      const station = names.get(name);
-      if (major.has(name)) return 3;
-      if (station.count > 1) return 2;
-      return station.endpoint ? 1 : 0;
+    const priority = ({ name, count, endpoint, project }) => {
+      if (!project && major.has(name)) return 3;
+      if (count > 1 || hubStations.has(name)) return 2;
+      return endpoint ? 1 : 0;
     };
     const minimumZoom = [2.6, 1.8, 1.3, 0];
-    const weight = (name) =>
-      (chosen?.cities.includes(name) ? 100 : 0) + priority(name) * 10;
+    const weight = (station) =>
+      (station.onChosen ? 100 : 0) + priority(station) * 10;
     const occupied = [];
     const markers = [];
-    for (const n of [...names.keys()].sort((a, b) => weight(b) - weight(a))) {
-      const level = priority(n);
-      const onChosen = chosen?.cities.includes(n);
-      const chosenEndpoint =
-        chosen?.cities[0] === n || chosen?.cities.at(-1) === n;
+    const stations = [...names.values()]
+      .flat()
+      .sort((a, b) => weight(b) - weight(a));
+    for (const station of stations) {
+      const {
+        name: n,
+        point: [x, y],
+        onChosen,
+        chosenEndpoint,
+      } = station;
+      const level = priority(station);
       if (zoomLevel < minimumZoom[level] && !chosenEndpoint) continue;
-      const [x, y] = onChosen
-        ? shapes.get(chosen).anchors[chosen.cities.indexOf(n)]
-        : names.get(n).point;
       if (x < box.x || y < box.y || x > box.x + box.w || y > box.y + box.h)
         continue;
       if (

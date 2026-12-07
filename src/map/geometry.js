@@ -37,3 +37,13 @@ export function classifiedPaths(points, observed) {
   }
   return { measured, schematic };
 }
+
+// A shared railway station can have separate reference points on its platforms.
+export function sameStationLocation([x1, y1], [x2, y2]) {
+  const latitude = 55 - (y1 + y2) / 36;
+  const longitudeScale = Math.cos((latitude * Math.PI) / 180);
+  return (
+    111.2 * Math.hypot(((x2 - x1) / 15) * longitudeScale, (y2 - y1) / 18) <=
+    0.35
+  );
+}

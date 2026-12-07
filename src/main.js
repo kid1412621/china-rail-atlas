@@ -19,7 +19,6 @@ import {
   trainCount,
   git,
   speeds,
-  coord,
   createShapes,
 } from "./data/atlas.js";
 import { hasNumber } from "./data/train-search.js";
@@ -376,9 +375,6 @@ $("badges").onclick = (e) => {
   viewport.redraw();
 };
 
-const points = [...new Set(routes.flatMap((route) => route.cities))].map(
-  (city) => coord[city],
-);
 const mapControls = [
   "all",
   "openingYear",
@@ -414,7 +410,7 @@ async function startMap() {
   const render = createMapRenderer(svg, boundaries, shapes);
   viewport = createViewport(
     svg,
-    points,
+    routes.flatMap((route) => shapes.get(route).anchors),
     (box, zoomLevel) =>
       render(box, {
         zoomLevel,
@@ -433,6 +429,7 @@ async function startMap() {
   sync();
 }
 
+for (const city of Object.keys(hubs)) $("hub").add(new Option(city, city));
 $("hub").onchange = () => {
   const city = $("hub").value;
   const stations = hubs[city];
