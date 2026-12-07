@@ -5828,6 +5828,7 @@
       "stops": [
         "银川",
         "河东机场",
+        "灵武北",
         "吴忠",
         "红寺堡北",
         "中宁东",
@@ -5842,6 +5843,7 @@
       "cities": [
         "银川",
         "河东机场",
+        "灵武北",
         "吴忠",
         "红寺堡北",
         "中宁东",
@@ -5916,6 +5918,7 @@
         "丰镇北",
         "大同南",
         "怀仁东",
+        "应县西",
         "山阴南",
         "朔州东",
         "雁门关",
@@ -5926,6 +5929,7 @@
         "丰镇北",
         "大同南",
         "怀仁东",
+        "应县西",
         "山阴南",
         "朔州东",
         "雁门关",
@@ -11265,6 +11269,10 @@
       106.38187,
       38.32179
     ],
+    "灵武北": [
+      106.31226,
+      38.13441
+    ],
     "吴忠": [
       106.24553,
       37.97551
@@ -11332,6 +11340,10 @@
     "怀仁东": [
       113.15646,
       39.79186
+    ],
+    "应县西": [
+      113.00671,
+      39.62324
     ],
     "山阴南": [
       112.83206,
@@ -87014,6 +87026,18 @@
           38.173
         ],
         [
+          106.31154876985393,
+          38.1347604049109
+        ],
+        [
+          106.31226,
+          38.13441
+        ],
+        [
+          106.31154876985393,
+          38.1347604049109
+        ],
+        [
           106.2943,
           38.1131
         ],
@@ -87395,6 +87419,9 @@
         true,
         true,
         true,
+        false,
+        false,
+        true,
         true,
         true,
         true,
@@ -87494,6 +87521,10 @@
         [
           106.38187,
           38.32179
+        ],
+        [
+          106.31226,
+          38.13441
         ],
         [
           106.24553,
@@ -88375,6 +88406,18 @@
           39.632589
         ],
         [
+          113.007057,
+          39.623071
+        ],
+        [
+          113.00671,
+          39.62324
+        ],
+        [
+          113.007057,
+          39.623071
+        ],
+        [
           112.991451,
           39.604017
         ],
@@ -88632,6 +88675,9 @@
         true,
         true,
         true,
+        false,
+        false,
+        true,
         true,
         true,
         true,
@@ -88693,6 +88739,10 @@
         [
           113.15646,
           39.79186
+        ],
+        [
+          113.00671,
+          39.62324
         ],
         [
           112.83206,
@@ -94115,6 +94165,117 @@
     "沈白高铁": {
       "url": "https://jtt.ln.gov.cn/jtt/fw/jtxw/72A24A98DBDE427FB9EE7FC8FC6EEC13/index.shtml",
       "agency": "辽宁省交通运输厅"
+    },
+    "津兴城际": {
+      "agency": "中国雄安官网",
+      "url": "http://www.xiongan.gov.cn/2023-12/18/c_1212316642.htm",
+      "openingNote": "2023 年 12 月 18 日开通，胜芳至固安东为新建段",
+      "supportingSources": [
+        {
+          "label": "国务院国资委 · 通车及共线区段",
+          "url": "http://www.sasac.gov.cn/n2588025/n2588124/c29620006/content.html"
+        }
+      ]
+    },
+    "京滨城际（宝坻至北辰段）": {
+      "agency": "中国雄安官网",
+      "url": "https://www.xiongan.gov.cn/2022-12/30/c_1211713479.htm",
+      "openingNote": "2022 年 12 月 30 日开通，设宝坻、宝坻南、北辰三站",
+      "supportingSources": [
+        {
+          "label": "天津港保税区管委会 · 南段建设与设计",
+          "url": "https://www.tjftz.gov.cn/contents/6520/357667.html"
+        }
+      ]
+    },
+    "集大原高铁": {
+      "agency": "国务院国资委",
+      "url": "http://www.sasac.gov.cn/n2588025/n2588124/c32500109/content.html",
+      "openingNote": "2024 年 12 月 31 日开通，全线设 9 站",
+      "supportingSources": [
+        {
+          "label": "晋城市城区人民政府 · 开通前运行试验",
+          "url": "http://jccq.gov.cn/cqzx/sjdt_5/szfyw_1/202412/t20241203_2069789.shtml"
+        },
+        {
+          "label": "中国经济网 · 通车站名",
+          "url": "https://www.ce.cn/xwzx/gnsz/gdxw/202412/31/t20241231_39253351.shtml"
+        }
+      ]
+    },
+    "包银高铁·包惠段": {
+      "agency": "中新网",
+      "url": "https://www.chinanews.com.cn/sh/2025/12-23/10538716.shtml",
+      "openingNote": "2025 年 12 月 23 日包惠段开通，包银高铁全线贯通",
+      "supportingSources": [
+        {
+          "label": "生态环境部 · 工程环评拟审查公示",
+          "url": "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/nscxmgs/202104/t20210421_829636.shtml"
+        },
+        {
+          "label": "宁夏回族自治区文化和旅游厅 · 全线贯通",
+          "url": "https://whhlyt.nx.gov.cn/xxfb/wlyw/202601/t20260128_5152075.html"
+        }
+      ]
+    },
+    "包银高铁·惠银段": {
+      "agency": "宁夏回族自治区人民政府",
+      "url": "https://www.nx.gov.cn/zwxx_11337/nxyw/202410/t20241001_4683240.html",
+      "openingNote": "2024 年 10 月 1 日惠农南至银川段开通",
+      "supportingSources": [
+        {
+          "label": "国务院国资委 · 惠银段开通",
+          "url": "http://www.sasac.gov.cn/n2588025/n13790238/n16406218/c31836562/content.html"
+        },
+        {
+          "label": "宁夏回族自治区发展改革委 · 开通前检查",
+          "url": "https://fzggw.nx.gov.cn/zwdt/202408/t20240830_4641360.html"
+        },
+        {
+          "label": "国家发展改革委 · 工程可研批复消息",
+          "url": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201808/t20180829_1147918.html"
+        }
+      ]
+    },
+    "兰新高铁·哈乌段": {
+      "agency": "国务院国资委",
+      "url": "http://www.sasac.gov.cn/n2588025/n10248920/c12665854/content.html",
+      "openingNote": "2014 年 11 月 16 日哈密至乌鲁木齐南段先期开通",
+      "supportingSources": [
+        {
+          "label": "新疆维吾尔自治区人民政府 · 12 月 26 日全线开通公告",
+          "url": "https://www.xinjiang.gov.cn/xinjiang/tzgg/201412/db149e1ada014536812011687d411c52.shtml"
+        }
+      ]
+    },
+    "兰新高铁·兰西段": {
+      "agency": "新疆维吾尔自治区人民政府",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tzgg/201412/db149e1ada014536812011687d411c52.shtml",
+      "openingNote": "2014 年 12 月 26 日兰新高铁全线开通"
+    },
+    "兰新高铁·西哈段": {
+      "agency": "新疆维吾尔自治区人民政府",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tzgg/201412/db149e1ada014536812011687d411c52.shtml",
+      "openingNote": "2014 年 12 月 26 日兰新高铁全线开通"
+    },
+    "银兰高铁": {
+      "agency": "中国政府网",
+      "url": "https://www.gov.cn/xinwen/2022-12/29/content_5734130.htm",
+      "openingNote": "2019 年 12 月 29 日银川至中卫南开通，2022 年 12 月 29 日中卫南至兰州段开通后全线贯通",
+      "supportingSources": [
+        {
+          "label": "生态环境部 · 中卫至兰州段环评审批公告",
+          "url": "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/ypzxmgg/201706/t20170615_416098.shtml"
+        },
+        {
+          "label": "澎湃新闻 · 银中段通车",
+          "url": "https://www.thepaper.cn/newsDetail_forward_5330820"
+        },
+        {
+          "label": "兰州新区 · 中兰段开通",
+          "url": "http://www.lzxq.gov.cn/system/2022/12/30/030690584.shtml"
+        }
+      ]
     }
   },
   "openingYears": {

@@ -272,6 +272,9 @@ export function renderDetail({
       [
         r.agency && link(r.source, "通车资料 · " + r.agency),
         e?.url && link(e.url, "线路资料 · " + e.agency),
+        ...(e?.supportingSources || []).map(({ url, label }) =>
+          link(url, label),
+        ),
         r.supporting && link(r.supporting.url, r.supporting.agency),
         !r.agency && r.source !== e?.url && link(r.source, "线路与时速资料"),
         r.geometrySource

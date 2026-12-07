@@ -11,9 +11,9 @@ const data = [
 // the railway crosses. National authorities and news sites are excluded.
 const regions = [
   ["北京", ["beijing.gov.cn"]],
-  ["天津", ["tj.gov.cn"]],
+  ["天津", ["tj.gov.cn"], ["tjftz.gov.cn"]],
   ["河北", ["hebei.gov.cn"], ["xiongan.gov.cn"]],
-  ["山西", ["shanxi.gov.cn"]],
+  ["山西", ["shanxi.gov.cn"], ["jccq.gov.cn"]],
   ["内蒙古", ["nmg.gov.cn"], ["baotou.gov.cn"]],
   ["辽宁", ["ln.gov.cn"], ["panjin.gov.cn", "yingkou.gov.cn"]],
   ["吉林", ["jl.gov.cn"]],
