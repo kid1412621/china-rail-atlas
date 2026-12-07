@@ -1,4 +1,4 @@
-import { routes, services, colors, key, coord } from "../data/atlas.js";
+import { mapRoutes, services, routeColor, coord } from "../data/atlas.js";
 import { dPath } from "./geometry.js";
 
 const major =
@@ -72,7 +72,7 @@ export function createMapRenderer(svg, boundaries, shapes) {
       names = new Map();
     for (const r of ordered) {
       const active = !chosen || r === chosen,
-        c = colors[key(r)];
+        c = routeColor(r);
       const style = {
         d: shapes.get(r).d,
         fill: "none",
@@ -80,7 +80,7 @@ export function createMapRenderer(svg, boundaries, shapes) {
         "stroke-linejoin": "round",
       };
       const shape = shapes.get(r);
-      if (active)
+      if (active && !r.underConstruction)
         node(
           "path",
           { ...style, stroke: "var(--rail-edge)", "stroke-width": 5 * k },
@@ -91,6 +91,10 @@ export function createMapRenderer(svg, boundaries, shapes) {
         {
           ...style,
           stroke: c,
+          ...(r.underConstruction && {
+            "stroke-dasharray": `${6 * k} ${5 * k}`,
+            class: "construction-path",
+          }),
           "stroke-width": (r === chosen ? 3.8 : 2.6) * k,
           opacity: active ? (shape.gis ? 0.62 : 0.85) : 0.22,
         },
@@ -119,12 +123,15 @@ export function createMapRenderer(svg, boundaries, shapes) {
         },
         group("lines"),
       );
-      hit.dataset.route = routes.indexOf(r);
+      hit.dataset.route = mapRoutes.indexOf(r);
       for (const [i, n] of r.cities.entries()) {
         const prior = names.get(n);
         names.set(n, {
           count: (prior?.count || 0) + 1,
-          point: shape.anchors[i] || coord[n],
+          point:
+            r.underConstruction && prior
+              ? prior.point
+              : shape.anchors[i] || coord[n],
         });
       }
     }
@@ -218,7 +225,7 @@ export function createMapRenderer(svg, boundaries, shapes) {
               height: h,
               rx: 3 * k,
               fill: "var(--badge)",
-              stroke: colors[key(r)],
+              stroke: routeColor(r),
               "stroke-width": 0.8 * k,
             },
             g,

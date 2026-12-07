@@ -1,5 +1,7 @@
 import {
   routes,
+  mapRoutes,
+  routeColor,
   official,
   speeds,
   colors,
@@ -114,23 +116,32 @@ export function renderList({
           ? '<button class="more" id="more">显示更多车次</button>'
           : "") || '<p class="empty">当前快照未收录这个客运车次。</p>';
   } else {
-    $("count").textContent = visible.length + " / " + routes.length + " 条";
+    const building = visible.filter((route) => route.underConstruction).length;
+    $("count").textContent =
+      visible.length -
+      building +
+      " / " +
+      routes.length +
+      " 条" +
+      (building ? " · 在建 " + building : "");
     $("list").innerHTML =
       visible
         .map(
           (r) =>
-            '<button class="row" aria-pressed="' +
+            '<button class="row' +
+            (r.underConstruction ? " construction-row" : "") +
+            '" aria-pressed="' +
             (r === chosen) +
             '" data-route="' +
-            routes.indexOf(r) +
+            mapRoutes.indexOf(r) +
             '" style="--c:' +
-            colors[key(r)] +
+            routeColor(r) +
             '"><i></i><span><strong>' +
             esc(r.name) +
             "</strong><small>" +
             esc(stopList(r)[0] + " — " + stopList(r).at(-1)) +
             "</small></span><em>" +
-            (r.speed || "待核实") +
+            (r.underConstruction ? "在建" : r.speed || "待核实") +
             "</em></button>",
         )
         .join("") ||
@@ -167,12 +178,25 @@ export function renderDetail({
       esc(tripStatus) +
       "</p>" +
       link(t.source || passenger.source, "车次资料");
+  } else if (chosen?.underConstruction) {
+    d.style.setProperty("--c", routeColor(chosen));
+    d.innerHTML =
+      '<button id="close" aria-label="关闭详情">×</button><strong>' +
+      esc(chosen.name) +
+      "</strong> <small>在建 · 设计时速 " +
+      esc(chosen.design) +
+      " km/h</small><p>" +
+      esc(chosen.progress) +
+      '</p><p class="metadata">资料日期 ' +
+      esc(chosen.statusDate) +
+      " · 沿线地点连线示意</p>" +
+      link(chosen.source, "建设进度资料");
   } else if (chosen) {
     const r = chosen,
       e = official.evidence[r.name],
       stops = stopList(r),
       ts = services.get(r.name) || [];
-    d.style.setProperty("--c", colors[key(r)]);
+    d.style.setProperty("--c", routeColor(r));
     d.innerHTML =
       '<button id="close" aria-label="关闭详情">×</button><strong>' +
       esc(r.name) +

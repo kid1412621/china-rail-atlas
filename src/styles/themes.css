@@ -169,3 +169,25 @@ header button {
     padding: 2px 5px;
   }
 }
+
+:root {
+  --construction: #c39ef5;
+}
+[data-theme="day"] {
+  --construction: #674099;
+}
+.construction-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.construction-swatch {
+  width: 22px;
+  border-top: 2px dashed var(--construction);
+}
+.construction-row i {
+  background: transparent;
+  border: 1px dashed var(--construction);
+}

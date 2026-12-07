@@ -45,6 +45,11 @@
               <option value="">全部年份</option>
             </select></label
           >
+          <label class="construction-toggle">
+            <input type="checkbox" id="constructionToggle" />
+            <span aria-hidden="true" class="construction-swatch"></span>
+            显示在建线路
+          </label>
         </section>
         <section class="routes">
           <div class="line">
@@ -98,6 +103,9 @@
       </div>
       <p id="coverage"></p>
       <h3>线路与时速</h3>
+      <p>
+        在建线路用虚线表示，按沿线地点绘制走向示意。点击线路可查看建设进度、资料日期和设计时速。
+      </p>
       <p>
         开通年份按地图中所列线路或区段办理客运的年份填写，分期通车但尚未拆分显示的线路取图示区段贯通的年份。年份、时速与搜索可同时筛选。颜色表示有资料支持的最高运营时速。仅有设计时速的线路归入“待核实”。轨迹沿运行方向连续绘制，较浅线段示意公开轨迹缺口。车次视图优先显示时刻表配套轨迹；缺少轨迹时按经停顺序连线，仅有起讫位置时单独注明。
       </p>

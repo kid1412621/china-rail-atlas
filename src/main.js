@@ -10,6 +10,7 @@ import timetableUrl from "./data/timetable.json?url&no-inline";
 import {
   official,
   routes,
+  mapRoutes,
   openingYear,
   key,
   stopList,
@@ -114,20 +115,30 @@ function sync() {
   const term = normalize($("search").value);
   const trainView = mode === "trains";
   $("speedPanel").hidden = trainView;
-  visible = routes.filter(
-    (r) =>
-      (trainView || enabled.has(key(r))) &&
-      (trainView
-        ? !selectedTrain ||
+  visible = mapRoutes.filter((route) => {
+    if (trainView) {
+      return (
+        !route.underConstruction &&
+        (!selectedTrain ||
           (tripPoints.length < 2 &&
             !tripGeometry.length &&
-            (selectedTrain.routeNames || []).includes(r.name))
-        : matchesOpeningYear(r) &&
-          (!term ||
-            [r.name, ...r.cities, ...stopList(r), ...(r.aliases || [])].some(
-              (n) => normalize(n).includes(term),
-            ))),
-  );
+            (selectedTrain.routeNames || []).includes(route.name)))
+      );
+    }
+    const included = route.underConstruction
+      ? $("constructionToggle").checked
+      : enabled.has(key(route)) && matchesOpeningYear(route);
+    return (
+      included &&
+      (!term ||
+        [
+          route.name,
+          ...route.cities,
+          ...stopList(route),
+          ...(route.aliases || []),
+        ].some((name) => normalize(name).includes(term)))
+    );
+  });
   if (!visible.includes(chosen)) chosen = null;
   renderList({
     term,
@@ -293,7 +304,7 @@ function listClick(e) {
     return;
   }
   const b = e.target.closest("[data-route]");
-  if (b) pick(routes[Number(b.dataset.route)], true);
+  if (b) pick(mapRoutes[Number(b.dataset.route)], true);
 }
 $("list").onclick = listClick;
 $("detail").addEventListener("click", listClick);
@@ -324,6 +335,7 @@ const points = [...new Set(routes.flatMap((route) => route.cities))].map(
 const mapControls = [
   "all",
   "openingYear",
+  "constructionToggle",
   "routeMode",
   "trainMode",
   "search",
@@ -364,12 +376,13 @@ async function startMap() {
         tripGeometry,
         showBadges: $("badges").getAttribute("aria-pressed") === "true",
       }),
-    (index) => pick(routes[index], false),
+    (index) => pick(mapRoutes[index], false),
   );
   for (const control of mapControls) control.disabled = false;
   sync();
 }
 
+$("constructionToggle").onchange = sync;
 $("openAbout").onclick = () => $("about").showModal();
 $("closeAbout").onclick = () => $("about").close();
 $("plus").onclick = () => viewport.zoom(0.72);
