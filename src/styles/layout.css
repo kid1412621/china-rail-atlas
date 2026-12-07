@@ -295,6 +295,49 @@ input[type="search"] {
   width: min(370px, calc(100% - 86px));
   box-shadow: 0 8px 30px #0003;
 }
+.map-legend {
+  position: absolute;
+  left: 18px;
+  bottom: 28px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid #364552;
+  border-radius: 5px;
+  background: #111e2bf0;
+  color: #d4e0e4;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 4px 10px;
+  list-style: none;
+  font-size: 11px;
+  pointer-events: none;
+}
+#detail:not([hidden]) + .map-legend {
+  display: none;
+}
+.map-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.map-legend svg {
+  width: 34px;
+  height: 8px;
+  flex: none;
+  stroke: var(--s0);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  fill: none;
+}
+.map-legend [data-dash-style="schematic"] {
+  stroke-width: 1.7;
+}
+.map-legend [data-dash-style="construction"] {
+  stroke: var(--construction);
+}
+.map-legend [data-dash-style="planning"] {
+  stroke: var(--planning);
+}
 #detail a,
 dialog a {
   color: #f6c267;
@@ -413,6 +456,10 @@ dialog p {
   }
   .note {
     font-size: 10px;
+  }
+  .map .map-legend {
+    left: 8px;
+    bottom: 23px;
   }
   .zoom {
     right: 10px;

@@ -1,5 +1,10 @@
-import { mapRoutes, services, routeColor, projects } from "../data/atlas.js";
-import { dPath, classifiedPaths, sameStationLocation } from "./geometry.js";
+import { mapRoutes, services, routeColor } from "../data/atlas.js";
+import {
+  dPath,
+  classifiedPaths,
+  sameStationLocation,
+  dashArray,
+} from "./geometry.js";
 import { hubStations } from "../data/hubs.js";
 
 const major = new Set(
@@ -70,9 +75,11 @@ export function createMapRenderer(svg, boundaries, shapes) {
     svg.setAttribute("viewBox", [box.x, box.y, box.w, box.h].join(" "));
     for (const id of ["lines", "nodes", "labels"]) group(id).replaceChildren();
     const k = box.w / (svg.clientWidth || 1),
-      ordered = visible
-        .filter((r) => r !== chosen)
-        .concat(chosen ? [chosen] : []),
+      ordered = [
+        ...visible.filter((r) => r !== chosen && r.project),
+        ...visible.filter((r) => r !== chosen && !r.project),
+        ...(chosen ? [chosen] : []),
+      ],
       names = new Map();
     for (const r of ordered) {
       const active = !chosen || r === chosen,
@@ -103,12 +110,10 @@ export function createMapRenderer(svg, boundaries, shapes) {
             ...style,
             d: r.project ? shape.d : shape.schematic,
             stroke: c,
-            "stroke-dasharray": r.project
-              ? projects[r.project].dash.map((unit) => unit * k).join(" ")
-              : `${0.6 * k} ${4.5 * k}`,
+            "stroke-dasharray": dashArray(r.project || "schematic", k),
             class: r.project ? r.project + "-path" : "schematic-path",
-            "stroke-width": width,
-            opacity: active ? 0.75 : 0.18,
+            "stroke-width": r.project ? width : width * 0.64,
+            opacity: active ? 0.84 : 0.18,
           },
           group("lines"),
         );
@@ -328,7 +333,8 @@ export function createMapRenderer(svg, boundaries, shapes) {
               {
                 ...serviceStyle,
                 d: schematic,
-                "stroke-dasharray": `${0.6 * k} ${4.5 * k}`,
+                "stroke-dasharray": dashArray("schematic", k),
+                "stroke-width": 2 * k,
                 class: "service-schematic",
               },
               g,

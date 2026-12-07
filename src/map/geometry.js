@@ -1,3 +1,12 @@
+export const routeDashes = {
+  schematic: [0.05, 6.2],
+  construction: [10, 4],
+  planning: [12, 4, 1, 4],
+};
+
+export const dashArray = (style, scale = 1) =>
+  routeDashes[style].map((unit) => unit * scale).join(" ");
+
 export const project = ([lon, lat]) => [(lon - 80) * 15, (55 - lat) * 18];
 export const dPath = (points) =>
   points.length

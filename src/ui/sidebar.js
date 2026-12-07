@@ -206,6 +206,9 @@ export function renderDetail({
         chosen.source,
         chosen.project === "planning" ? "官方规划资料" : "项目建设资料",
       ) +
+      (chosen.supportingSources || [])
+        .map(({ url, label }) => " · " + link(url, label))
+        .join("") +
       (chosen.geometrySources || [])
         .map((url, i) => " · " + link(url, "轨道资料 " + (i + 1)))
         .join("");
@@ -259,8 +262,8 @@ export function renderDetail({
       (shape.schematic
         ? '<p class="metadata">' +
           (shape.gis
-            ? "点线为轨迹缺口的站间示意"
-            : "全段为站间示意，仍缺轨迹资料") +
+            ? "细圆点为运营区段的轨迹缺口"
+            : "该运营线路缺少可靠轨迹，全段按站间示意绘制") +
           "</p>"
         : "") +
       '<p class="metadata">' +

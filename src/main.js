@@ -22,12 +22,15 @@ import {
   createShapes,
 } from "./data/atlas.js";
 import { hasNumber } from "./data/train-search.js";
-import { project } from "./map/geometry.js";
+import { dashArray, project } from "./map/geometry.js";
 import { createMapRenderer } from "./map/render.js";
 import { createViewport } from "./map/viewport.js";
 
 const $ = (id) => document.getElementById(id);
 const svg = $("chart");
+for (const swatch of document.querySelectorAll("[data-dash-style]")) {
+  swatch.setAttribute("stroke-dasharray", dashArray(swatch.dataset.dashStyle));
+}
 const enabled = new Set(speeds);
 $("coverage").textContent =
   "线路核对日期 " +

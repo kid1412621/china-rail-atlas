@@ -18,8 +18,8 @@ const mapRoutes = [
   ...projectRoutes(planning, "planning"),
 ];
 const projects = {
-  construction: { label: "在建", dash: [6, 5] },
-  planning: { label: "规划", dash: [8, 3, 1, 3] },
+  construction: { label: "在建" },
+  planning: { label: "规划" },
 };
 const routeColor = (route) =>
   route.project ? `var(--${route.project})` : colors[key(route)];

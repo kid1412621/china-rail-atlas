@@ -1150,15 +1150,18 @@
     {
       "name": "南珠高铁·南玉段",
       "cities": [
-        "南宁",
+        "南宁东",
         "横州",
-        "玉林"
+        "兴业南",
+        "玉林北"
       ],
       "speed": 300,
-      "source": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "source": "https://fgw.gxzf.gov.cn/zwgk/wjzx/xmpf/t2197755.shtml",
       "year": 2026,
       "aliases": [
-        "南深高速铁路（南宁东站至玉林北站段）"
+        "南深高速铁路（南宁东站至玉林北站段）",
+        "南玉高铁",
+        "南宁至玉林高铁"
       ]
     },
     {

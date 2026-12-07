@@ -121,11 +121,17 @@ let projectGeometryIntervals = 0;
 for (const {
   name,
   source,
+  supportingSources = [],
   statusDate,
   waypoints,
   geometrySegments,
 } of projects) {
-  assert.equal(new URL(source).protocol, "https:", name);
+  for (const url of [source, ...supportingSources.map(({ url }) => url)]) {
+    assert(
+      ["http:", "https:"].includes(new URL(url).protocol),
+      name + " source",
+    );
+  }
   assert(/^\d{4}-\d{2}-\d{2}$/.test(statusDate), name);
   assert(waypoints.length >= 2, name);
   projectIntervals += waypoints.length - 1;

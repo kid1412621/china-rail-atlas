@@ -3941,6 +3941,10 @@
   "南珠高铁·南玉段": [
     [
       [
+        108.40993,
+        22.84477
+      ],
+      [
         108.4406,
         22.8404
       ],
@@ -4105,6 +4109,10 @@
         22.7629
       ],
       [
+        109.36968,
+        22.75821
+      ],
+      [
         109.38,
         22.755
       ],
@@ -4197,6 +4205,10 @@
         22.7166
       ],
       [
+        109.87549,
+        22.71563
+      ],
+      [
         109.9063,
         22.7093
       ],
@@ -4219,20 +4231,18 @@
       [
         110.1487,
         22.7219
+      ],
+      [
+        110.24472,
+        22.72593
       ]
     ],
     [
-      true,
-      true,
       false,
       true,
       true,
       false,
       true,
-      false,
-      true,
-      true,
-      false,
       true,
       false,
       true,
@@ -4245,18 +4255,6 @@
       true,
       false,
       true,
-      true,
-      false,
-      true,
-      false,
-      true,
-      false,
-      true,
-      false,
-      true,
-      false,
-      true,
-      false,
       true,
       false,
       true,
@@ -4282,6 +4280,8 @@
       false,
       true,
       false,
+      false,
+      true,
       true,
       false,
       true,
@@ -4290,20 +4290,44 @@
       false,
       true,
       false,
-      true
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false
     ],
     [
       [
-        108.4406,
-        22.8404
+        108.40993,
+        22.84477
       ],
       [
-        109.2531,
-        22.8003
+        109.36968,
+        22.75821
       ],
       [
-        110.1487,
-        22.7219
+        109.87549,
+        22.71563
+      ],
+      [
+        110.24472,
+        22.72593
       ]
     ]
   ],
