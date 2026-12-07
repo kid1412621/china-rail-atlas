@@ -72,6 +72,7 @@ header button {
   --s200: #5e55ae;
   --s0: #5c6c74;
 }
+:root[data-theme="day"],
 [data-theme="day"] body,
 [data-theme="day"] header,
 [data-theme="day"] aside,

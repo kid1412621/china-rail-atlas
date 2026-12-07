@@ -407,8 +407,9 @@ async function startMap() {
   viewport = createViewport(
     svg,
     points,
-    (box) =>
+    (box, zoomLevel) =>
       render(box, {
+        zoomLevel,
         visible,
         chosen,
         selectedTrain,

@@ -1,10 +1,11 @@
 import { mapRoutes, services, routeColor, coord } from "../data/atlas.js";
 import { dPath, classifiedPaths } from "./geometry.js";
 
-const major =
+const major = new Set(
   "北京 上海 广州 深圳 武汉 郑州 长沙 成都 重庆 西安 兰州 乌鲁木齐 哈尔滨 沈阳 长春 杭州 南京 昆明 贵阳 南宁 合肥 福州 厦门 南昌 济南 天津 西宁 银川 太原 呼和浩特 海口".split(
     " ",
-  );
+  ),
+);
 export function createMapRenderer(svg, boundaries, shapes) {
   const $ = (id) => document.getElementById(id);
   const groups = ["land", "grid", "lines", "nodes", "labels"];
@@ -53,6 +54,7 @@ export function createMapRenderer(svg, boundaries, shapes) {
   return function render(
     box,
     {
+      zoomLevel,
       visible,
       chosen,
       selectedTrain,
@@ -138,6 +140,7 @@ export function createMapRenderer(svg, boundaries, shapes) {
         const prior = names.get(n);
         names.set(n, {
           count: (prior?.count || 0) + 1,
+          endpoint: prior?.endpoint || i === 0 || i === r.cities.length - 1,
           point:
             r.underConstruction && prior
               ? prior.point
@@ -145,19 +148,37 @@ export function createMapRenderer(svg, boundaries, shapes) {
         });
       }
     }
-    const weights = (n) =>
-      (chosen?.cities.includes(n) ? 200 : 0) +
-      (major.includes(n) ? 100 : 0) +
-      names.get(n).count;
+    const priority = (name) => {
+      const station = names.get(name);
+      if (major.has(name)) return 3;
+      if (station.count > 1) return 2;
+      return station.endpoint ? 1 : 0;
+    };
+    const minimumZoom = [2.6, 1.8, 1.3, 0];
+    const weight = (name) =>
+      (chosen?.cities.includes(name) ? 100 : 0) + priority(name) * 10;
     const occupied = [];
-    for (const n of [...names.keys()].sort((a, b) => weights(b) - weights(a))) {
-      const [x, y] = chosen?.cities.includes(n)
+    const markers = [];
+    for (const n of [...names.keys()].sort((a, b) => weight(b) - weight(a))) {
+      const level = priority(n);
+      const onChosen = chosen?.cities.includes(n);
+      const chosenEndpoint =
+        chosen?.cities[0] === n || chosen?.cities.at(-1) === n;
+      if (zoomLevel < minimumZoom[level] && !chosenEndpoint) continue;
+      const [x, y] = onChosen
         ? shapes.get(chosen).anchors[chosen.cities.indexOf(n)]
         : names.get(n).point;
       if (x < box.x || y < box.y || x > box.x + box.w || y > box.y + box.h)
         continue;
-      const important = major.includes(n) || names.get(n).count > 1,
-        active = !chosen || chosen.cities.includes(n);
+      if (
+        zoomLevel < 6 &&
+        !chosenEndpoint &&
+        markers.some(([px, py]) => Math.hypot(x - px, y - py) < 12 * k)
+      )
+        continue;
+      markers.push([x, y]);
+      const important = level >= 2;
+      const active = !chosen || onChosen;
       node(
         "circle",
         {
@@ -168,10 +189,11 @@ export function createMapRenderer(svg, boundaries, shapes) {
           stroke: "var(--station-edge)",
           "stroke-width": 1.2 * k,
           "pointer-events": "none",
+          "data-station": n,
         },
         group("nodes"),
       );
-      if (!active || (!important && !chosen && k > 0.65)) continue;
+      if (!active) continue;
       const fs = important ? 13 : 11,
         w = (n.length * fs + 4) * k,
         h = (fs + 4) * k;
@@ -293,6 +315,8 @@ export function createMapRenderer(svg, boundaries, shapes) {
         }
       }
       for (let i = 0; i < tripPoints.length; i++) {
+        const endpoint = i === 0 || i === tripPoints.length - 1;
+        if (!endpoint && zoomLevel < 2.6) continue;
         const [x, y] = tripPoints[i];
         node(
           "circle",
@@ -306,7 +330,7 @@ export function createMapRenderer(svg, boundaries, shapes) {
           },
           g,
         );
-        if (i === 0 || i === tripPoints.length - 1 || k < 0.22)
+        if (endpoint || zoomLevel >= 4)
           node(
             "text",
             {

@@ -2,7 +2,7 @@ import { bounds } from "./geometry.js";
 
 export function createViewport(svg, points, render, onPick) {
   let box, home;
-  const draw = () => render(box);
+  const draw = () => render(box, home.w / box.w);
   function fit(b) {
     const aspect = (svg.clientWidth || 1) / (svg.clientHeight || 1),
       w = Math.max(b.w, b.h * aspect),

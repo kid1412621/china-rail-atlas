@@ -4,6 +4,40 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101922" />
+    <style>
+      :root {
+        background: #101922;
+        color-scheme: dark;
+      }
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme]) {
+          background: #f7faf7;
+          color-scheme: light;
+        }
+      }
+      :root[data-theme="day"] {
+        background: #f7faf7;
+        color-scheme: light;
+      }
+    </style>
+    <script>
+      (() => {
+        let preference = "auto";
+        try {
+          const saved = localStorage.getItem("rail-theme");
+          if (saved === "day" || saved === "night") preference = saved;
+        } catch {}
+        const light =
+          preference === "day" ||
+          (preference === "auto" &&
+            !matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = light ? "day" : "night";
+        document.documentElement.dataset.themePreference = preference;
+        document.querySelector('meta[name="theme-color"]').content = light
+          ? "#f7faf7"
+          : "#101922";
+      })();
+    </script>
     <title>中国高铁线路图 · 轨道图集</title>
   </head>
   <body>
