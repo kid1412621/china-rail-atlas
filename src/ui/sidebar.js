@@ -193,7 +193,9 @@ export function renderDetail({
       esc(chosen.name) +
       "</strong> <small>" +
       projects[chosen.project].label +
-      (chosen.design ? " · 设计时速 " + esc(chosen.design) + " km/h" : "") +
+      (chosen.design
+        ? " · 设计时速 " + esc(chosen.design) + " km/h"
+        : " · 设计时速待核实") +
       "</small><p>" +
       esc(chosen.progress) +
       '</p><p class="metadata">资料日期 ' +

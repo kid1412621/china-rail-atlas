@@ -21,10 +21,7 @@ const projects = {
   construction: { label: "在建" },
   planning: { label: "规划" },
 };
-const routeColor = (route) =>
-  route.project ? `var(--${route.project})` : colors[key(route)];
 const openingYear = (r) => official.openingYears[r.name] ?? null;
-const key = (r) => (r.speed && r.speed < 200 ? -1 : r.speed || 0);
 const stopList = (r) => r.stops || official.evidence[r.name]?.stops || r.cities;
 const normalize = (value) =>
   String(value ?? "")
@@ -43,6 +40,18 @@ const colors = {
   250: "var(--s250)",
   200: "var(--s200)",
 };
+const key = (route) => {
+  const speed = route.project
+    ? Number(
+        String(route.design ?? "")
+          .split(/[-–]/)
+          .at(-1),
+      )
+    : route.speed;
+  if (speed > 0 && speed < 200) return -1;
+  return Object.hasOwn(colors, speed) ? speed : 0;
+};
+const routeColor = (route) => colors[key(route)];
 const speeds = [...new Set(routes.map(key))].sort(
   (a, b) => (b === -1 ? 160 : b) - (a === -1 ? 160 : a),
 );

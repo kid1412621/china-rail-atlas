@@ -332,12 +332,6 @@ input[type="search"] {
 .map-legend [data-dash-style="schematic"] {
   stroke-width: 1.7;
 }
-.map-legend [data-dash-style="construction"] {
-  stroke: var(--construction);
-}
-.map-legend [data-dash-style="planning"] {
-  stroke: var(--planning);
-}
 #detail a,
 dialog a {
   color: #f6c267;

@@ -113,7 +113,7 @@ export function createMapRenderer(svg, boundaries, shapes) {
             "stroke-dasharray": dashArray(r.project || "schematic", k),
             class: r.project ? r.project + "-path" : "schematic-path",
             "stroke-width": r.project ? width : width * 0.64,
-            opacity: active ? 0.84 : 0.18,
+            opacity: active ? (r.project ? 1 : 0.84) : 0.18,
           },
           group("lines"),
         );

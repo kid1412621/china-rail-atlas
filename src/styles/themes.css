@@ -172,12 +172,6 @@ header button {
   }
 }
 
-:root {
-  --construction: #c39ef5;
-}
-[data-theme="day"] {
-  --construction: #674099;
-}
 .construction-toggle {
   display: flex;
   align-items: center;
@@ -201,33 +195,24 @@ header button {
   height: 2px;
   background: repeating-linear-gradient(
     to right,
-    var(--construction) 0 10px,
+    currentColor 0 10px,
     transparent 10px 14px
   );
 }
-.construction-row i {
-  background: transparent;
-  border: 1px dashed var(--construction);
-}
 
-:root {
-  --planning: #6ec5ff;
-}
-[data-theme="day"] {
-  --planning: #165d96;
-}
 .planning-swatch {
   width: 22px;
   height: 2px;
   background: repeating-linear-gradient(
     to right,
-    var(--planning) 0 12px,
+    currentColor 0 12px,
     transparent 12px 16px,
-    var(--planning) 16px 17px,
+    currentColor 16px 17px,
     transparent 17px 21px
   );
 }
+.construction-row i,
 .planning-row i {
   background: transparent;
-  border: 1px dashed var(--planning);
+  border: 1px dashed var(--c);
 }
