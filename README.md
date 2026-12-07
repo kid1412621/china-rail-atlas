@@ -35,6 +35,8 @@ npm run preview
 
 补录项目时核对国务院国资委、省级政府及其发改委、交通运输厅、国资委和生态环境厅的公开资料。用开工、试运行和正式开通公告分别确认项目阶段，以批复和环评材料核对路线与站点。按已核实的区段记录资料日期和链接，其他可交叉核对的政府资料可列入 `supportingSources`。
 
+运行 `node scripts/audit-regional-sources.cjs` 可生成 34 个省级行政区的线路来源表，按资料发布方列出省级及地方政务引用地址。
+
 时刻表的每行依次记录车次、始发站、终到站、经停站、关联线路、来源、说明和轨迹 ID。地图按轨迹 ID 除以 128 向下取整选择分片。浏览器仅在需要补充经停表时请求 RailLog，保留快照日期和校验逻辑。
 
 已有裁剪后的轨道数据可以用 `python scripts/connect_tracks.py INPUT.json src/data/connected.json` 重新生成连续路径。输入包含 `cities`、`routes`、`geometry`，需安装 NumPy 和 SciPy。数据出处和许可见网站的「数据说明」。

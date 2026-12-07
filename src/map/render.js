@@ -143,6 +143,7 @@ export function createMapRenderer(svg, boundaries, shapes) {
       );
       hit.dataset.route = mapRoutes.indexOf(r);
       for (const [i, name] of r.cities.entries()) {
+        if (r.project && name.endsWith("（走向参考）")) continue;
         const point = shape.anchors[i];
         const endpoint = i === 0 || i === r.cities.length - 1;
         if (!names.has(name)) names.set(name, []);

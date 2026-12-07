@@ -4231,7 +4231,9 @@
       ],
       "url": "https://wb.nantong.gov.cn/ntu/upload/0565c0a0-caa2-4a77-b520-4665783f3598.pdf#page=34",
       "agency": "南通市政府工程资料",
-      "speed": null
+      "speed": null,
+      "alignmentTrain": "C437/C440",
+      "alignmentWitness": "海安"
     },
     {
       "name": "上海金山铁路",
@@ -6858,6 +6860,34 @@
         "南凭高速铁路"
       ],
       "alignmentTrain": "D8365/D8368"
+    },
+    {
+      "name": "盘营高铁",
+      "stops": [
+        "盘锦北",
+        "盘锦",
+        "营口东"
+      ],
+      "url": "https://zh.wikipedia.org/wiki/盘营高速铁路",
+      "speed": 300,
+      "aliases": [
+        "盘营客运专线"
+      ],
+      "alignmentTrain": "D8086/D8087",
+      "alignmentWitness": "锦州南"
+    },
+    {
+      "name": "盘营高铁（盘锦至海城西联络径路）",
+      "stops": [
+        "盘锦",
+        "海城西"
+      ],
+      "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+      "speed": null,
+      "alignmentTrain": "D7763",
+      "aliases": [
+        "盘营高铁海城联络线"
+      ]
     }
   ],
   "evidence": {
@@ -6970,6 +7000,10 @@
       "url": "https://www.chinanews.com/sh/2019/12-24/9042259.shtml",
       "agency": "中国新闻网",
       "openingNote": "贵港至玉林段 2016 年开行动车，玉林至陆川段 2019 年开行动车。"
+    },
+    "沈白高铁": {
+      "url": "https://jtt.ln.gov.cn/jtt/fw/jtxw/72A24A98DBDE427FB9EE7FC8FC6EEC13/index.shtml",
+      "agency": "辽宁省交通运输厅"
     }
   },
   "openingYears": {

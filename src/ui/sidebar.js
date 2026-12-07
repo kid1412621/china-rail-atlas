@@ -201,7 +201,7 @@ export function renderDetail({
       '</p><p class="metadata">资料日期 ' +
       esc(chosen.statusDate) +
       (chosen.geometrySegments
-        ? " · 部分区间沿既有轨道绘制"
+        ? " · 部分区间使用轨道资料，其余为走向示意"
         : " · 沿线地点连线示意") +
       "</p>" +
       link(
