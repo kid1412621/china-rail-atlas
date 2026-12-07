@@ -33,7 +33,7 @@ const regions = [
       "hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn",
     ],
   ],
-  ["安徽", ["ah.gov.cn"]],
+  ["安徽", ["ah.gov.cn"], ["ahsz.gov.cn"]],
   ["福建", ["fujian.gov.cn", "fj.gov.cn"]],
   ["江西", ["jiangxi.gov.cn"], ["ganzhou.gov.cn", "jdz.gov.cn"]],
   ["山东", ["shandong.gov.cn"], ["qingdao.gov.cn"]],
@@ -54,7 +54,7 @@ const regions = [
     ],
   ],
   ["广西", ["gxzf.gov.cn"]],
-  ["海南", ["hainan.gov.cn"]],
+  ["海南", ["hainan.gov.cn"], ["sanya.gov.cn"]],
   ["重庆", ["cq.gov.cn"]],
   [
     "四川",

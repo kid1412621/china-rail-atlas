@@ -192,6 +192,7 @@ async function build() {
       geometrySource,
       alignmentTrain,
       alignmentWitness,
+      alignmentSections = [],
       aliases,
     } = row;
     assert(!existing.has(name), name);
@@ -216,14 +217,36 @@ async function build() {
       continue;
     }
     assert(!osmSegments || osmSegments.length === anchors.length - 1, name);
-    const reference =
-      alignmentTrain &&
-      (await clipReferenceTrain(
-        alignmentTrain,
-        cities,
-        anchors,
-        alignmentWitness,
-      ));
+    assert(!alignmentTrain || !alignmentSections.length, name);
+    const reference = alignmentTrain
+      ? await clipReferenceTrain(
+          alignmentTrain,
+          cities,
+          anchors,
+          alignmentWitness,
+        )
+      : [];
+    for (const { from, to, train, witness } of alignmentSections) {
+      const start = cities.indexOf(from);
+      const end = cities.indexOf(to);
+      assert(
+        start >= 0 && end > start,
+        name + " reference span " + from + " to " + to,
+      );
+      const clips = await clipReferenceTrain(
+        train,
+        cities.slice(start, end + 1),
+        anchors.slice(start, end + 1),
+        witness,
+      );
+      for (const [i, clip] of clips.entries()) {
+        assert(
+          !reference[start + i],
+          name + " has overlapping reference spans",
+        );
+        reference[start + i] = clip;
+      }
+    }
     const points = [anchors[0]],
       measured = [];
     function append(point, exact) {
@@ -235,7 +258,7 @@ async function build() {
       const clip =
         osmSegments?.[i - 1] ||
         osmPath ||
-        reference?.[i - 1] ||
+        reference[i - 1] ||
         (await findAlignment(
           stops,
           cities[i - 1],

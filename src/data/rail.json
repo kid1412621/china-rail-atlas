@@ -459,45 +459,6 @@
       ],
       "source": "https://www.sina.cn/news/detail/3659347336755084.html",
       "year": 2013
-    },
-    {
-      "name": "海南环岛高铁·东段",
-      "speed": 250,
-      "cities": [
-        "海口",
-        "文昌",
-        "琼海",
-        "万宁",
-        "三亚"
-      ],
-      "source": "https://www.rddl.com.cn/CN/abstract/article/1001-5221/56786",
-      "year": 2024
-    },
-    {
-      "name": "海南环岛高铁·西段",
-      "speed": 200,
-      "cities": [
-        "海口",
-        "临高",
-        "东方",
-        "三亚"
-      ],
-      "source": "https://www.rddl.com.cn/CN/abstract/article/1001-5221/56786",
-      "year": 2024
-    },
-    {
-      "name": "台湾高铁",
-      "speed": 300,
-      "cities": [
-        "台北",
-        "桃园",
-        "新竹",
-        "台中",
-        "台南",
-        "高雄"
-      ],
-      "source": "https://www.rb.gov.tw/zh-TW/main/main_28/20250505_152320/20251104_134001/20250505_180533/",
-      "year": 2025
     }
   ]
 }

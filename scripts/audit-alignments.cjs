@@ -116,6 +116,7 @@ const results = routes.map(({ name, cities }) => {
 });
 
 const projectJoins = [];
+const projectSchematic = [];
 let projectIntervals = 0;
 let projectGeometryIntervals = 0;
 for (const {
@@ -137,24 +138,31 @@ for (const {
   projectIntervals += waypoints.length - 1;
   for (const [station, ...point] of waypoints)
     recordStation(station, point, name);
-  if (!geometrySegments) continue;
-  assert.equal(geometrySegments.length, waypoints.length - 1, name);
-  for (const [i, segment] of geometrySegments.entries()) {
-    if (segment === null) continue;
+  assert(
+    !geometrySegments || geometrySegments.length === waypoints.length - 1,
+    name,
+  );
+  for (let i = 0; i < waypoints.length - 1; i++) {
+    const segment = geometrySegments?.[i];
+    const [from, ...start] = waypoints[i];
+    const [to, ...end] = waypoints[i + 1];
+    const interval = { route: name, from, to };
+    if (!segment) {
+      const km = kilometers(start, end);
+      if (km > 15)
+        projectSchematic.push({ ...interval, schematicKm: +km.toFixed(2) });
+      continue;
+    }
     assert(segment.length >= 2 && segment.every(validPoint), name);
     projectGeometryIntervals++;
-    const from = waypoints[i];
-    const to = waypoints[i + 1];
-    const gap = Math.max(
-      kilometers(from.slice(1), segment[0]),
-      kilometers(to.slice(1), segment.at(-1)),
-    );
-    if (gap > 0.35)
-      projectJoins.push({
-        route: name,
-        from: from[0],
-        to: to[0],
-        gapKm: +gap.toFixed(2),
+    const departure = kilometers(start, segment[0]);
+    const arrival = kilometers(end, segment.at(-1));
+    const gap = Math.max(departure, arrival);
+    if (gap > 0.35) projectJoins.push({ ...interval, gapKm: +gap.toFixed(2) });
+    if (departure + arrival > 15)
+      projectSchematic.push({
+        ...interval,
+        schematicKm: +(departure + arrival).toFixed(2),
       });
   }
 }
@@ -242,6 +250,7 @@ async function audit() {
         projectIntervals,
         projectGeometryIntervals,
         projectJoins: projectJoins.length,
+        projectLongSchematicIntervals: projectSchematic.length,
         trainRecords: trains.length,
         shapedTrains,
         readableShapes: shapeIds.size,
@@ -272,6 +281,12 @@ async function audit() {
     console.table(separatedNames.sort((a, b) => b.maxKm - a.maxKm));
     console.log("Project geometry joins over 350 m from a waypoint");
     console.table(projectJoins);
+    console.log(
+      "Construction and planning intervals with over 15 km of schematic joins",
+    );
+    console.table(
+      projectSchematic.sort((a, b) => b.schematicKm - a.schematicKm),
+    );
   }
 }
 audit().catch((error) => {
