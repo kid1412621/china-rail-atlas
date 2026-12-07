@@ -50,11 +50,20 @@ const speeds = [...new Set(routes.map(key))].sort(
 const coord = Object.fromEntries(
   Object.entries(cities).map(([n, ll]) => [n, project(ll)]),
 );
+function projectRoutePath(route) {
+  const anchors = route.waypoints.map(([, lon, lat]) => [lon, lat]);
+  const points = [anchors[0]];
+  for (const [i, anchor] of anchors.slice(1).entries()) {
+    points.push(...(route.geometrySegments?.[i] || []), anchor);
+  }
+  return [points, [], anchors];
+}
+
 function createShapes(connected) {
   return new Map(
     mapRoutes.map((route) => {
       const [ll, observed, anchors] = route.project
-          ? [route.waypoints.map(([, lon, lat]) => [lon, lat]), []]
+          ? projectRoutePath(route)
           : connected[route.name] || official.paths[route.name],
         points = ll.map(project);
       return [

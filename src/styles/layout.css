@@ -155,7 +155,7 @@ section + section {
   flex-direction: column;
   padding-bottom: 0;
 }
-input {
+input[type="search"] {
   background: #0e1922;
   border: 1px solid #3c4b57;
   border-radius: 6px;
@@ -393,7 +393,7 @@ dialog p {
   .routes {
     padding-top: 8px;
   }
-  input {
+  input[type="search"] {
     margin: 5px 0;
     padding: 6px 9px;
   }

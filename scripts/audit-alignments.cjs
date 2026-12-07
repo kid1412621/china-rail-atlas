@@ -55,12 +55,26 @@ const results = routes.map(({ name, cities }) => {
   return { name, measuredKm, schematicKm, longestGapKm };
 });
 
-for (const { name, waypoints } of [...construction, ...planning]) {
+for (const { name, waypoints, geometrySegments } of [
+  ...construction,
+  ...planning,
+]) {
   assert(
     waypoints.length >= 2 &&
       waypoints.every(([, ...point]) => validPoint(point)),
     name,
   );
+  if (geometrySegments) {
+    assert.equal(geometrySegments.length, waypoints.length - 1, name);
+    assert(
+      geometrySegments.every(
+        (segment) =>
+          segment === null ||
+          (segment.length >= 2 && segment.every(validPoint)),
+      ),
+      name,
+    );
+  }
 }
 
 console.log(

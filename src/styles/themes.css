@@ -108,7 +108,7 @@ header button {
 [data-theme="day"] .compass {
   color: #486068;
 }
-[data-theme="day"] input {
+[data-theme="day"] input[type="search"] {
   background: white;
   border-color: #a4b4b3;
   color: #20383e;
@@ -181,8 +181,19 @@ header button {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 10px;
+  min-height: 30px;
+  margin-top: 4px;
   cursor: pointer;
+}
+.construction-toggle input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.construction-toggle .construction-swatch,
+.construction-toggle .planning-swatch {
+  flex: none;
 }
 .construction-swatch {
   width: 22px;

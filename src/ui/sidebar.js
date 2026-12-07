@@ -198,11 +198,17 @@ export function renderDetail({
       esc(chosen.progress) +
       '</p><p class="metadata">资料日期 ' +
       esc(chosen.statusDate) +
-      " · 沿线地点连线示意</p>" +
+      (chosen.geometrySegments
+        ? " · 部分区间沿既有轨道绘制"
+        : " · 沿线地点连线示意") +
+      "</p>" +
       link(
         chosen.source,
         chosen.project === "planning" ? "官方规划资料" : "项目建设资料",
-      );
+      ) +
+      (chosen.geometrySources || [])
+        .map((url, i) => " · " + link(url, "轨道资料 " + (i + 1)))
+        .join("");
   } else if (chosen) {
     const r = chosen,
       e = official.evidence[r.name],
