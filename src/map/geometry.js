@@ -21,3 +21,19 @@ export function bounds(points, pad = 45) {
     h: bottom - top + pad * 2,
   };
 }
+
+export function classifiedPaths(points, observed) {
+  let measured = "",
+    schematic = "";
+  let start = 0;
+  for (let end = 1; end < points.length; end++) {
+    const hasTrack = Boolean(observed[end - 1]);
+    if (end < points.length - 1 && hasTrack === Boolean(observed[end]))
+      continue;
+    const run = dPath(points.slice(start, end + 1));
+    if (hasTrack) measured += run;
+    else schematic += run;
+    start = end;
+  }
+  return { measured, schematic };
+}

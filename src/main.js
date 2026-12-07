@@ -67,6 +67,7 @@ let chosen = null,
 let tripPoints = [],
   tripNames = [],
   tripGeometry = [],
+  tripSegments = [],
   request = 0,
   tripStatus = "";
 let shapes, viewport;
@@ -188,6 +189,7 @@ function clearPick() {
   tripNames = [];
   tripPoints = [];
   tripGeometry = [];
+  tripSegments = [];
   request++;
 }
 function setMode(m) {
@@ -210,6 +212,40 @@ $("search").oninput = () => {
   if (mode === "trains") showTrainResults();
   else sync();
 };
+function linkedRouteSegment(route, from, to) {
+  const source = route.cities.indexOf(from),
+    destination = route.cities.indexOf(to);
+  if (source < 0 || destination < 0 || source === destination) return;
+  const shape = shapes.get(route);
+  if (!shape.gis) return;
+  const anchorIndex = (stationIndex) => {
+    const [x, y] = shape.anchors[stationIndex];
+    return shape.points.findIndex((p) => p[0] === x && p[1] === y);
+  };
+  const start = anchorIndex(source),
+    end = anchorIndex(destination);
+  if (start < 0 || end < 0 || start === end) return;
+  const low = Math.min(start, end),
+    high = Math.max(start, end);
+  const observed = shape.observed.slice(low, high);
+  if (observed.some(Boolean))
+    return { points: shape.points.slice(low, high + 1), observed };
+}
+
+function fallbackTrip(t) {
+  const associated = routes.filter((route) =>
+    t.routeNames?.includes(route.name),
+  );
+  return tripNames.slice(1).map((to, i) => {
+    const matched = associated
+      .map((route) => linkedRouteSegment(route, tripNames[i], to))
+      .filter(Boolean);
+    return matched.length === 1
+      ? matched[0]
+      : { points: [tripPoints[i], tripPoints[i + 1]], observed: [] };
+  });
+}
+
 function drawTrain(t) {
   tripPoints = [];
   tripNames = [];
@@ -232,11 +268,16 @@ function drawTrain(t) {
       "时刻表配套轨迹 · " + (count ? "经停 " + count + " 站" : "站序待补");
     viewport.focus(tripGeometry, 14);
   } else if (tripPoints.length >= 2) {
-    tripStatus =
-      count && tripNames.every((n) => t.stops.includes(n))
+    tripSegments = fallbackTrip(t);
+    tripStatus = tripSegments.some((segment) => segment.observed.some(Boolean))
+      ? "部分区间沿已匹配线路轨迹 · 点线为站间示意"
+      : count && tripNames.every((n) => t.stops.includes(n))
         ? "停站连线示意 · 已定位 " + tripPoints.length + "/" + count + " 站"
         : "仅示意始发与终到，完整经停路径待补。";
-    viewport.focus(tripPoints, 14);
+    viewport.focus(
+      tripSegments.flatMap((segment) => segment.points),
+      14,
+    );
   } else {
     const sections = (t.routeNames || []).flatMap((n) =>
       routes.filter((r) => r.name === n).flatMap((r) => shapes.get(r).points),
@@ -374,6 +415,7 @@ async function startMap() {
         tripPoints,
         tripNames,
         tripGeometry,
+        tripSegments,
         showBadges: $("badges").getAttribute("aria-pressed") === "true",
       }),
     (index) => pick(mapRoutes[index], false),

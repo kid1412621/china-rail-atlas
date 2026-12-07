@@ -506,16 +506,6 @@
       "year": 2024
     },
     {
-      "name": "京张高铁",
-      "speed": 350,
-      "cities": [
-        "北京",
-        "张家口"
-      ],
-      "source": "https://cjrb.cjn.cn/html/2024-06/16/content_151732_928020.htm",
-      "year": 2024
-    },
-    {
       "name": "成渝高铁",
       "speed": 350,
       "cities": [
@@ -660,41 +650,6 @@
       "year": 2017
     },
     {
-      "name": "兰新高铁·兰西段",
-      "speed": 250,
-      "cities": [
-        "兰州",
-        "西宁"
-      ],
-      "source": "https://finance.people.com.cn/n1/2023/0629/c1004-40024330.html",
-      "year": 2023
-    },
-    {
-      "name": "兰新高铁·西哈段",
-      "speed": 200,
-      "cities": [
-        "西宁",
-        "张掖",
-        "嘉峪关",
-        "柳园",
-        "哈密"
-      ],
-      "source": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E5%85%B0%E6%96%B0%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF",
-      "year": 2026
-    },
-    {
-      "name": "兰新高铁·哈乌段",
-      "speed": 250,
-      "cities": [
-        "哈密",
-        "鄯善",
-        "吐鲁番",
-        "乌鲁木齐"
-      ],
-      "source": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E5%85%B0%E6%96%B0%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF",
-      "year": 2026
-    },
-    {
       "name": "西成高铁",
       "speed": 250,
       "cities": [
@@ -705,42 +660,6 @@
         "成都"
       ],
       "source": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E8%A5%BF%E6%88%90%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF",
-      "year": 2026
-    },
-    {
-      "name": "厦深铁路",
-      "speed": 250,
-      "cities": [
-        "厦门",
-        "潮州",
-        "汕尾",
-        "惠州",
-        "深圳"
-      ],
-      "source": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/mpost_8571421.html",
-      "year": 2021
-    },
-    {
-      "name": "渝贵铁路",
-      "speed": 200,
-      "cities": [
-        "重庆",
-        "遵义",
-        "贵阳"
-      ],
-      "source": "https://www.xinhuanet.com/politics/2018-01/18/c_129793983.htm",
-      "year": 2018
-    },
-    {
-      "name": "合武铁路",
-      "speed": 250,
-      "cities": [
-        "合肥",
-        "六安",
-        "麻城",
-        "武汉"
-      ],
-      "source": "https://www.wuhan.gov.cn/sy/whyw/202601/t20260118_2713217.shtml",
       "year": 2026
     },
     {
@@ -814,20 +733,6 @@
       ],
       "source": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201901/t20190130_1148067.html",
       "year": 2019
-    },
-    {
-      "name": "南广铁路",
-      "speed": 250,
-      "cities": [
-        "南宁",
-        "贵港",
-        "梧州",
-        "肇庆",
-        "佛山",
-        "广州"
-      ],
-      "source": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E5%8D%97%E5%B9%BF%E9%93%81%E8%B7%AF",
-      "year": 2026
     },
     {
       "name": "包银高铁·包惠段",

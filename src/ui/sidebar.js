@@ -195,6 +195,7 @@ export function renderDetail({
     const r = chosen,
       e = official.evidence[r.name],
       stops = stopList(r),
+      shape = shapes.get(r),
       ts = services.get(r.name) || [];
     d.style.setProperty("--c", routeColor(r));
     d.innerHTML =
@@ -236,6 +237,13 @@ export function renderDetail({
                 "</button>",
             )
             .join("")
+        : "") +
+      (shape.schematic
+        ? '<p class="metadata">' +
+          (shape.gis
+            ? "点线为轨迹缺口的站间示意"
+            : "全段为站间示意，仍缺轨迹资料") +
+          "</p>"
         : "") +
       '<p class="metadata">' +
       [

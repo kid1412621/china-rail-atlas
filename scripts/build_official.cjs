@@ -45,16 +45,6 @@ const distance = (a, b) =>
     a[1] - b[1],
   );
 
-function nearest(shape, point) {
-  return shape.reduce(
-    (best, p, i) => {
-      const km = distance(p, point);
-      return km < best.km ? { i, km } : best;
-    },
-    { i: 0, km: Infinity },
-  );
-}
-
 // A station may fall between two vertices of a simplified timetable shape.
 function nearestOnShape(shape, point) {
   const longitudeScale = Math.cos((point[1] * Math.PI) / 180);
@@ -102,16 +92,18 @@ async function clipReferenceTrain(number, stops, anchors) {
     "Reference alignment does not match station sequence: " + number,
   );
 
-  return matches.slice(1).map((end, i) => {
-    const start = matches[i];
-    const [from, to] = direction > 0 ? [start, end] : [end, start];
-    const clip = [
-      from.projected,
-      ...shape.slice(Math.floor(from.position) + 1, Math.ceil(to.position)),
-      to.projected,
-    ];
-    return direction > 0 ? clip : clip.reverse();
-  });
+  return matches.slice(1).map((end, i) => clipShape(shape, matches[i], end));
+}
+
+function clipShape(shape, start, end) {
+  const forward = start.position <= end.position;
+  const [from, to] = forward ? [start, end] : [end, start];
+  const clip = [
+    from.projected,
+    ...shape.slice(Math.floor(from.position) + 1, Math.ceil(to.position)),
+    to.projected,
+  ];
+  return forward ? clip : clip.reverse();
 }
 
 // Use the timetable alignment only when an independent third station agrees
@@ -131,16 +123,36 @@ async function findAlignment(names, start, end, a, b) {
       continue;
     const shape = await passenger.fetchShape(train, loadShapeChunk);
     if (!shape?.length) continue;
-    const u = nearest(shape, a),
-      v = nearest(shape, b);
-    if (Math.max(u.km, v.km) > 1.25 || Math.abs(u.i - v.i) < 2) continue;
-    const clip = shape.slice(Math.min(u.i, v.i), Math.max(u.i, v.i) + 1);
+    const u = nearestOnShape(shape, a);
+    const v = nearestOnShape(shape, b);
+    if (Math.max(u.km, v.km) > 1.25 || u.position === v.position) continue;
+    const witnesses = matched.filter((name) => name !== start && name !== end);
+    const direction = Math.sign(v.position - u.position);
+    if (
+      !witnesses.some((name) => {
+        const point = stationCoords[name] || cityCoords[name];
+        if (!point) return false;
+        const witness = nearestOnShape(shape, point);
+        const relative = (witness.position - u.position) * direction;
+        const stationOrder =
+          (names.indexOf(name) - names.indexOf(start)) /
+          (names.indexOf(end) - names.indexOf(start));
+        const span = Math.abs(v.position - u.position);
+        return (
+          witness.km <= 1.25 &&
+          Math.sign(relative) === Math.sign(stationOrder) &&
+          Math.sign(relative - span) === Math.sign(stationOrder - 1)
+        );
+      })
+    )
+      continue;
+    const clip = clipShape(shape, u, v);
     const length = clip.reduce(
       (n, p, i) => (i ? n + distance(clip[i - 1], p) : n),
       0,
     );
     if (length > 1.8 * distance(a, b) + 1) continue;
-    return u.i < v.i ? clip : clip.reverse();
+    return clip;
   }
 }
 
@@ -156,6 +168,8 @@ async function build() {
       supporting,
       coordinates,
       osmPath,
+      osmSegments,
+      geometrySource,
       alignmentTrain,
       aliases,
     } = row;
@@ -180,6 +194,7 @@ async function build() {
       console.log("Missing end station:", name);
       continue;
     }
+    assert(!osmSegments || osmSegments.length === anchors.length - 1, name);
     const reference =
       alignmentTrain &&
       (await clipReferenceTrain(alignmentTrain, cities, anchors));
@@ -192,6 +207,7 @@ async function build() {
     }
     for (let i = 1; i < anchors.length; i++) {
       const clip =
+        osmSegments?.[i - 1] ||
         osmPath ||
         reference?.[i - 1] ||
         (await findAlignment(
@@ -216,7 +232,8 @@ async function build() {
       design,
       supporting,
       aliases,
-      geometrySource: osmPath ? NETWORK.meta.geometrySource : undefined,
+      geometrySource:
+        geometrySource || (osmPath ? NETWORK.meta.geometrySource : undefined),
     });
   }
   fs.writeFileSync(

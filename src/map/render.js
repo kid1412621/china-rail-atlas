@@ -1,5 +1,5 @@
 import { mapRoutes, services, routeColor, coord } from "../data/atlas.js";
-import { dPath } from "./geometry.js";
+import { dPath, classifiedPaths } from "./geometry.js";
 
 const major =
   "北京 上海 广州 深圳 武汉 郑州 长沙 成都 重庆 西安 兰州 乌鲁木齐 哈尔滨 沈阳 长春 杭州 南京 昆明 贵阳 南宁 合肥 福州 厦门 南昌 济南 天津 西宁 银川 太原 呼和浩特 海口".split(
@@ -58,6 +58,7 @@ export function createMapRenderer(svg, boundaries, shapes) {
       selectedTrain,
       tripPoints,
       tripGeometry,
+      tripSegments,
       tripNames,
       showBadges,
     },
@@ -80,26 +81,34 @@ export function createMapRenderer(svg, boundaries, shapes) {
         "stroke-linejoin": "round",
       };
       const shape = shapes.get(r);
-      if (active && !r.underConstruction)
+      if (active && shape.measured)
         node(
           "path",
-          { ...style, stroke: "var(--rail-edge)", "stroke-width": 5 * k },
+          {
+            ...style,
+            d: shape.measured,
+            stroke: "var(--rail-edge)",
+            "stroke-width": 5 * k,
+          },
           group("lines"),
         );
-      node(
-        "path",
-        {
-          ...style,
-          stroke: c,
-          ...(r.underConstruction && {
-            "stroke-dasharray": `${6 * k} ${5 * k}`,
-            class: "construction-path",
-          }),
-          "stroke-width": (r === chosen ? 3.8 : 2.6) * k,
-          opacity: active ? (shape.gis ? 0.62 : 0.85) : 0.22,
-        },
-        group("lines"),
-      );
+      const width = (r === chosen ? 3.8 : 2.6) * k;
+      if (r.underConstruction || shape.schematic)
+        node(
+          "path",
+          {
+            ...style,
+            d: r.underConstruction ? shape.d : shape.schematic,
+            stroke: c,
+            "stroke-dasharray": r.underConstruction
+              ? `${6 * k} ${5 * k}`
+              : `${0.6 * k} ${4.5 * k}`,
+            class: r.underConstruction ? "construction-path" : "schematic-path",
+            "stroke-width": width,
+            opacity: active ? 0.75 : 0.18,
+          },
+          group("lines"),
+        );
       if (shape.measured)
         node(
           "path",
@@ -107,7 +116,8 @@ export function createMapRenderer(svg, boundaries, shapes) {
             ...style,
             d: shape.measured,
             stroke: c,
-            "stroke-width": (r === chosen ? 3.8 : 2.6) * k,
+            class: "measured-path",
+            "stroke-width": width,
             opacity: active ? 1 : 0.22,
           },
           group("lines"),
@@ -250,18 +260,38 @@ export function createMapRenderer(svg, boundaries, shapes) {
     if (selectedTrain && (tripPoints.length || tripGeometry.length)) {
       const g = group("labels");
       const servicePath = tripGeometry.length ? tripGeometry : tripPoints;
-      node(
-        "path",
-        {
-          d: dPath(servicePath),
-          fill: "none",
-          stroke: "var(--service)",
-          "stroke-width": 3 * k,
-          "stroke-linejoin": "round",
-          "pointer-events": "none",
-        },
-        g,
-      );
+      const serviceStyle = {
+        fill: "none",
+        stroke: "var(--service)",
+        "stroke-width": 3 * k,
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round",
+        "pointer-events": "none",
+      };
+      if (tripGeometry.length) {
+        node("path", { ...serviceStyle, d: dPath(tripGeometry) }, g);
+      } else {
+        for (const { points, observed } of tripSegments) {
+          const { measured, schematic } = classifiedPaths(points, observed);
+          if (measured)
+            node(
+              "path",
+              { ...serviceStyle, d: measured, class: "service-measured" },
+              g,
+            );
+          if (schematic)
+            node(
+              "path",
+              {
+                ...serviceStyle,
+                d: schematic,
+                "stroke-dasharray": `${0.6 * k} ${4.5 * k}`,
+                class: "service-schematic",
+              },
+              g,
+            );
+        }
+      }
       for (let i = 0; i < tripPoints.length; i++) {
         const [x, y] = tripPoints[i];
         node(
