@@ -55,8 +55,33 @@ function nearest(shape, point) {
   );
 }
 
-// The explicitly sourced timetable shapes are simplified. Check every station
-// in sequence, and leave links from the shape to the station marked schematic.
+// A station may fall between two vertices of a simplified timetable shape.
+function nearestOnShape(shape, point) {
+  const longitudeScale = Math.cos((point[1] * Math.PI) / 180);
+  let best = { km: Infinity };
+  for (let i = 0; i < shape.length - 1; i++) {
+    const [a, b] = [shape[i], shape[i + 1]];
+    const dx = (b[0] - a[0]) * longitudeScale;
+    const dy = b[1] - a[1];
+    const lengthSquared = dx * dx + dy * dy;
+    if (!lengthSquared) continue;
+    const fraction = Math.max(
+      0,
+      Math.min(
+        1,
+        ((point[0] - a[0]) * longitudeScale * dx + (point[1] - a[1]) * dy) /
+          lengthSquared,
+      ),
+    );
+    const projected = [a[0] + (b[0] - a[0]) * fraction, a[1] + dy * fraction];
+    const km = distance(projected, point);
+    if (km < best.km) best = { position: i + fraction, projected, km };
+  }
+  return best;
+}
+
+// Verify the station order before clipping. Short links from the sampled
+// centerline to exact station anchors remain marked schematic.
 async function clipReferenceTrain(number, stops, anchors) {
   const train = trains.find((candidate) => candidate.number === number);
   assert(
@@ -65,22 +90,27 @@ async function clipReferenceTrain(number, stops, anchors) {
     number,
   );
   const shape = await passenger.fetchShape(train, loadShapeChunk);
-  const matches = anchors.map((point) => nearest(shape, point));
-  const direction = Math.sign(matches.at(-1).i - matches[0].i);
+  const matches = anchors.map((point) => nearestOnShape(shape, point));
+  const direction = Math.sign(matches.at(-1).position - matches[0].position);
   assert(
     direction &&
       matches.every(
-        ({ i, km }, k) =>
-          km <= 4 && (!k || (i - matches[k - 1].i) * direction > 0),
+        ({ position, km }, i) =>
+          km <= 4 &&
+          (!i || (position - matches[i - 1].position) * direction > 0),
       ),
     "Reference alignment does not match station sequence: " + number,
   );
 
-  return matches.slice(1).map(({ i }, k) => {
-    const start = matches[k].i;
-    return direction > 0
-      ? shape.slice(start, i + 1)
-      : shape.slice(i, start + 1).reverse();
+  return matches.slice(1).map((end, i) => {
+    const start = matches[i];
+    const [from, to] = direction > 0 ? [start, end] : [end, start];
+    const clip = [
+      from.projected,
+      ...shape.slice(Math.floor(from.position) + 1, Math.ceil(to.position)),
+      to.projected,
+    ];
+    return direction > 0 ? clip : clip.reverse();
   });
 }
 
@@ -127,6 +157,7 @@ async function build() {
       coordinates,
       osmPath,
       alignmentTrain,
+      aliases,
     } = row;
     assert(!existing.has(name), name);
     existing.add(name);
@@ -184,6 +215,7 @@ async function build() {
       speed,
       design,
       supporting,
+      aliases,
       geometrySource: osmPath ? NETWORK.meta.geometrySource : undefined,
     });
   }

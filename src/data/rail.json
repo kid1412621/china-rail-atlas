@@ -708,19 +708,6 @@
       "year": 2026
     },
     {
-      "name": "成贵高铁",
-      "speed": 250,
-      "cities": [
-        "成都",
-        "乐山",
-        "宜宾",
-        "毕节",
-        "贵阳"
-      ],
-      "source": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E6%88%90%E8%B4%B5%E9%AB%98%E9%80%9F%E9%93%81%E8%B7%AF",
-      "year": 2026
-    },
-    {
       "name": "厦深铁路",
       "speed": 250,
       "cities": [
