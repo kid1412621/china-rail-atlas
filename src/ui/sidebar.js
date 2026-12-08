@@ -194,7 +194,11 @@ export function renderDetail({
       "</strong> <small>" +
       projects[chosen.project].label +
       (chosen.design
-        ? " · 设计时速 " + esc(chosen.design) + " km/h"
+        ? " · " +
+          esc(chosen.designLabel || "设计时速") +
+          " " +
+          esc(chosen.design) +
+          " km/h"
         : " · 设计时速待核实") +
       "</small><p>" +
       esc(chosen.progress) +

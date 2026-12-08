@@ -275,7 +275,8 @@
       ],
       "url": "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202306/t20230620_29379786.html",
       "agency": "政务公开",
-      "speed": null
+      "speed": 160,
+      "design": 200
     },
     {
       "name": "珠机城际铁路",
@@ -293,7 +294,7 @@
       ],
       "url": "https://jtj.gz.gov.cn/gkmlpt/content/9/9492/post_9492842.html",
       "agency": "广州市交通运输局",
-      "speed": null
+      "speed": 160
     },
     {
       "name": "梅龙高铁",
@@ -565,7 +566,7 @@
       ],
       "url": "https://www.zzhkgq.gov.cn/2026/04-24/3641988.html",
       "agency": "政务公开",
-      "speed": null,
+      "speed": 200,
       "design": 200
     },
     {
@@ -13365,8 +13366,44 @@
       "agency": "中新网 · 国铁集团开通消息"
     },
     "郑机城际铁路": {
-      "url": "https://zh.wikipedia.org/wiki/郑机城际铁路",
-      "agency": "维基百科 · 工程设计资料"
+      "url": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E9%83%91%E6%9C%BA%E5%9F%8E%E9%99%85%E9%93%81%E8%B7%AF",
+      "agency": "China EMU",
+      "speedNote": "专业线路资料列载郑州东至新郑机场、新郑机场至郑州航空港两段最高运行速度均为 200 km/h。郑州东至新郑机场段线下设计 250 km/h、线上设计 200 km/h，机南段线下和线上设计均为 200 km/h。"
+    },
+    "长株潭城际铁路湘潭支线": {
+      "url": "http://www.china-railway.com.cn/xwzx/ywsl/201812/t20181214_78115.html",
+      "agency": "中国国家铁路集团",
+      "speedNote": "暮云至湘潭随长沙至湘潭段开通。国铁集团载明设计速度目标值 200 km/h、初期运营时速 160 km/h。",
+      "supportingSources": [
+        {
+          "label": "人民网 · 株洲、湘潭方向分岔及开通参数",
+          "url": "http://cpc.people.com.cn/n1/2016/1221/c117005-28967320.html"
+        },
+        {
+          "label": "湖南省人民政府 · 长株潭城际正线设计目标",
+          "url": "https://www.hunan.gov.cn/hnszf/hnyw/zwdt/202612/t20261205_34119182.html"
+        }
+      ]
+    },
+    "珠机城际铁路": {
+      "url": "https://app.www.gov.cn/govdata/gov/202010/29/464251/article.html",
+      "agency": "中国政府网 · 一期线路",
+      "routeNote": "一期从珠海到珠海长隆，经横琴。二期工程从珠海长隆延伸至珠海机场。横琴至珠海机场可乘直达列车。",
+      "speedNote": "一期设计 100 km/h，开通报道记载列车最高 100 km/h，专业线路资料另列最高运行速度 120 km/h。二期设计及最高运行速度均为 160 km/h。",
+      "supportingSources": [
+        {
+          "label": "中央政府驻澳门联络办公室 · 二期开通和工程接点",
+          "url": "https://www.zlb.gov.cn/2024-02/04/c_1212333238.htm"
+        },
+        {
+          "label": "珠机城际一期通车报道 · 开通时速",
+          "url": "https://www.sohu.com/a/413924941_763498"
+        },
+        {
+          "label": "China EMU · 两期线路参数",
+          "url": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E7%8F%A0%E6%9C%BA%E5%9F%8E%E9%99%85%E9%93%81%E8%B7%AF"
+        }
+      ]
     }
   },
   "openingYears": {
