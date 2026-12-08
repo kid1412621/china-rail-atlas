@@ -1073,19 +1073,6 @@
       ]
     },
     {
-      "name": "钦防铁路",
-      "cities": [
-        "钦州",
-        "防城港"
-      ],
-      "speed": 250,
-      "source": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
-      "year": 2026,
-      "aliases": [
-        "钦防铁路"
-      ]
-    },
-    {
       "name": "南珠高铁·南玉段",
       "cities": [
         "南宁东",
@@ -1237,17 +1224,6 @@
       "aliases": [
         "青荣城际铁路"
       ]
-    },
-    {
-      "name": "巢马高铁",
-      "cities": [
-        "巢湖",
-        "含山",
-        "马鞍山"
-      ],
-      "speed": null,
-      "source": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202611/t20261127_352428.shtml",
-      "year": 2026
     }
   ],
   "geometry": {

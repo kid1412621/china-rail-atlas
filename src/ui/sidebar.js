@@ -243,6 +243,8 @@ export function renderDetail({
           (e?.openingNote ? " · " + esc(e.openingNote) : "") +
           "</p>"
         : "") +
+      (e?.routeNote ? '<p class="metadata">' + esc(e.routeNote) + "</p>" : "") +
+      (e?.speedNote ? '<p class="metadata">' + esc(e.speedNote) + "</p>" : "") +
       (r.design
         ? '<p class="metadata">设计时速 ' + esc(r.design) + " km/h</p>"
         : "") +
@@ -271,7 +273,9 @@ export function renderDetail({
       '<p class="metadata">' +
       [
         r.agency && link(r.source, "通车资料 · " + r.agency),
-        e?.url && link(e.url, "线路资料 · " + e.agency),
+        e?.url &&
+          (!r.agency || e.url !== r.source) &&
+          link(e.url, "线路资料 · " + e.agency),
         ...(e?.supportingSources || []).map(({ url, label }) =>
           link(url, label),
         ),

@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-08",
   "additions": [
     {
       "name": "金建高铁（兰溪东至建德段）",
@@ -10,7 +10,8 @@
       ],
       "url": "https://www.hzzx.gov.cn/cshz/content/2026-02/14/content_9178756.htm",
       "agency": "杭州市政协",
-      "speed": null
+      "speed": null,
+      "design": 250
     },
     {
       "name": "金温铁路",
@@ -44,7 +45,8 @@
       ],
       "url": "https://fgw.fj.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtlfzgk/202401/t20240118_6382963.htm",
       "agency": "福建省发展改革委",
-      "speed": null
+      "speed": null,
+      "design": 200
     },
     {
       "name": "永莆铁路",
@@ -54,7 +56,9 @@
       ],
       "url": "https://fgw.fj.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtlfzgk/202401/t20240118_6382963.htm",
       "agency": "福建省发展改革委",
-      "speed": null
+      "speed": 200,
+      "alignmentTrain": "D6561",
+      "design": 200
     },
     {
       "name": "南龙铁路",
@@ -71,7 +75,8 @@
       ],
       "url": "https://fgw.fujian.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtljscg/201812/t20181229_4728818.htm",
       "agency": "福建省发展改革委",
-      "speed": null
+      "speed": null,
+      "design": 200
     },
     {
       "name": "赣瑞龙铁路",
@@ -86,7 +91,8 @@
       ],
       "url": "https://www.ganzhou.gov.cn/gzszf/c100022/202512/7133bbb0e18f415980e29798dcf63abd.shtml",
       "agency": "政务公开",
-      "speed": null
+      "speed": null,
+      "design": 200
     },
     {
       "name": "沪苏通铁路（一期客运段）",
@@ -100,7 +106,8 @@
       ],
       "url": "https://app.www.gov.cn/govdata/gov/202010/29/464251/article.html",
       "agency": "中国政府网",
-      "speed": null
+      "speed": null,
+      "design": 200
     },
     {
       "name": "淮萧客车联络线",
@@ -111,7 +118,8 @@
       "url": "https://hbxfw.gov.cn/qd/newsMsg/99901",
       "agency": "政务公开",
       "speed": null,
-      "alignmentTrain": "G7294"
+      "alignmentTrain": "G7294",
+      "design": 250
     },
     {
       "name": "龙龙高铁（龙岩至武平段）",
@@ -123,7 +131,8 @@
       ],
       "url": "https://fgw.fujian.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtlfzgk/202401/t20240118_6382963.htm",
       "agency": "福建省发展改革委",
-      "speed": null
+      "speed": 250,
+      "design": 250
     },
     {
       "name": "金台铁路（客运段）",
@@ -154,7 +163,8 @@
       ],
       "url": "https://jtyst.jiangsu.gov.cn/art/2016/5/20/art_41987_2081507.html",
       "agency": "江苏省交通运输厅",
-      "speed": null
+      "speed": null,
+      "design": 200
     },
     {
       "name": "杭台高铁（温岭至玉环段）",
@@ -165,7 +175,8 @@
       ],
       "url": "https://www.hzzx.gov.cn/cshz/content/2026-08/20/content_9285095.htm",
       "agency": "政务公开",
-      "speed": null
+      "speed": null,
+      "design": 350
     },
     {
       "name": "西十高铁",
@@ -195,7 +206,7 @@
       ],
       "url": "https://www.hubei.gov.cn/zwgk/hbyw/hbywqb/202609/t20260928_6023731.shtml",
       "agency": "湖北省人民政府",
-      "speed": null,
+      "speed": 350,
       "design": 350,
       "alignmentTrain": "G3479/G3482"
     },
@@ -210,7 +221,7 @@
       ],
       "url": "https://wap.sasac.gov.cn/n2588025/n2588149/c12924973/content.html",
       "agency": "国务院国资委",
-      "speed": null,
+      "speed": 300,
       "design": 350
     },
     {
@@ -554,7 +565,8 @@
       ],
       "url": "https://www.zzhkgq.gov.cn/2026/04-24/3641988.html",
       "agency": "政务公开",
-      "speed": null
+      "speed": null,
+      "design": 200
     },
     {
       "name": "钦北铁路",
@@ -565,7 +577,7 @@
       ],
       "url": "https://www.nra.gov.cn/ztzl/hy/gsgt/zgtl/gtxx/201602/t20160216_146055.shtml",
       "agency": "国家铁路局",
-      "speed": null
+      "speed": 250
     },
     {
       "name": "衡柳铁路",
@@ -585,7 +597,7 @@
       ],
       "url": "https://www.hengyang.gov.cn/xxgk/dtxx/hydt/20200928/i2155561.html",
       "agency": "政务公开",
-      "speed": null,
+      "speed": 200,
       "design": 200
     },
     {
@@ -609,7 +621,8 @@
       ],
       "url": "https://wap.sasac.gov.cn/n2588025/n2588124/c13158013/content.html",
       "agency": "国务院国资委",
-      "speed": null
+      "speed": null,
+      "design": 140
     },
     {
       "name": "穗深城际铁路（竹料至新塘南）",
@@ -626,7 +639,94 @@
       ],
       "url": "https://www.hp.gov.cn/gzhpzsc/gkmlpt/content/10/10961/post_10961131.html",
       "agency": "广州市黄埔区人民政府",
-      "speed": null
+      "speed": null,
+      "coordinates": {},
+      "osmSegments": [
+        [
+          [
+            113.363062,
+            23.350142
+          ],
+          [
+            113.374576,
+            23.346629
+          ],
+          [
+            113.387323,
+            23.343549
+          ],
+          [
+            113.399273,
+            23.34185
+          ],
+          [
+            113.404164,
+            23.341767
+          ],
+          [
+            113.407205,
+            23.342489
+          ],
+          [
+            113.411167,
+            23.344133
+          ],
+          [
+            113.418358,
+            23.348006
+          ],
+          [
+            113.421784,
+            23.351202
+          ],
+          [
+            113.425899,
+            23.356289
+          ],
+          [
+            113.429029,
+            23.358724
+          ],
+          [
+            113.431944,
+            23.360017
+          ],
+          [
+            113.438032,
+            23.361771
+          ]
+        ],
+        [
+          [
+            113.440127,
+            23.362369
+          ],
+          [
+            113.445998,
+            23.363934
+          ],
+          [
+            113.455895,
+            23.365547
+          ],
+          [
+            113.486973,
+            23.377174
+          ],
+          [
+            113.492809,
+            23.378215
+          ]
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "geometrySource": "https://www.openstreetmap.org/relation/6956265",
+      "design": 160
     },
     {
       "name": "怀衡铁路",
@@ -643,7 +743,7 @@
       ],
       "url": "https://zrzyt.hunan.gov.cn/zrzyt/ztzl/jytabl/jydfnr/202405/t20240530_33316021.html",
       "agency": "湖南省自然资源厅",
-      "speed": null
+      "speed": 200
     },
     {
       "name": "武冈城际铁路（葛店南至黄冈东）",
@@ -657,7 +757,8 @@
       "url": "https://fgw.ezhou.gov.cn/lzhxxgk_4613/xxgkml/qtzdgknr/hygq1/202408/t20240820_643881.html",
       "agency": "政务公开",
       "speed": null,
-      "alignmentTrain": "D5858"
+      "alignmentTrain": "D5858",
+      "design": 200
     },
     {
       "name": "广珠城际铁路江门支线",
@@ -669,7 +770,8 @@
       ],
       "url": "https://www.jiangmen.gov.cn/attachment/0/114/114650/1605606.pdf#page=1",
       "agency": "政务公开",
-      "speed": null
+      "speed": null,
+      "design": 200
     },
     {
       "name": "广州东环城际铁路（番禺至白云机场北）",
@@ -694,7 +796,8 @@
       "supporting": {
         "url": "https://www3.xinhuanet.com/20250929/491e339214604191b0da44f5f9edc1e0/c.html",
         "agency": "新华社开通报道"
-      }
+      },
+      "design": 160
     },
     {
       "name": "琶莲城际铁路",
@@ -710,7 +813,8 @@
       "supporting": {
         "url": "https://www3.xinhuanet.com/20250929/491e339214604191b0da44f5f9edc1e0/c.html",
         "agency": "新华社开通报道"
-      }
+      },
+      "design": 160
     },
     {
       "name": "渝厦高铁（重庆东至黔江段）",
@@ -751,7 +855,8 @@
       ],
       "url": "https://www.kaiyang.gov.cn/zwgk/zfxxgk/fdzdgk/ghjh/zxgh/202112/t20211206_71925813.html",
       "agency": "政务公开",
-      "speed": null
+      "speed": null,
+      "design": 160
     },
     {
       "name": "昆楚大铁路",
@@ -2588,7 +2693,8 @@
       "url": "https://motuo.gov.cn/mtx/xwzx/202106/a320365e780047a6a07eba587fb4215a.shtml",
       "agency": "政务公开",
       "speed": null,
-      "alignmentTrain": "C881"
+      "alignmentTrain": "C881",
+      "design": 160
     },
     {
       "name": "青藏铁路（西宁至格尔木动车段）",
@@ -2659,7 +2765,7 @@
       ],
       "url": "https://jingji.cntv.cn/2013/12/24/ARTI1387888321479990.shtml",
       "agency": "央视网",
-      "speed": null
+      "speed": 200
     },
     {
       "name": "大临铁路",
@@ -2672,7 +2778,8 @@
       ],
       "url": "https://www.zgnj.gov.cn/njxrmzf/c105792/pc/content/1984520299100606464/content_1984520299100606464.html",
       "agency": "政务公开",
-      "speed": null
+      "speed": null,
+      "design": 160
     },
     {
       "name": "大瑞铁路（大理至保山段）",
@@ -2684,7 +2791,8 @@
       ],
       "url": "https://baoshan.gov.cn/info/1032/10416954.htm",
       "agency": "政务公开",
-      "speed": null
+      "speed": null,
+      "design": 140
     },
     {
       "name": "丽香铁路",
@@ -2695,7 +2803,8 @@
       ],
       "url": "https://wap.sasac.gov.cn/n2588025/n2588124/c29442228/content.html",
       "agency": "国务院国资委",
-      "speed": null
+      "speed": null,
+      "design": 140
     },
     {
       "name": "新成昆铁路",
@@ -2720,7 +2829,8 @@
       "url": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/202302/t20230228_1350104_ext.html",
       "agency": "国家发展改革委",
       "speed": null,
-      "alignmentTrain": "D251"
+      "alignmentTrain": "D251",
+      "design": 160
     },
     {
       "name": "天蒲铁路（新津南至朝阳湖客运段）",
@@ -3417,7 +3527,159 @@
       ],
       "url": "https://whly.hebei.gov.cn/c/2025-12-29/583768.html",
       "agency": "政务公开",
-      "speed": null
+      "speed": 200,
+      "coordinates": {
+        "廊坊西": [
+          116.5673677,
+          39.5481401
+        ]
+      },
+      "osmSegments": [
+        [
+          [
+            116.665482,
+            39.577449
+          ],
+          [
+            116.644674,
+            39.57607
+          ],
+          [
+            116.640341,
+            39.57512
+          ],
+          [
+            116.636314,
+            39.573564
+          ],
+          [
+            116.631924,
+            39.570852
+          ],
+          [
+            116.623633,
+            39.56401
+          ],
+          [
+            116.613657,
+            39.55423
+          ],
+          [
+            116.610147,
+            39.551965
+          ],
+          [
+            116.605239,
+            39.549905
+          ],
+          [
+            116.60057,
+            39.548805
+          ],
+          [
+            116.596686,
+            39.548445
+          ],
+          [
+            116.569996,
+            39.548187
+          ]
+        ],
+        [
+          [
+            116.565122,
+            39.548143
+          ],
+          [
+            116.53826,
+            39.547952
+          ],
+          [
+            116.530556,
+            39.548852
+          ],
+          [
+            116.522245,
+            39.551516
+          ],
+          [
+            116.511446,
+            39.557614
+          ],
+          [
+            116.507435,
+            39.559444
+          ],
+          [
+            116.502176,
+            39.560907
+          ],
+          [
+            116.496582,
+            39.561599
+          ],
+          [
+            116.489902,
+            39.561332
+          ],
+          [
+            116.448609,
+            39.555372
+          ],
+          [
+            116.434079,
+            39.555027
+          ]
+        ],
+        [
+          [
+            116.429388,
+            39.555028
+          ],
+          [
+            116.421392,
+            39.554873
+          ],
+          [
+            116.41589,
+            39.553492
+          ],
+          [
+            116.412983,
+            39.552015
+          ],
+          [
+            116.410516,
+            39.55012
+          ],
+          [
+            116.408589,
+            39.547885
+          ],
+          [
+            116.407279,
+            39.545397
+          ],
+          [
+            116.406639,
+            39.542758
+          ],
+          [
+            116.406725,
+            39.539021
+          ],
+          [
+            116.40912,
+            39.523524
+          ],
+          [
+            116.411805,
+            39.513465
+          ]
+        ]
+      ],
+      "geometrySource": "https://www.openstreetmap.org/relation/15573017",
+      "design": 200
     },
     {
       "name": "崇礼铁路（下花园北至太子城段）",
@@ -3428,7 +3690,8 @@
       "url": "https://www.xiongan.gov.cn/2022-01/07/c_1211520368.htm",
       "agency": "雄安新区政务网",
       "speed": null,
-      "alignmentTrain": "G7835"
+      "alignmentTrain": "G7835",
+      "design": 250
     },
     {
       "name": "太锡铁路（太子城至崇礼段）",
@@ -3439,7 +3702,8 @@
       "url": "https://www.xiongan.gov.cn/2022-01/07/c_1211520368.htm",
       "agency": "政务公开",
       "speed": null,
-      "alignmentTrain": "G7835"
+      "alignmentTrain": "G7835",
+      "design": 160
     },
     {
       "name": "津保铁路（天津西至徐水段）",
@@ -3470,7 +3734,7 @@
       ],
       "url": "https://jt.hlj.gov.cn/jt/c105090/202609/c00_31979977.shtml",
       "agency": "黑龙江省交通运输厅",
-      "speed": null,
+      "speed": 250,
       "design": 250,
       "alignmentTrain": "D7274"
     },
@@ -3484,7 +3748,8 @@
       ],
       "url": "https://www.hlj.gov.cn/hlj/c107856/202506/c00_31847105.shtml",
       "agency": "黑龙江省人民政府",
-      "speed": null
+      "speed": null,
+      "design": 200
     },
     {
       "name": "长白铁路",
@@ -3498,7 +3763,8 @@
       ],
       "url": "https://www.jl.gov.cn/szfzt/gzlfz/gzdt/202412/t20241206_3328563.html",
       "agency": "吉林省人民政府",
-      "speed": null
+      "speed": null,
+      "design": 160
     },
     {
       "name": "佳鹤铁路",
@@ -3537,7 +3803,8 @@
       ],
       "url": "https://fgw.fujian.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtlfzgk/202401/t20240118_6382963.htm",
       "agency": "福建省发展改革委",
-      "speed": null
+      "speed": null,
+      "design": 160
     },
     {
       "name": "兴泉铁路（客运段）",
@@ -3559,7 +3826,8 @@
       ],
       "url": "https://fgw.fujian.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtljscg/202212/t20221229_6084969.htm",
       "agency": "福建省发展改革委",
-      "speed": null
+      "speed": null,
+      "design": 160
     },
     {
       "name": "深湛铁路（江门至湛江西段）",
@@ -3894,11 +4162,92 @@
       ],
       "url": "https://www.cq.gov.cn/ywdt/jrcq/202303/t20230317_11775537.html",
       "agency": "重庆市人民政府",
-      "speed": 160,
+      "speed": null,
       "supporting": {
-        "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
-        "agency": "运营速度资料"
-      }
+        "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
+        "agency": "时刻表轨迹 · G3763 重庆东至江北机场"
+      },
+      "alignmentSections": [
+        {
+          "from": "重庆东",
+          "to": "江北机场",
+          "train": "G3763"
+        }
+      ],
+      "osmSegments": [
+        [
+          [
+            106.602779,
+            29.363979
+          ],
+          [
+            106.632971,
+            29.368536
+          ],
+          [
+            106.636088,
+            29.369659
+          ],
+          [
+            106.638931,
+            29.371382
+          ],
+          [
+            106.641416,
+            29.373725
+          ],
+          [
+            106.643023,
+            29.376021
+          ],
+          [
+            106.644231,
+            29.378947
+          ],
+          [
+            106.644681,
+            29.383093
+          ],
+          [
+            106.641018,
+            29.419573
+          ],
+          [
+            106.641341,
+            29.42734
+          ],
+          [
+            106.641951,
+            29.430426
+          ],
+          [
+            106.644604,
+            29.436102
+          ],
+          [
+            106.663835,
+            29.463873
+          ],
+          [
+            106.664985,
+            29.46786
+          ],
+          [
+            106.664718,
+            29.474952
+          ],
+          [
+            106.665044,
+            29.477427
+          ],
+          [
+            106.670173,
+            29.486652
+          ]
+        ],
+        null
+      ],
+      "geometrySource": "https://www.openstreetmap.org/relation/11578775"
     },
     {
       "name": "京津城际（天津至滨海段）",
@@ -3910,7 +4259,8 @@
       ],
       "url": "https://www.cneb.gov.cn/2015/09/21/ARTI1442802633230581.shtml",
       "agency": "国家应急广播",
-      "speed": null
+      "speed": null,
+      "design": 350
     },
     {
       "name": "成灌铁路彭州支线",
@@ -4455,7 +4805,7 @@
       ],
       "url": "https://www.xizang.gov.cn/xwzx_406/bmkx/201812/t20181216_20122.html",
       "agency": "西藏自治区人民政府",
-      "speed": null,
+      "speed": 120,
       "alignmentTrain": "C883"
     },
     {
@@ -4497,7 +4847,7 @@
       ],
       "url": "https://www.shanghai.gov.cn/nw9822/20200906/0001-9822_661930.html",
       "agency": "上海市人民政府",
-      "speed": null
+      "speed": 160
     },
     {
       "name": "巴南高铁",
@@ -4718,7 +5068,8 @@
       "url": "https://www.12306.cn/mormhweb/zxdtzz/201708/t20170801_398491.html",
       "agency": "中国铁路 12306",
       "speed": null,
-      "alignmentTrain": "C512"
+      "alignmentTrain": "C512",
+      "design": 160
     },
     {
       "name": "呼准鄂铁路（呼和浩特至鄂尔多斯）",
@@ -5832,7 +6183,8 @@
       "url": "https://www.hb-railway.cn/businessArea/railwayOperation/202409/t20240902_131671.shtml",
       "agency": "湖北铁路集团",
       "alignmentTrain": "D5824",
-      "speed": null
+      "speed": 120,
+      "design": 120
     },
     {
       "name": "北京枢纽（北京站至北京西站地下直径线）",
@@ -6878,7 +7230,8 @@
       ],
       "url": "https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841",
       "speed": null,
-      "alignmentTrain": "D1726"
+      "alignmentTrain": "D1726",
+      "design": 120
     },
     {
       "name": "济南枢纽（济南东至济南西动车径路）",
@@ -10533,7 +10886,8 @@
           ]
         ]
       ],
-      "geometrySource": "https://www.openstreetmap.org/relation/18047139"
+      "geometrySource": "https://www.openstreetmap.org/relation/18047139",
+      "design": 350
     },
     {
       "name": "杭温高铁",
@@ -12034,20 +12388,411 @@
         ]
       ],
       "geometrySource": "https://www.openstreetmap.org/relation/17638483"
+    },
+    {
+      "name": "巢马高铁",
+      "speed": null,
+      "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202611/t20261127_352428.shtml",
+      "stops": [
+        "巢湖东",
+        "含山",
+        "郑蒲港",
+        "马鞍山南",
+        "马鞍山东"
+      ],
+      "coordinates": {
+        "含山": [
+          118.0662308,
+          31.6586556
+        ],
+        "郑蒲港": [
+          118.3332727,
+          31.5988469
+        ],
+        "马鞍山南": [
+          118.4987174,
+          31.5946489
+        ]
+      },
+      "osmSegments": [
+        [
+          [
+            117.920595,
+            31.620376
+          ],
+          [
+            117.930819,
+            31.604794
+          ],
+          [
+            117.932944,
+            31.602594
+          ],
+          [
+            117.941236,
+            31.595875
+          ],
+          [
+            117.944824,
+            31.593722
+          ],
+          [
+            117.948152,
+            31.592688
+          ],
+          [
+            117.952067,
+            31.592387
+          ],
+          [
+            117.95578,
+            31.592918
+          ],
+          [
+            117.95929,
+            31.594292
+          ],
+          [
+            117.962204,
+            31.596272
+          ],
+          [
+            118.012768,
+            31.639886
+          ],
+          [
+            118.021326,
+            31.645886
+          ],
+          [
+            118.029654,
+            31.650264
+          ],
+          [
+            118.039091,
+            31.653832
+          ],
+          [
+            118.048487,
+            31.656104
+          ],
+          [
+            118.062241,
+            31.65809
+          ]
+        ],
+        [
+          [
+            118.069932,
+            31.659181
+          ],
+          [
+            118.087996,
+            31.661194
+          ],
+          [
+            118.100445,
+            31.661089
+          ],
+          [
+            118.122962,
+            31.658334
+          ],
+          [
+            118.140886,
+            31.655421
+          ],
+          [
+            118.149729,
+            31.65269
+          ],
+          [
+            118.26962,
+            31.60734
+          ],
+          [
+            118.275064,
+            31.605589
+          ],
+          [
+            118.283509,
+            31.60339
+          ],
+          [
+            118.292412,
+            31.601895
+          ],
+          [
+            118.318866,
+            31.600281
+          ],
+          [
+            118.328494,
+            31.599324
+          ]
+        ],
+        [
+          [
+            118.338095,
+            31.598415
+          ],
+          [
+            118.414833,
+            31.591195
+          ],
+          [
+            118.422287,
+            31.591449
+          ],
+          [
+            118.447084,
+            31.594543
+          ],
+          [
+            118.493961,
+            31.594668
+          ]
+        ],
+        [
+          [
+            118.503772,
+            31.594717
+          ],
+          [
+            118.51276,
+            31.59489
+          ],
+          [
+            118.514679,
+            31.595847
+          ],
+          [
+            118.515751,
+            31.59738
+          ],
+          [
+            118.516803,
+            31.603673
+          ],
+          [
+            118.516667,
+            31.609123
+          ],
+          [
+            118.518601,
+            31.619899
+          ],
+          [
+            118.520535,
+            31.625404
+          ],
+          [
+            118.530294,
+            31.647126
+          ],
+          [
+            118.537314,
+            31.674748
+          ],
+          [
+            118.537925,
+            31.68157
+          ],
+          [
+            118.536897,
+            31.692123
+          ]
+        ]
+      ],
+      "geometrySource": "https://www.openstreetmap.org/relation/12626186",
+      "design": 350
+    },
+    {
+      "name": "钦防铁路",
+      "aliases": [
+        "钦防铁路"
+      ],
+      "url": "https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表",
+      "stops": [
+        "钦州",
+        "防城港北"
+      ],
+      "coordinates": {},
+      "osmSegments": [
+        [
+          [
+            108.614728,
+            21.986719
+          ],
+          [
+            108.600435,
+            21.97844
+          ],
+          [
+            108.581194,
+            21.970854
+          ],
+          [
+            108.561356,
+            21.964945
+          ],
+          [
+            108.553536,
+            21.961732
+          ],
+          [
+            108.547644,
+            21.958545
+          ],
+          [
+            108.540157,
+            21.952412
+          ],
+          [
+            108.528384,
+            21.937831
+          ],
+          [
+            108.524866,
+            21.934036
+          ],
+          [
+            108.518863,
+            21.92901
+          ],
+          [
+            108.510328,
+            21.923061
+          ],
+          [
+            108.505958,
+            21.91914
+          ],
+          [
+            108.501405,
+            21.913475
+          ],
+          [
+            108.479387,
+            21.878365
+          ],
+          [
+            108.475803,
+            21.873837
+          ],
+          [
+            108.47229,
+            21.87025
+          ],
+          [
+            108.467208,
+            21.866061
+          ],
+          [
+            108.449525,
+            21.854975
+          ],
+          [
+            108.442666,
+            21.848239
+          ],
+          [
+            108.44034,
+            21.845194
+          ],
+          [
+            108.432816,
+            21.832279
+          ],
+          [
+            108.429514,
+            21.827741
+          ],
+          [
+            108.402332,
+            21.793035
+          ],
+          [
+            108.391802,
+            21.775995
+          ],
+          [
+            108.386044,
+            21.769877
+          ],
+          [
+            108.37424,
+            21.760437
+          ],
+          [
+            108.369839,
+            21.755361
+          ],
+          [
+            108.367787,
+            21.751747
+          ],
+          [
+            108.366339,
+            21.747833
+          ],
+          [
+            108.365615,
+            21.744384
+          ],
+          [
+            108.365415,
+            21.739854
+          ],
+          [
+            108.366655,
+            21.733
+          ],
+          [
+            108.371438,
+            21.722316
+          ]
+        ]
+      ],
+      "geometrySource": "https://www.openstreetmap.org/relation/2554149",
+      "speed": null
     }
   ],
   "evidence": {
     "巢马高铁": {
       "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202611/t20261127_352428.shtml",
-      "agency": "国家铁路局"
+      "agency": "国家铁路局",
+      "supportingSources": [
+        {
+          "url": "http://wap.sasac.gov.cn/n2588025/n2588124/c36275316/content.html",
+          "label": "国务院国资委"
+        },
+        {
+          "url": "http://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS6b096e63e4b0e14252fce09f.html",
+          "label": "中国日报网 · 开通及站表"
+        }
+      ],
+      "routeNote": "接合杭高铁巢湖东站，经含山、郑蒲港和马鞍山南，接宁安客专马鞍山东站。2026 年 11 月 27 日开通。"
     },
     "淮蚌高铁": {
       "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202611/t20261127_352428.shtml",
-      "agency": "国家铁路局"
+      "agency": "国家铁路局",
+      "supportingSources": [
+        {
+          "url": "https://tech.ifeng.com/c/8yNH4Lva6bH",
+          "label": "凤凰网 · 国铁开通公告"
+        }
+      ]
     },
     "淮阜高铁": {
       "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202611/t20261127_352428.shtml",
-      "agency": "国家铁路局"
+      "agency": "国家铁路局",
+      "supportingSources": [
+        {
+          "url": "http://ah.news.cn/20261125/dc0bec03b4724dbfb224db674cd6fada/c.html",
+          "label": "新华网安徽"
+        }
+      ]
     },
     "台湾高铁": {
       "url": "https://www.rb.gov.tw/zh-TW/main/main_28/20250505_152320/20251104_134001/20250505_180533/",
@@ -12130,7 +12875,13 @@
     "兰渝铁路（兰州至广元动车区段）": {
       "url": "https://sc.cnr.cn/sc/2014cd/20170922/t20170922_523960401.shtml",
       "agency": "央广网",
-      "openingNote": "按兰州至广元区段贯通办理客运的年份记录。"
+      "openingNote": "按兰州至广元区段贯通办理客运的年份记录。",
+      "supportingSources": [
+        {
+          "url": "http://news.cctv.com/2017/09/28/ARTIB12faPm7lw1JS8Umvosp170928.shtml",
+          "label": "央视网"
+        }
+      ]
     },
     "成宜高铁": {
       "url": "https://sc.people.com.cn/n2/2023/1224/c345509-40690325.html",
@@ -12145,7 +12896,14 @@
     "黎湛铁路（贵港至陆川动车区段）": {
       "url": "https://www.chinanews.com/sh/2019/12-24/9042259.shtml",
       "agency": "中国新闻网",
-      "openingNote": "贵港至玉林段 2016 年开行动车，玉林至陆川段 2019 年开行动车。"
+      "openingNote": "贵港至玉林段 2016 年开行动车，玉林至陆川段 2019 年开行动车。",
+      "supportingSources": [
+        {
+          "url": "https://www.gxrd.gov.cn/html/art147453.html",
+          "label": "广西人大网"
+        }
+      ],
+      "speedNote": "广西人大网资料载明贵港至玉林按 160 km/h 提速改造。玉林至陆川段及现行分段运营时速待核。"
     },
     "沈白高铁": {
       "url": "https://jtt.ln.gov.cn/jtt/fw/jtxw/72A24A98DBDE427FB9EE7FC8FC6EEC13/index.shtml",
@@ -12170,6 +12928,10 @@
         {
           "label": "天津港保税区管委会 · 南段建设与设计",
           "url": "https://www.tjftz.gov.cn/contents/6520/357667.html"
+        },
+        {
+          "url": "http://paper.people.com.cn/zgcsb/html/2023-01/02/content_25957526.htm",
+          "label": "中国城市报"
         }
       ]
     },
@@ -12261,6 +13023,350 @@
           "url": "http://www.lzxq.gov.cn/system/2022/12/30/030690584.shtml"
         }
       ]
+    },
+    "汉十高铁（襄阳东至十堰东）": {
+      "url": "https://www.peopleapp.com/article/rmh9705393/rmh9705393",
+      "agency": "人民日报客户端",
+      "speedNote": "资料所载为开通初期运营时速。"
+    },
+    "衡柳铁路": {
+      "url": "http://fgw.hunan.gov.cn/fgw/tayabl22/202008/t20200817_29283938.html",
+      "agency": "湖南省发展改革委",
+      "speedNote": "湖南省发展改革委 2020 年答复所载运营时速。"
+    },
+    "怀衡铁路": {
+      "url": "http://www.china-railway.com.cn/xwzx/ywsl/201812/t20181226_91560.html",
+      "agency": "中国国家铁路集团"
+    },
+    "怀兴城际（廊坊北至大兴机场段）": {
+      "url": "https://m.bjnews.com.cn/detail/1735341838129339.html",
+      "agency": "新京报 · 国铁集团开通消息",
+      "supportingSources": [
+        {
+          "url": "http://www.china-railway.com.cn/xwzx/zhxw/202412/t20241230_140166.html",
+          "label": "中国国家铁路集团"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/ywdt/gzdt/202412/t20241201_3953448.html",
+          "label": "北京市人民政府 · 廊兴段资料"
+        }
+      ],
+      "routeNote": "廊坊北至大兴机场段全长 39 公里，2024 年 12 月 28 日开通。同步开通固安东至大兴机场联络线，衔接京雄和津兴城际。"
+    },
+    "金温铁路": {
+      "url": "http://ccnews.people.com.cn/n1/2015/1226/c87567-27979849.html",
+      "agency": "人民网",
+      "speedNote": "开行旅客列车时速目标值 200 km/h。"
+    },
+    "昆明枢纽（昆明至昆明南动车径路）": {
+      "url": "https://news.sina.cn/gn/2017-08-31/detail-ifykpuuh9826376.d.html?vt=4",
+      "agency": "云南日报（新浪转载）",
+      "speedNote": "开行旅客列车速度目标值 120 km/h。"
+    },
+    "龙龙高铁（龙岩至武平段）": {
+      "url": "https://news.cnr.cn/kuaixun/20231226/t20231226_526534435.shtml",
+      "agency": "央广网 · 开通运营",
+      "supportingSources": [
+        {
+          "url": "http://fj.news.cn/20231226/a87f33dfbb784fcab394389dbccf9ac2/c.html",
+          "label": "新华网福建"
+        }
+      ]
+    },
+    "钦北铁路": {
+      "url": "http://www.people.com.cn/24hour/n/2013/1016/c25408-23216092.html",
+      "agency": "人民网 · 开通运营标准"
+    },
+    "日喀则铁路": {
+      "url": "https://drc.xizang.gov.cn/zwgk_1941/tadf/202409/t20240918_437041.html",
+      "agency": "西藏自治区发展改革委"
+    },
+    "上海金山铁路": {
+      "url": "http://sh.people.com.cn/n2/2022/0928/c134768-40143182.html",
+      "agency": "人民网上海"
+    },
+    "武咸城际（南湖东至武汉东动车径路）": {
+      "url": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E4%BD%99%E8%8A%B1%E8%81%94%E7%BB%9C%E7%BA%BF",
+      "agency": "China EMU · 余花联络线"
+    },
+    "永莆铁路": {
+      "url": "http://paper.people.com.cn/rmrbhwb/html/2013-09/27/content_1304355.htm",
+      "agency": "人民日报海外版 · 通车报道",
+      "supportingSources": [
+        {
+          "url": "https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/qzdt/qzyw/201307/t20130727_140958.htm",
+          "label": "泉州市人民政府"
+        },
+        {
+          "url": "https://m.fznews.com.cn/jsxx/2013-7-26/2013726YTF4SHYaPP192138.shtml",
+          "label": "福州新闻网 · 线位与分岔"
+        }
+      ],
+      "routeNote": "向莆铁路在永泰分出莆田方向，莆田站接福厦线。2013 年 9 月 26 日开通。"
+    },
+    "渝利铁路（重庆北至利川客运段）": {
+      "url": "http://politics.people.com.cn/n/2013/1227/c70731-23959398-2.html",
+      "agency": "人民网 · 通车报道",
+      "speedNote": "资料所载为开通时渝利铁路最高运营时速。"
+    },
+    "重庆枢纽（重庆北至江北机场动车径路）": {
+      "url": "https://www.cqnews.net/1/detail/1058355140550238208/web/content_1058355140550238208.html",
+      "agency": "华龙网 · 东环正线及机场支线",
+      "speedNote": "东环正线设计时速 160 km/h，机场支线的现行运营时速待核。"
+    },
+    "崇礼铁路（下花园北至太子城段）": {
+      "url": "https://www.xinhuanet.com/politics/2019-12/30/c_1125404647.htm",
+      "agency": "新华网"
+    },
+    "大临铁路": {
+      "url": "http://www.sasac.gov.cn/n2588025/n2588129/c16420898/content.html",
+      "agency": "国务院国资委"
+    },
+    "大瑞铁路（大理至保山段）": {
+      "url": "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/202209/t20220929_1337793.html",
+      "agency": "国家发展改革委"
+    },
+    "赣瑞龙铁路": {
+      "url": "http://politics.people.com.cn/n1/2015/1227/c70731-27980591.html",
+      "agency": "人民网"
+    },
+    "广州东环城际铁路（番禺至白云机场北）": {
+      "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10462469.html",
+      "agency": "广州市人民政府"
+    },
+    "广珠城际铁路江门支线": {
+      "url": "http://politics.people.com.cn/n/2013/0101/c70731-20068768.html",
+      "agency": "人民网"
+    },
+    "贵开城际铁路": {
+      "url": "https://www.crecg.com/web/xwzx61/zfgsdt39/2025021110085255268/index.html",
+      "agency": "中国中铁"
+    },
+    "哈伊高铁": {
+      "url": "https://www.news.cn/20260928/129bdf29611c426480b4c459254e17ba/c.html",
+      "agency": "新华网",
+      "supportingSources": [
+        {
+          "label": "北京日报 · 开通最高运营时速",
+          "url": "https://news.bjd.com.cn/2026/09/25/11973699.shtml"
+        }
+      ]
+    },
+    "杭台高铁（温岭至玉环段）": {
+      "url": "https://www.news.cn/local/20260808/a5663441ad114addae4194edb5705d7a/c.html",
+      "agency": "新华网"
+    },
+    "沪苏通铁路（安亭西至上海虹桥动车径路）": {
+      "url": "http://www.zgnt.net/jhwbszb/pc/c/202005/31/content_20333.html",
+      "agency": "江海晚报 · 沪苏通一期"
+    },
+    "沪苏通铁路（一期客运段）": {
+      "url": "https://app.www.gov.cn/govdata/gov/202010/29/464251/article.html",
+      "agency": "中国政府网"
+    },
+    "淮萧客车联络线": {
+      "url": "https://www.cnr.cn/shanghai/tt/20171228/t20171228_524079791.shtml",
+      "agency": "央广网",
+      "speedNote": "250 km/h 为新建淮萧联络线路的设计时速。"
+    },
+    "黄黄高铁": {
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202204/t20220422_1959686.shtml",
+      "agency": "武汉市人民政府"
+    },
+    "金建高铁（兰溪东至建德段）": {
+      "url": "https://www.news.cn/local/20260214/701111e5e5274884bfef6d7c4aed472e/c.html",
+      "agency": "新华网"
+    },
+    "金台铁路（客运段）": {
+      "url": "http://www.sasac.gov.cn/n2588025/n2588124/c19372646/content.html",
+      "agency": "国务院国资委"
+    },
+    "拉林铁路": {
+      "url": "http://cpc.people.com.cn/n1/2021/0625/c64387-32140154.html",
+      "agency": "人民网"
+    },
+    "丽香铁路": {
+      "url": "http://www.china-railway.com.cn/xwzx/mtjj/rmrb/rmrb/202311/t20231127_131658.html",
+      "agency": "国铁集团转载人民日报"
+    },
+    "牡绥铁路": {
+      "url": "http://cpc.people.com.cn/n/2014/1210/c87228-26181806.html",
+      "agency": "人民网"
+    },
+    "南龙铁路": {
+      "url": "http://fgw.fujian.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtljscg/201812/t20181229_4728818.htm",
+      "agency": "福建省发展改革委"
+    },
+    "宁启铁路（南京至南通段）": {
+      "url": "http://ccnews.people.com.cn/n1/2016/0516/c141677-28351961.html",
+      "agency": "人民网 · 宁启复线通车"
+    },
+    "琶莲城际铁路": {
+      "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10462469.html",
+      "agency": "广州市人民政府"
+    },
+    "浦梅铁路（建宁至冠豸山段）": {
+      "url": "https://www.crecg.com/web/xwzx61/gsyw87/2025021110050142214/index.html",
+      "agency": "中国中铁"
+    },
+    "穗深城际铁路（新塘南至深圳机场）": {
+      "url": "https://ka.sz.gov.cn/ztzl/kntgcx/tszs/content/post_6757275.html",
+      "agency": "深圳市人民政府口岸办公室"
+    },
+    "穗深城际铁路（竹料至新塘南）": {
+      "url": "https://www.huadu.gov.cn/gzhdjt/gkmlpt/content/10/10955/post_10955867.html",
+      "agency": "广州市花都区人民政府",
+      "supportingSources": [
+        {
+          "url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10947514.html",
+          "label": "广州市交通运输局 · 开通和接点"
+        }
+      ],
+      "routeNote": "竹料接广州东环城际，新塘南接穗深城际南段。2026 年 7 月 31 日开通，资料所载新建线路长 48.2 公里。"
+    },
+    "太锡铁路（太子城至崇礼段）": {
+      "url": "http://finance.people.com.cn/n1/2021/1027/c1004-32266151.html",
+      "agency": "人民网财经"
+    },
+    "铜玉铁路（铜仁至朱砂古镇客运段）": {
+      "url": "https://gz.cri.cn/2018-12-27/b1b554cb-f9ed-bb62-1723-da6691b2c2c4.html",
+      "agency": "国际在线转载贵州日报"
+    },
+    "武冈城际铁路（葛店南至黄冈东）": {
+      "url": "https://www.hb-railway.cn/businessArea/railwayOperation/202409/t20240902_131671.shtml",
+      "agency": "湖北铁路集团"
+    },
+    "新成昆铁路": {
+      "url": "http://www.sasac.gov.cn/n2588025/n2588124/c26823285/content.html",
+      "agency": "国务院国资委"
+    },
+    "兴泉铁路（客运段）": {
+      "url": "http://finance.people.com.cn/n1/2022/1229/c1004-32596262.html",
+      "agency": "人民网财经"
+    },
+    "宜兴高铁": {
+      "url": "https://www.hubei.gov.cn/zwgk/hbyw/hbywqb/202609/t20260928_6023731.shtml",
+      "agency": "湖北省人民政府",
+      "supportingSources": [
+        {
+          "label": "凤凰网转载 · 国铁集团开通信息",
+          "url": "https://feng.ifeng.com/c/8whpfpNIHIc"
+        },
+        {
+          "label": "新华网 · 宜兴高铁开通",
+          "url": "https://www.news.cn/20260928/79701b62e8f74682b4ecfbbefc91c381/c.html"
+        }
+      ]
+    },
+    "长白铁路": {
+      "url": "http://paper.people.com.cn/rmrbhwb/html/2017-06/12/content_1781723.htm",
+      "agency": "人民日报海外版"
+    },
+    "白阿铁路（白城至乌兰浩特动车区段）": {
+      "url": "http://news.cnr.cn/dj/20170722/t20170722_523863007.shtml",
+      "agency": "央广网"
+    },
+    "昌福铁路": {
+      "url": "http://paper.people.com.cn/rmrbhwb/html/2013-09/27/content_1304355.htm",
+      "agency": "人民日报海外版 · 向莆铁路"
+    },
+    "成都枢纽（成都东至成都南动车径路）": {
+      "url": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E6%88%90%E9%83%BD%E7%8E%AF%E7%BA%BF",
+      "agency": "China EMU · 成都东环南段",
+      "speedNote": "成都东环南段车站咽喉等局部限速 80 km/h。"
+    },
+    "达成铁路及南充西联络线（蓬溪至南充北）": {
+      "url": "http://cpc.people.com.cn/n/2014/1003/c87228-25774529.html",
+      "agency": "人民网",
+      "speedNote": "达成铁路电气化改造后具备 200 km/h 列车运行能力，南充西联络线的单独运营时速待核。"
+    },
+    "广州枢纽（广州至广州新塘动车径路）": {
+      "url": "https://www.gz.gov.cn/zt/gzlfzgzld/gzgzlfz/content/post_10538510.html",
+      "agency": "广州市人民政府",
+      "speedNote": "广深铁路动车组 2025 年提速后最高可达 200 km/h，广州站至新塘的完整径路限速待核。"
+    },
+    "贵阳市域环城快铁": {
+      "url": "http://www.chinanews.com.cn/cj/2022/03-25/9711498.shtml",
+      "agency": "中新网",
+      "speedNote": "资料确认该线采用城际动车组，车组参数与线路运营时速分别核验。"
+    },
+    "佳鹤铁路": {
+      "url": "https://www.hlj.gov.cn/hlj/c107858/202212/c00_31507839.shtml",
+      "agency": "黑龙江省人民政府",
+      "speedNote": "黑龙江省政府资料载明既有改造段设计时速 160 km/h，部分线路预留 200 km/h。现行分段运营时速待核。"
+    },
+    "津保铁路（天津西至徐水段）": {
+      "url": "http://politics.people.com.cn/n1/2015/1217/c70731-27942194.html",
+      "agency": "人民网",
+      "speedNote": "天津西至霸州西设计时速 250 km/h，霸州西至徐水设计时速 200 km/h。"
+    },
+    "京津城际（天津至滨海段）": {
+      "url": "http://www.news.cn/2023-08/01/c_1129779806.htm",
+      "agency": "新华网",
+      "speedNote": "津滨段专业线路资料列载最高运行速度 310 km/h、设计速度 350 km/h。运营方公开分段标准仍待核。",
+      "supportingSources": [
+        {
+          "label": "China EMU · 津滨段技术参数",
+          "url": "https://www.china-emu.cn/RailRoads/Line/?LineName=%E4%BA%AC%E6%B4%A5%E5%9F%8E%E9%99%85%E9%93%81%E8%B7%AF"
+        }
+      ]
+    },
+    "昆楚大铁路": {
+      "url": "http://wap.china-railway.com.cn/xwzx/ywsb/201812/t20181214_77733.html",
+      "agency": "中国国家铁路集团",
+      "speedNote": "扩能改造新线开行旅客列车速度目标值为 200 km/h，涉及既有线的完整径路运营时速待核。"
+    },
+    "盘营高铁（盘锦至海城西联络径路）": {
+      "url": "http://politics.people.com.cn/n/2013/0912/c70731-22900993.html",
+      "agency": "人民网",
+      "speedNote": "盘营高铁正线设计时速 350 km/h，2013 年初期运营时速 300 km/h。海城西联络径路的单独运营时速待核。"
+    },
+    "上海枢纽（昆山南至上海虹桥动车径路）": {
+      "url": "http://news.xinhuanet.com/politics/2017-07/28/c_1121392687.htm",
+      "agency": "新华网",
+      "speedNote": "京沪高铁正线已有 350 km/h 运营资料，虹桥引入段的单独运营时速待核。"
+    },
+    "长株潭城际铁路（麓谷至株洲南）": {
+      "url": "https://www.hunan.gov.cn/hnszf/hnyw/zwdt/202612/t20261205_34119182.html",
+      "agency": "湖南省人民政府",
+      "speedNote": "公开资料载明长株潭城际正线设计速度目标值 200 km/h。麓谷至株洲南完整径路的运营时速待核。"
+    },
+    "北京枢纽（北京站至北京西站地下直径线）": {
+      "url": "http://politics.people.com.cn/n/2015/0310/c1001-26666339.html",
+      "agency": "人民网",
+      "speedNote": "公开资料记载该地下直径线时速上限为 120 km/h，现行具体运营限速待核。"
+    },
+    "钦防铁路": {
+      "url": "https://info.chineseshipping.com.cn/cninfo/News/Logistics/201309/t20130923_1218494.shtml",
+      "agency": "中华航运网转载防城港日报",
+      "speedNote": "沿海铁路资料载明钦防段设计标准为 250 km/h。防城港北以南为并行既有铁路增建二线，分段运营时速待核。",
+      "supportingSources": [
+        {
+          "url": "https://zh.wikipedia.org/zh-cn/%E9%92%A6%E9%98%B2%E9%93%81%E8%B7%AF",
+          "label": "钦防铁路 · 工程范围"
+        }
+      ],
+      "routeNote": "工程范围从钦州北经钦州、防城港北至防城港。图上显示至防城港北的动车客运区段，与防东铁路接续。"
+    },
+    "重庆东环铁路（南彭至江北机场客运段）": {
+      "url": "https://www.cqnews.net/1/detail/1058355140550238208/web/content_1058355140550238208.html",
+      "agency": "华龙网 · 东环正线及机场支线",
+      "speedNote": "东环正线设计时速 160 km/h，机场支线的现行运营时速待核。",
+      "supportingSources": [
+        {
+          "url": "http://cq.people.com.cn/n2/2022/1230/c365401-40249388.html",
+          "label": "人民网重庆 · 东环正线开通"
+        }
+      ],
+      "routeNote": "本图显示东环铁路南彭至江北机场的客运径路。东环正线向北延伸至水土，江北机场经机场支线接入。"
+    },
+    "合新高铁（合肥至泗县段）": {
+      "url": "https://www.chinanews.com.cn/gn/2025/12-29/10542390.shtml",
+      "agency": "中新网 · 国铁集团开通消息"
+    },
+    "郑机城际铁路": {
+      "url": "https://zh.wikipedia.org/wiki/郑机城际铁路",
+      "agency": "维基百科 · 工程设计资料"
     }
   },
   "openingYears": {
