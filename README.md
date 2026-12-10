@@ -81,7 +81,7 @@ npm run format:check
 
 时刻表的每行依次记录车次、始发站、终到站、经停站、关联线路、来源、说明和轨迹 ID。地图按轨迹 ID 除以 128 向下取整选择分片。浏览器仅在需要补充经停表时请求 RailLog，保留快照日期和校验逻辑。
 
-已有裁剪后的轨道数据可以用 `python scripts/connect_tracks.py INPUT.json src/data/connected.json` 重新生成连续路径。输入包含 `cities`、`routes`、`geometry`，需安装 NumPy 和 SciPy。数据出处和许可见网站的「数据说明」。
+已有裁剪后的轨道数据可以用 `npm run data:connect -- INPUT.json src/data/connected.json` 重新生成连续路径。输入包含 `cities`、`routes` 和 `geometry`。数据出处和许可见网站的「数据说明」。
 
 ## GeoJSON 导出
 
