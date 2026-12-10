@@ -58,6 +58,12 @@ npm run format:check
 
 `dev` 启动开发服务器，`build` 生成 `dist/`，`preview` 提供本地生产构建预览。请在 `index.html`、`src/`、`sources/` 和 `public/` 中编辑。使用 `npm run format` 通过 Oxc 的 Oxfmt 格式化 HTML、CSS 和 JavaScript。
 
+## GitHub Pages
+
+在仓库的 **Settings → Pages** 中将 **Source** 设为 **GitHub Actions**。推送到 `main` 后，工作流会安装锁定的依赖，检查格式和轨迹数据，并构建、发布 `dist/`。也可从 **Actions → Deploy to GitHub Pages** 手动运行。部署结果页会显示站点地址。
+
+[查看发布工作流](.github/workflows/deploy-pages.yml)
+
 ## 工程结构
 
 | 路径 | 用途 |
