@@ -4,10 +4,24 @@ export const routeDashes = {
   planning: [12, 4, 1, 4],
 };
 
+export const projection = {
+  originLon: 80,
+  originLat: 55,
+  lonScale: 15,
+  latScale: 18,
+};
+
 export const dashArray = (style, scale = 1) =>
   routeDashes[style].map((unit) => unit * scale).join(" ");
 
-export const project = ([lon, lat]) => [(lon - 80) * 15, (55 - lat) * 18];
+export const project = ([lon, lat]) => [
+  (lon - projection.originLon) * projection.lonScale,
+  (projection.originLat - lat) * projection.latScale,
+];
+export const unproject = ([x, y]) => [
+  x / projection.lonScale + projection.originLon,
+  projection.originLat - y / projection.latScale,
+];
 export const dPath = (points) =>
   points.length
     ? "M" + points.map((p) => p.map((v) => +v.toFixed(4)).join(",")).join("L")
@@ -49,10 +63,14 @@ export function classifiedPaths(points, observed) {
 
 // A shared railway station can have separate reference points on its platforms.
 export function sameStationLocation([x1, y1], [x2, y2]) {
-  const latitude = 55 - (y1 + y2) / 36;
+  const latitude = projection.originLat - (y1 + y2) / (projection.latScale * 2);
   const longitudeScale = Math.cos((latitude * Math.PI) / 180);
   return (
-    111.2 * Math.hypot(((x2 - x1) / 15) * longitudeScale, (y2 - y1) / 18) <=
+    111.2 *
+      Math.hypot(
+        ((x2 - x1) / projection.lonScale) * longitudeScale,
+        (y2 - y1) / projection.latScale,
+      ) <=
     0.35
   );
 }

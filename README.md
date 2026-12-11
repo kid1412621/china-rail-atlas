@@ -27,7 +27,7 @@
 | --- | --- |
 | 客运开通和线路核对 | [国家铁路局](https://www.nra.gov.cn/)、[中国国家铁路集团](https://www.china-railway.com.cn/)、[巢马高铁开通及站点](http://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS6b096e63e4b0e14252fce09f.html)、[怀兴城际廊兴段开通](http://www.china-railway.com.cn/xwzx/zhxw/202412/t20241230_140166.html) |
 | 建设和规划 | [京滨城际南段和津潍高铁](https://www.tjftz.gov.cn/contents/6520/357667.html)、[成渝地区双城经济圈多层次轨道交通规划](https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/P020211222663409586824.pdf)、[成都外环铁路速度目标](http://sc.people.com.cn/n2/2020/0728/c379471-34187172.html)、[甬台温高铁公开方案](https://www.hzzx.gov.cn/cshz/content/2025-09/19/content_9086295.htm) |
-| 轨道几何与底图 | [OpenStreetMap 贡献者（ODbL 1.0）](https://www.openstreetmap.org/copyright)、[基础轨道 GeoJSON 快照](https://github.com/linroger/china-hsr-simulation/blob/755d233b797d08090617bfae38a0ee8f0940c211/public/hsr-rails.geojson)、[Natural Earth](https://www.naturalearthdata.com/) |
+| 轨道几何与底图 | [OpenStreetMap 贡献者（ODbL 1.0）](https://www.openstreetmap.org/copyright)、[基础轨道 GeoJSON 快照](https://github.com/linroger/china-hsr-simulation/blob/755d233b797d08090617bfae38a0ee8f0940c211/public/hsr-rails.geojson)、[Natural Earth](https://www.naturalearthdata.com/)、[Esri 地形与卫星影像](https://www.esri.com/en-us/legal/terms/data-attributions) |
 | 客运时刻、站点与车次轨迹 | [中国铁路 GTFS 快照（CC BY 4.0）](https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261124-112841)、[RailLog 时刻表接口](https://raillog.top/api-docs/timetable.html) |
 | 历史路网和开通年份交叉核对 | [中国交通网络历史数据（Ma 与 Tang）](https://github.com/malin84/transportation_networks_of_china)、[中国高铁线路列表](https://zh.wikipedia.org/zh-cn/中华人民共和国高铁线路列表) |
 

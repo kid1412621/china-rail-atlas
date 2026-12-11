@@ -125,6 +125,11 @@
             <path d="M7 0v20l6 3z" fill="#677987" />
           </svg>
         </div>
+        <div class="layers" id="layers" role="group" aria-label="地图图层">
+          <button data-basemap="atlas" aria-pressed="true">简图</button
+          ><button data-basemap="terrain" aria-pressed="false">地形</button
+          ><button data-basemap="satellite" aria-pressed="false">卫星</button>
+        </div>
         <div class="zoom">
           <button id="plus" aria-label="放大">＋</button
           ><button id="minus" aria-label="缩小">−</button
@@ -154,6 +159,7 @@
           </li>
         </ul>
         <div class="note">
+          <a id="basemapCredit" target="_blank" rel="noopener" hidden></a>
           <a
             href="https://www.openstreetmap.org/copyright"
             target="_blank"
@@ -188,7 +194,14 @@
           >© OpenStreetMap 贡献者（ODbL）</a
         >
         · <a id="connectedDownload" download="connected.json">下载连续轨迹</a> ·
-        底图 Natural Earth
+        简图底图 Natural Earth。地形与卫星影像来自
+        <a
+          href="https://www.esri.com/en-us/legal/terms/data-attributions"
+          target="_blank"
+          rel="noopener"
+          >Esri</a
+        >（含 Maxar、Earthstar
+        Geographics、USGS、NOAA），随当前视图加载，只作位置参照。
       </p>
       <p>
         <a

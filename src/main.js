@@ -23,6 +23,7 @@ import {
 } from "./data/atlas.js";
 import { hasNumber } from "./data/train-search.js";
 import { dashArray, project } from "./map/geometry.js";
+import { createBasemap, readBasemap, basemaps } from "./map/basemap.js";
 import { createMapRenderer } from "./map/render.js";
 import { createViewport } from "./map/viewport.js";
 
@@ -47,6 +48,26 @@ $("scheduleSrc").href = passenger.source;
 $("stationSrc").href = passenger.stationSource;
 $("connectedDownload").href = connectedUrl;
 setupTheme($("theme"));
+const initialBasemap = readBasemap();
+function showBasemapCredit(id, status) {
+  const credit = $("basemapCredit");
+  const layer = basemaps.find((item) => item.id === id);
+  if (!layer?.credit) {
+    credit.hidden = true;
+    return;
+  }
+  credit.hidden = false;
+  credit.href = layer.href;
+  credit.title = layer.title || layer.credit;
+  credit.textContent = status === "error" ? "影像暂时无法加载" : layer.credit;
+}
+for (const button of document.querySelectorAll("#layers button")) {
+  button.setAttribute(
+    "aria-pressed",
+    String(button.dataset.basemap === initialBasemap),
+  );
+}
+showBasemapCredit(initialBasemap, "ready");
 const yearSelect = $("openingYear");
 const years = [...new Set(routes.map(openingYear).filter(Boolean))].sort(
   (a, b) => b - a,
@@ -392,6 +413,7 @@ const mapControls = [
   "minus",
   "reset",
 ].map($);
+mapControls.push(...document.querySelectorAll("#layers button"));
 
 async function startMap() {
   for (const control of mapControls) control.disabled = true;
@@ -411,10 +433,12 @@ async function startMap() {
   const [connected, boundaries] = data;
   shapes = createShapes(connected);
   const render = createMapRenderer(svg, boundaries, shapes);
+  const basemap = createBasemap(svg, initialBasemap, showBasemapCredit);
   viewport = createViewport(
     svg,
     routes.flatMap((route) => shapes.get(route).anchors),
-    (box, zoomLevel) =>
+    (box, zoomLevel) => {
+      basemap.sync(box);
       render(box, {
         zoomLevel,
         visible,
@@ -425,9 +449,22 @@ async function startMap() {
         tripGeometry,
         tripSegments,
         showBadges: $("badges").getAttribute("aria-pressed") === "true",
-      }),
+      });
+    },
     (index) => pick(mapRoutes[index], false),
   );
+  $("layers").onclick = (event) => {
+    const button = event.target.closest("[data-basemap]");
+    if (!button || button.dataset.basemap === basemap.get()) return;
+    const next = basemap.set(button.dataset.basemap);
+    try {
+      localStorage.setItem("rail-basemap", next);
+    } catch {}
+    for (const item of document.querySelectorAll("#layers button")) {
+      item.setAttribute("aria-pressed", String(item === button));
+    }
+    viewport.redraw();
+  };
   for (const control of mapControls) control.disabled = false;
   sync();
 }

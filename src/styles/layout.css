@@ -223,6 +223,7 @@ input[type="search"] {
 }
 .maphead,
 .zoom,
+.layers,
 .compass,
 .note,
 #detail {
@@ -259,6 +260,27 @@ input[type="search"] {
 .compass svg {
   display: block;
   margin: 4px auto;
+}
+.layers {
+  top: 64px;
+  left: 20px;
+  display: flex;
+  border: 1px solid #435461;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #15222de6;
+}
+.layers button {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+.layers button + button {
+  border-left: 1px solid #35434e;
+}
+.layers button[aria-pressed="true"] {
+  background: #33495a;
+  color: #ffd080;
 }
 .zoom {
   right: 18px;
@@ -444,12 +466,25 @@ dialog p {
     top: 9px;
     left: 10px;
   }
+  .layers {
+    top: 54px;
+    left: 10px;
+  }
+  .layers button {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
   .compass {
     top: 12px;
     right: 12px;
   }
   .note {
+    bottom: 2px;
+    max-width: 58%;
     font-size: 10px;
+    line-height: 1.2;
+    text-align: right;
   }
   .map .map-legend {
     left: 8px;
@@ -487,6 +522,45 @@ body {
 .note a {
   pointer-events: auto;
   color: inherit;
+}
+.map[data-basemap="terrain"] .note,
+.map[data-basemap="satellite"] .note {
+  background: #15222de0;
+  color: #d7e2e8;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+#basemapCredit:not([hidden]) {
+  margin-right: 0.35em;
+}
+#chart[data-basemap="terrain"][data-basemap-status="ready"] #g-grid,
+#chart[data-basemap="satellite"][data-basemap-status="ready"] #g-grid {
+  display: none;
+}
+#chart[data-basemap="terrain"][data-basemap-status="ready"]
+  #g-land
+  > path:first-of-type,
+#chart[data-basemap="satellite"][data-basemap-status="ready"]
+  #g-land
+  > path:first-of-type {
+  fill: none;
+}
+#chart[data-basemap="satellite"][data-basemap-status="ready"]
+  #g-land
+  > path:nth-of-type(2) {
+  stroke: #f3f6f4;
+  opacity: 0.5;
+}
+#chart[data-basemap="terrain"][data-basemap-status="ready"]
+  #g-land
+  > path:nth-of-type(2) {
+  stroke: #24312c;
+  opacity: 0.55;
+}
+#chart[data-basemap="satellite"][data-basemap-status="ready"] {
+  --rail-edge: #061018;
+  --station: #fffdf8;
+  --station-edge: #061018;
 }
 #badges {
   pointer-events: auto;

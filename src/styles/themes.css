@@ -79,6 +79,7 @@ header button {
 [data-theme="day"] dialog,
 [data-theme="day"] #detail,
 [data-theme="day"] .zoom,
+[data-theme="day"] .layers,
 [data-theme="day"] .maphead,
 [data-theme="day"] .map-legend,
 [data-theme="day"] #theme {
@@ -95,7 +96,8 @@ header button {
 }
 [data-theme="day"] section + section,
 [data-theme="day"] .row,
-[data-theme="day"] .zoom button + button {
+[data-theme="day"] .zoom button + button,
+[data-theme="day"] .layers button + button {
   border-color: #ccd6d0;
 }
 [data-theme="day"] .minor,
@@ -124,8 +126,12 @@ header button {
   color: white;
 }
 [data-theme="day"] .row[aria-pressed="true"],
-[data-theme="day"] .modes button[aria-pressed="true"] {
+[data-theme="day"] .modes button[aria-pressed="true"],
+[data-theme="day"] .layers button[aria-pressed="true"] {
   background: #d8e6df;
+}
+[data-theme="day"] .layers button[aria-pressed="true"] {
+  color: #243c45;
 }
 [data-theme="day"] .compass path:first-child {
   fill: #294551;
