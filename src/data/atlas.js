@@ -4,7 +4,13 @@ import rail from "./rail.json";
 import { extraRoutes, meta } from "./network.json";
 import official from "./official.json";
 import { routePath } from "./route-paths.js";
-import { project, dPath, classifiedPaths } from "../map/geometry.js";
+import {
+  project,
+  dPath,
+  classifiedPaths,
+  joinStationApproaches,
+  harmonizeStationAnchors,
+} from "../map/geometry.js";
 
 const routes = [...rail.routes, ...extraRoutes, ...official.routes];
 const projectRoutes = (data, project) =>
@@ -57,14 +63,22 @@ const speeds = [...new Set(routes.map(key))].sort(
   (a, b) => (b === -1 ? 160 : b) - (a === -1 ? 160 : a),
 );
 function createShapes(connected) {
+  const lines = mapRoutes.map((route) => {
+    const [ll, matched, anchors] = routePath(route, connected, official.paths);
+    return {
+      route,
+      names: route.cities,
+      points: ll.map((point) => point.slice()),
+      matched,
+      anchors: anchors.map((point) => point.slice()),
+    };
+  });
+  harmonizeStationAnchors(lines);
   return new Map(
-    mapRoutes.map((route) => {
-      const [ll, matched, anchors] = routePath(
-        route,
-        connected,
-        official.paths,
-      );
-      const observed = route.project ? [] : matched;
+    lines.map(({ route, points: ll, matched, anchors }) => {
+      const observed = route.project
+        ? []
+        : joinStationApproaches(ll, matched, anchors);
       const points = ll.map(project);
       return [
         route,
@@ -74,7 +88,7 @@ function createShapes(connected) {
           ...classifiedPaths(points, observed),
           observed,
           extent: points,
-          anchors: anchors?.map(project) || points,
+          anchors: anchors.map(project),
           gis: observed.some(Boolean),
         },
       ];
