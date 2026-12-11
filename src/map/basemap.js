@@ -1,4 +1,4 @@
-import { project, projection, unproject } from "./geometry.js";
+import { project, unproject } from "./geometry.js";
 
 const attribution = "https://www.esri.com/en-us/legal/terms/data-attributions";
 
@@ -34,15 +34,11 @@ const cacheName = "rail-basemap-v1";
 const tilePixels = 512;
 const maxTiles = 96;
 const maxStored = 180;
-const pixelH = Math.max(
-  2,
-  Math.round((tilePixels * projection.lonScale) / projection.latScale),
-);
 
 function tileSize(view, screen) {
   const raw = (view.w / Math.max(1, screen)) * tilePixels;
-  const exp = Math.round(Math.log2(Math.max(8, raw)));
-  return 2 ** Math.min(11, Math.max(3, exp));
+  const exp = Math.round(Math.log2(Math.max(2, raw)));
+  return 2 ** Math.min(11, Math.max(1, exp));
 }
 
 function grid(view, size, pad) {
@@ -85,6 +81,13 @@ function placement(tile) {
 }
 
 function exportUrl(service, place) {
+  const spanX = place.east - place.west;
+  const spanY = place.north - place.south;
+  const aspect = spanX / spanY;
+  const pixelW =
+    aspect >= 1 ? tilePixels : Math.max(2, Math.round(tilePixels * aspect));
+  const pixelH =
+    aspect >= 1 ? Math.max(2, Math.round(tilePixels / aspect)) : tilePixels;
   return (
     "https://server.arcgisonline.com/ArcGIS/rest/services/" +
     service +
@@ -93,7 +96,7 @@ function exportUrl(service, place) {
       .map((value) => value.toFixed(5))
       .join("%2C") +
     "&bboxSR=4326&imageSR=4326&size=" +
-    tilePixels +
+    pixelW +
     "%2C" +
     pixelH +
     "&format=jpg&f=image"
@@ -133,27 +136,16 @@ export function createBasemap(svg, initialId, onStatus) {
     return basemaps.find((item) => item.id === id);
   }
 
-  function intersects(entry, box) {
-    return (
-      entry.x < box.x + box.w &&
-      entry.x + entry.w > box.x &&
-      entry.y < box.y + box.h &&
-      entry.y + entry.h > box.y
-    );
-  }
-
   function parentOf(service, tile) {
-    let size = tile.size * 2;
-    while (size <= 4096) {
-      const parent = {
-        size,
-        x: Math.floor(tile.x / size) * size,
-        y: Math.floor(tile.y / size) * size,
-      };
-      const hit = memory.get(tileKey(service, parent));
-      if (hit?.url) return hit;
-      size *= 2;
-    }
+    const size = tile.size * 2;
+    if (size > 2048) return;
+    const parent = {
+      size,
+      x: Math.floor(tile.x / size) * size,
+      y: Math.floor(tile.y / size) * size,
+    };
+    const hit = memory.get(tileKey(service, parent));
+    if (hit?.url) return hit;
   }
 
   function reveal(box) {
@@ -172,17 +164,6 @@ export function createBasemap(svg, initialId, onStatus) {
         if (parent) show.add(parent);
       }
     }
-    const finer = [];
-    for (const entry of memory.values()) {
-      if (
-        entry.service === service &&
-        entry.url &&
-        entry.size < size &&
-        intersects(entry, box)
-      )
-        finer.push(entry);
-    }
-    if (finer.length <= 40) for (const entry of finer) show.add(entry);
     const ordered = [...show].sort(
       (a, b) => b.size - a.size || a.y - b.y || a.x - b.x,
     );

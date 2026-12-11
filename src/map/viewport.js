@@ -3,6 +3,7 @@ import { bounds } from "./geometry.js";
 const doubleTapDelay = 320;
 const doubleTapRadius = 28;
 const tapMoveTolerance = 4;
+const zoomInLimit = 256;
 
 export function createViewport(svg, points, render, onPick) {
   let box, home;
@@ -30,7 +31,8 @@ export function createViewport(svg, points, render, onPick) {
     }
     draw();
   }
-  const clampWidth = (w) => Math.max(home.w / 64, Math.min(home.w * 2, w));
+  const clampWidth = (w) =>
+    Math.max(home.w / zoomInLimit, Math.min(home.w * 2, w));
   function zoom(f, ax = 0.5, ay = 0.5) {
     const w = clampWidth(box.w * f),
       h = (w * box.h) / box.w;
@@ -182,7 +184,7 @@ export function createViewport(svg, points, render, onPick) {
     focus(points, padding) {
       clearTap();
       const target = fit(bounds(points, padding));
-      const w = Math.max(target.w, home.w / 64);
+      const w = Math.max(target.w, home.w / zoomInLimit);
       const h = (w * target.h) / target.w;
       box = {
         x: target.x + (target.w - w) / 2,
